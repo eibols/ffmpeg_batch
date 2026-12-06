@@ -1,4 +1,5 @@
 3.4.0
+• 1 million downloads from all sites, thanks all!.
 • Latest ffmpeg tested versión: 9.1.
 • Switched to .net 4.8.
 • New settings to store all sessions logs, with file context menu to search for selected file inside stored logs.
