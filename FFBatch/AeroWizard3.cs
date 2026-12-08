@@ -518,11 +518,14 @@ namespace FFBatch
             tried_ok = false;
             valid = false;
 
-            this.InvokeEx(f => f.btn_start_multi.Enabled = false);
-            this.InvokeEx(f => f.btn_status.Enabled = false);
+            this.Invoke(new MethodInvoker(delegate
+            {
+                btn_start_multi.Enabled = false;
+                btn_status.Enabled = false;
+                this.Cursor = Cursors.WaitCursor;
+            }));
 
             two_try_fail = false;
-            this.InvokeEx(f => this.Cursor = Cursors.WaitCursor);
             ListBox LB1_o = new ListBox();
             Process consola_pre = new Process();
             String file_prueba = "";
@@ -546,7 +549,10 @@ namespace FFBatch
                     catch (System.Exception excpt)
                     {
                         MessageBox.Show(FFBatch.Properties.Strings.error + " " + excpt.Message, FFBatch.Properties.Strings.write_error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+                        }));                        
                         return;
                     }
                 }
@@ -574,9 +580,12 @@ namespace FFBatch
 
                 while (!consola_pre.StandardError.EndOfStream)
                 {
-                    this.InvokeEx(f => LB1_o.Items.Add(consola_pre.StandardError.ReadLine()));
-                    this.InvokeEx(f => LB1_o.TopIndex = LB1_o.Items.Count - 1);
-                    this.InvokeEx(f => LB1_o.Refresh());
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        LB1_o.Items.Add(consola_pre.StandardError.ReadLine());
+                        LB1_o.TopIndex = LB1_o.Items.Count - 1;
+                        LB1_o.Refresh();
+                    }));                    
                 }
 
                 consola_pre.WaitForExit();
@@ -588,7 +597,11 @@ namespace FFBatch
                 consola_pre.Kill();
                 tried_ok = true;
                 two_try_fail = false;
-                this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    this.Cursor = Cursors.Arrow;
+                }));
 
                 if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
                 {
@@ -638,7 +651,10 @@ namespace FFBatch
                         System.IO.Directory.Delete(destino_test);
                     }
 
-                    this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        this.Cursor = Cursors.Arrow;
+                    }));
                     foreach (String lin in LB1_o.Items)
                     {
                         if (lin.Contains("not load the requested plugin") || lin.Contains("Cannot load nvcuda.dll"))
@@ -649,7 +665,10 @@ namespace FFBatch
                     if (unsupported == true) MessageBox.Show(FFBatch.Properties.Strings.enc_fail_first + " " + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.unsup_enc + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     else MessageBox.Show(FFBatch.Properties.Strings.enc_fail_first + " " + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-                    this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        this.Cursor = Cursors.Arrow;
+                    }));
                     tried_ok = false;
                     return;
                 }
@@ -683,14 +702,21 @@ namespace FFBatch
             if (is_target == true)
             {
                 tried_ok = true;
-                this.InvokeEx(f => this.Cursor = Cursors.Arrow);
-                this.InvokeEx(f => f.pic_status.Visible = true);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    this.Cursor = Cursors.Arrow;
+                    pic_status.Visible = true;
+                    btn_start_multi.Enabled = true;
+                }));
+                
                 pic_status.Image = img_status.Images[1];
-                this.InvokeEx(f => f.btn_start_multi.Enabled = true);
                 return;
             }
-            
-            this.InvokeEx(f => this.Cursor = Cursors.WaitCursor);
+            this.Invoke(new MethodInvoker(delegate
+            {
+                this.Cursor = Cursors.WaitCursor;
+            }));
+
             ListBox LB1_o = new ListBox();
             Process consola_pre = new Process();
             String file_prueba = "";
@@ -713,9 +739,12 @@ namespace FFBatch
                         Directory.CreateDirectory(destino_test);
                     }
                     catch (System.Exception excpt)
-                    {
+                    {                        
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+                        }));
                         MessageBox.Show(FFBatch.Properties.Strings.error + " " + excpt.Message, FFBatch.Properties.Strings.write_error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        this.InvokeEx(f => this.Cursor = Cursors.Arrow);
                         return;
                     }
                 }
@@ -738,7 +767,11 @@ namespace FFBatch
                     if (file_prueba2.Contains("[") || file_prueba2.Contains("]"))
                     {
                         MessageBox.Show(FFBatch.Properties.Strings.conflict_char, FFBatch.Properties.Strings.conflict_char2, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+                        }));
+
                         tried_ok = false;
                         bad_chars = true;
                         pic_status.Image = img_status.Images[2];
@@ -762,9 +795,12 @@ namespace FFBatch
 
                 while (!consola_pre.StandardError.EndOfStream)
                 {
-                    this.InvokeEx(f => LB1_o.Items.Add(consola_pre.StandardError.ReadLine()));
-                    this.InvokeEx(f => LB1_o.TopIndex = LB1_o.Items.Count - 1);
-                    this.InvokeEx(f => LB1_o.Refresh());
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                       LB1_o.Items.Add(consola_pre.StandardError.ReadLine());
+                       LB1_o.TopIndex = LB1_o.Items.Count - 1;
+                       LB1_o.Refresh();
+                    }));                    
                 }
 
                 consola_pre.WaitForExit();
@@ -775,8 +811,12 @@ namespace FFBatch
             {
                 consola_pre.Kill();
                 tried_ok = true;
-                this.InvokeEx(f => f.btn_start_multi.Enabled = true);
-                this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    btn_start_multi.Enabled = true;
+                    this.Cursor = Cursors.Arrow;
+                }));
+                
 
                 if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
                 {
@@ -797,8 +837,12 @@ namespace FFBatch
                     System.IO.Directory.Delete(destino_test);
                 }
                 LB1_o.Items.Clear();
-                pic_status.Image = img_status.Images[1];
-                this.InvokeEx(f => f.btn_start_multi.Enabled = true);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    btn_start_multi.Enabled = true;
+                    pic_status.Image = img_status.Images[1];
+                }));
+                
                 valid = true;
                 preset_status = "OK";
                 return;
@@ -828,7 +872,10 @@ namespace FFBatch
                         System.IO.Directory.Delete(destino_test);
                     }
 
-                    this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        this.Cursor = Cursors.Arrow;
+                    }));
                     foreach (String lin in LB1_o.Items)
                     {
                         if (lin.Contains("not load the requested plugin") || lin.Contains("Cannot load nvcuda.dll"))
@@ -840,7 +887,10 @@ namespace FFBatch
                     if (unsupported == true) MessageBox.Show(FFBatch.Properties.Strings.enc_fail_second + " " + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.unsup_enc + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     else MessageBox.Show(FFBatch.Properties.Strings.enc_fail_second + " " + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-                    this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        this.Cursor = Cursors.Arrow;
+                    }));
                     tried_ok = false;
                     return;
                 }
@@ -849,7 +899,11 @@ namespace FFBatch
                     pic_status.Image = img_status.Images[1];
                     valid = true;
                     preset_status = "OK";
-                    this.InvokeEx(f => f.btn_start_multi.Enabled = true);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        btn_start_multi.Enabled = true;
+                    }));
+                    
                     System.Threading.Thread.Sleep(50);
                     if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
                     {
@@ -869,12 +923,19 @@ namespace FFBatch
                     {
                         System.IO.Directory.Delete(destino_test);
                     }
-                    this.InvokeEx(f => f.btn_start_multi.Enabled = true);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        btn_start_multi.Enabled = true;
+                    }));
+                    
                     tried_ok = true;
                 }
             }
             //END try preset
-            this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+            this.Invoke(new MethodInvoker(delegate
+            {
+                this.Cursor = Cursors.Arrow;
+            }));
 
             if (Directory.Exists(destino_test))
             {
@@ -963,7 +1024,10 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+           
+                res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
+         
+            
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);

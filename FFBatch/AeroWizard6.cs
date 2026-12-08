@@ -281,8 +281,10 @@ namespace FFBatch
 
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
-            ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            ctrl.SuspendLayout();   
+                res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
+       
+            
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);

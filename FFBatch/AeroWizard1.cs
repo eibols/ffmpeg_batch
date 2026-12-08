@@ -54,7 +54,7 @@ namespace FFBatch
         private Boolean save_preset = false;
         private String video_encoder_param = String.Empty;
         private String libx264_params = String.Empty;
-        private String libsvtav1_params = String.Empty;        
+        private String libsvtav1_params = String.Empty;
         private String libx265_params = String.Empty;
         private String libx266_params = String.Empty;
         private String h264_qsv_params = String.Empty;
@@ -94,7 +94,7 @@ namespace FFBatch
         public Boolean images_to_v = false;
 
         private void wizardControl1_SelectedPageChanged(object sender, EventArgs e)
-        {            
+        {
             String app_location = Application.StartupPath;
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;
@@ -431,12 +431,12 @@ namespace FFBatch
                 }
 
                 if (Combo_encoders.SelectedItem.ToString() == "libsvtav1")
-                {                    
+                {
                     cb_pixel.Items.Clear();
                     btn_tips_1.Visible = true;
                     txt_video_current.Text = "Aomedia SVT-AV1";
                     String[] v_pixels = new string[] { "yuv420p", "yuv422p", "yuv444p", "yuyv422", "yuv420p10le", "yuv422p10", "yuv422p10le", "yuv444p10", "yuv444p10le", "yuva444p10", "yuva444p10le", "rgb24", "rgb32", "rgb565", "rgb555", "nv12", "gray", "monow", "monob" };
-                    foreach (String item in v_pixels) cb_pixel.Items.Add(item);                    
+                    foreach (String item in v_pixels) cb_pixel.Items.Add(item);
                     String[] h264_tunes = new string[] { "none", "film", "animation", "grain", "stillimage", "fastdecode", "zerolatency" };
                     cb_tune.Items.Clear();
 
@@ -470,7 +470,7 @@ namespace FFBatch
                     String[] h264_levels = new string[] { "2.0", "2.1", "2.2", "3.0", "3.1", "3.2", "3.3", "4", "4.1", "4.2", "4.3", "5.1", "5.2", "5.3", "6.0", "6.1", "6.2", "6.3", "7.1", "7.2", "7.3" };
                     cb_level.Items.Clear();
                     foreach (String item in h264_levels) cb_level.Items.Add(item);
-                    cb_preset.Items.Clear();                    
+                    cb_preset.Items.Clear();
                     String[] h264_presets = new string[] { "faster", "fast", "medium", "slow", "slower" };
                     foreach (String item in h264_presets) cb_preset.Items.Add(item);
                     n_crf.Value = 32;
@@ -663,7 +663,7 @@ namespace FFBatch
                     String[] h264_tunes = new string[] { "grain", "fastdecode", "zerolatency" };
                     cb_tune.Items.Clear();
                     foreach (String item in h264_tunes) cb_tune.Items.Add(item);
-                    String[] h264_profiles = new string[] { "main" , "high" };
+                    String[] h264_profiles = new string[] { "main", "high" };
                     cb_profile.Items.Clear();
                     foreach (String item in h264_profiles) cb_profile.Items.Add(item);
                     String[] h264_levels = new string[] { "1", "2", "2.1", "3", "3.1", "4", "4.1", "5", "5.1", "5.2", "6", "6.1", "6.2" };
@@ -715,160 +715,160 @@ namespace FFBatch
         }
 
         private void track_q_v_Scroll(object sender, EventArgs e)
-        {            
+        {
             if (Combo_encoders.SelectedIndex == Combo_encoders.FindString("libvpx-vp9"))
             {
-            //    if (track_q_v.Value <= 36)
-            //    {
-            //        n_crf.Value = 36;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
+                //    if (track_q_v.Value <= 36)
+                //    {
+                //        n_crf.Value = 36;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
 
-            //    if (track_q_v.Value > 36 && track_q_v.Value <= 42)
-            //    {
-            //        n_crf.Value = 42;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 42 && track_q_v.Value <= 45)
-            //    {
-            //        n_crf.Value = 45;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 45 && track_q_v.Value <= 60)
-            //    {
-            //        n_crf.Value = 60;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 45 && track_q_v.Value <= 60)
-            //    {
-            //        n_crf.Value = 60;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 60 && track_q_v.Value <= 63)
-            //    {
-            //        n_crf.Value = 63;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 63 && track_q_v.Value <= 75)
-            //    {
-            //        n_crf.Value = 75;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 75 && track_q_v.Value <= 80)
-            //    {
-            //        n_crf.Value = 80;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 80 && track_q_v.Value <= 84)
-            //    {
-            //        n_crf.Value = 84;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 84 && track_q_v.Value <= 90)
-            //    {
-            //        n_crf.Value = 90;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 90 && track_q_v.Value <= 110)
-            //    {
-            //        n_crf.Value = 110;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 110 && track_q_v.Value <= 115)
-            //    {
-            //        n_crf.Value = 115;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 115 && track_q_v.Value <= 120)
-            //    {
-            //        n_crf.Value = 120;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 120 && track_q_v.Value <= 145)
-            //    {
-            //        n_crf.Value = 145;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 145 && track_q_v.Value <= 175)
-            //    {
-            //        n_crf.Value = 175;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 175 && track_q_v.Value <= 185)
-            //    {
-            //        n_crf.Value = 185;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 185 && track_q_v.Value <= 220)
-            //    {
-            //        n_crf.Value = 220;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 220 && track_q_v.Value <= 240)
-            //    {
-            //        n_crf.Value = 240;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 240 && track_q_v.Value <= 290)
-            //    {
-            //        n_crf.Value = 290;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 290 && track_q_v.Value <= 350)
-            //    {
-            //        n_crf.Value = 350;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 350 && track_q_v.Value <= 365)
-            //    {
-            //        n_crf.Value = 365;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 365 && track_q_v.Value <= 390)
-            //    {
-            //        n_crf.Value = 390;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 390 && track_q_v.Value <= 440)
-            //    {
-            //        n_crf.Value = 440;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 440 && track_q_v.Value <= 730)
-            //    {
-            //        n_crf.Value = 730;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
-            //    if (track_q_v.Value > 730 && track_q_v.Value <= 880)
-            //    {
-            //        n_crf.Value = 880;
-            //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
-            //        return;
-            //    }
+                //    if (track_q_v.Value > 36 && track_q_v.Value <= 42)
+                //    {
+                //        n_crf.Value = 42;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 42 && track_q_v.Value <= 45)
+                //    {
+                //        n_crf.Value = 45;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 45 && track_q_v.Value <= 60)
+                //    {
+                //        n_crf.Value = 60;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 45 && track_q_v.Value <= 60)
+                //    {
+                //        n_crf.Value = 60;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 60 && track_q_v.Value <= 63)
+                //    {
+                //        n_crf.Value = 63;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 63 && track_q_v.Value <= 75)
+                //    {
+                //        n_crf.Value = 75;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 75 && track_q_v.Value <= 80)
+                //    {
+                //        n_crf.Value = 80;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 80 && track_q_v.Value <= 84)
+                //    {
+                //        n_crf.Value = 84;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 84 && track_q_v.Value <= 90)
+                //    {
+                //        n_crf.Value = 90;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 90 && track_q_v.Value <= 110)
+                //    {
+                //        n_crf.Value = 110;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 110 && track_q_v.Value <= 115)
+                //    {
+                //        n_crf.Value = 115;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 115 && track_q_v.Value <= 120)
+                //    {
+                //        n_crf.Value = 120;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 120 && track_q_v.Value <= 145)
+                //    {
+                //        n_crf.Value = 145;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 145 && track_q_v.Value <= 175)
+                //    {
+                //        n_crf.Value = 175;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 175 && track_q_v.Value <= 185)
+                //    {
+                //        n_crf.Value = 185;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 185 && track_q_v.Value <= 220)
+                //    {
+                //        n_crf.Value = 220;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 220 && track_q_v.Value <= 240)
+                //    {
+                //        n_crf.Value = 240;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 240 && track_q_v.Value <= 290)
+                //    {
+                //        n_crf.Value = 290;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 290 && track_q_v.Value <= 350)
+                //    {
+                //        n_crf.Value = 350;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 350 && track_q_v.Value <= 365)
+                //    {
+                //        n_crf.Value = 365;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 365 && track_q_v.Value <= 390)
+                //    {
+                //        n_crf.Value = 390;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 390 && track_q_v.Value <= 440)
+                //    {
+                //        n_crf.Value = 440;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 440 && track_q_v.Value <= 730)
+                //    {
+                //        n_crf.Value = 730;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
+                //    if (track_q_v.Value > 730 && track_q_v.Value <= 880)
+                //    {
+                //        n_crf.Value = 880;
+                //        track_q_v.Value = Convert.ToInt32(n_crf.Value);
+                //        return;
+                //    }
             }
 
             if (combo_crf_mode.SelectedIndex == 1)
@@ -903,7 +903,7 @@ namespace FFBatch
                 track_q_v.TickFrequency = 1;
                 track_q_v.Value = 23;
                 n_crf.Width = 40;
-                n_crf.Left = 442;                
+                n_crf.Left = 442;
                 cb_cq_vp9.Visible = false;
                 label23.Visible = false;
 
@@ -916,7 +916,7 @@ namespace FFBatch
                 if (Combo_encoders.SelectedItem.ToString() == "h264_qsv") n_crf.Value = 20;
                 if (Combo_encoders.SelectedItem.ToString() == "hevc_qsv") n_crf.Value = 25;
                 if (Combo_encoders.SelectedItem.ToString() == "libsvtav1") n_crf.Value = 30;
-                if (Combo_encoders.SelectedItem.ToString() == "av1_nvenc") n_crf.Value = 30;                
+                if (Combo_encoders.SelectedItem.ToString() == "av1_nvenc") n_crf.Value = 30;
 
                 n_crf.Increment = 1;
                 label3.Text = String.Empty;
@@ -935,7 +935,7 @@ namespace FFBatch
                 track_q_v.TickFrequency = 1000;
                 track_q_v.Value = 1000;
                 n_crf.Width = 60;
-                n_crf.Left = 428;                
+                n_crf.Left = 428;
                 n_crf.Value = 1000;
                 label3.Text = "Kbps";
                 label6.Text = String.Empty;
@@ -1307,7 +1307,7 @@ namespace FFBatch
                         label32.Visible = true;
                         n_speed2.Visible = true;
                     }
-                    
+
                     chk_normalize.Visible = true;
                     label22.Visible = true;
                     label29.Visible = false;
@@ -1345,7 +1345,7 @@ namespace FFBatch
                         label32.Visible = true;
                         n_speed2.Visible = true;
                     }
-                    
+
                     chk_normalize.Visible = true;
                     label22.Visible = true;
                     label29.Visible = false;
@@ -1906,7 +1906,7 @@ namespace FFBatch
             if (audio_preset == true) video_encoder_param = "-vn";
 
             wiz_params = video_encoder_param + " " + audio_encoder_param;
-                        
+
             if (chk_mapall.CheckState == CheckState.Checked)
             {
                 wiz_params = "-map 0 " + wiz_params;
@@ -1955,7 +1955,7 @@ namespace FFBatch
                 {
                     String pad1 = ":force_original_aspect_ratio=decrease,pad=";
                     String pad2 = "(ow-iw)/2:(oh-ih)/2";
-                    
+
                     if (cb_resize.SelectedIndex == 0)
                     {
                         if (chk_pad.Checked) filters = filters + "scale=w=" + n_width.Value + ":h=" + n_height.Value + pad1 + n_width.Value + ":" + n_height.Value + ":" + pad2 + '\u0022';
@@ -1982,8 +1982,8 @@ namespace FFBatch
                 }
 
                 //Crop
-                
-                if (cb_crop.SelectedIndex != -1 )
+
+                if (cb_crop.SelectedIndex != -1)
                 {
                     if (cb_crop.SelectedIndex == 0)
                     {
@@ -2002,12 +2002,12 @@ namespace FFBatch
                     if (cb_crop.SelectedIndex == 10) filters = filters + "crop=720:576" + '\u0022';
                     if (cb_crop.SelectedIndex == 11) filters = filters + "crop=720:480" + '\u0022';
                 }
-                
+
                 if (cb_deint.SelectedIndex != -1)
                 {
                     filters = filters + cb_deint.SelectedItem.ToString() + "=" + cb_de_mode.SelectedIndex.ToString() + ":" + cb_de_parity.SelectedIndex.ToString() + ":" + cb_de_deint.SelectedIndex.ToString() + '\u0022';
                 }
-                
+
                 if (trailer_vparam.Length > 0) filters = filters + trailer_vparam + '\u0022';
 
                 video_encoder_param = video_encoder_param + " " + filters;
@@ -2063,9 +2063,9 @@ namespace FFBatch
                     filters = filters + cb_deint.SelectedItem.ToString() + "=" + cb_de_mode.SelectedIndex.ToString() + ":" + cb_de_parity.SelectedIndex.ToString() + ":" + cb_de_deint.SelectedIndex.ToString() + ",";
                 }
                 if (trailer_vparam.Length > 0) filters = filters + trailer_vparam + ",";
-                
+
                 filters = filters.Substring(0, filters.Length - 1);
-                video_encoder_param = video_encoder_param + " " + filters + '\u0022' + " ";                
+                video_encoder_param = video_encoder_param + " " + filters + '\u0022' + " ";
             }
 
             Decimal v_sp = 0;
@@ -2082,7 +2082,7 @@ namespace FFBatch
                 if (n_speed.Value < 0)
                 {
                     v_sp = 1 + Math.Abs(n_speed.Value / 100);
-                    a_sp = Math.Round(1 / v_sp,3);
+                    a_sp = Math.Round(1 / v_sp, 3);
                 }
 
                 if (chk_factor.Checked == false)
@@ -2118,7 +2118,7 @@ namespace FFBatch
                 cb_profile.SelectedIndex = 0;
             }
             if (Combo_encoders.SelectedIndex == Combo_encoders.FindString("libvvenc"))
-            {                
+            {
                 cb_level.SelectedIndex = cb_level.FindString("5.1");
             }
         }
@@ -2166,7 +2166,7 @@ namespace FFBatch
             switch (cb_resize.SelectedIndex)
             {
                 case 0:
-                    lbl_a_ratio.Text = Math.Round(n_width.Value / n_height.Value,2).ToString();
+                    lbl_a_ratio.Text = Math.Round(n_width.Value / n_height.Value, 2).ToString();
                     break;
                 case 1:
                     lbl_a_ratio.Text = "16:9";
@@ -2308,30 +2308,30 @@ namespace FFBatch
 
             String duracion = String.Empty;
             List<string> std_out = new List<string>();
-            consola_hw.Start();            
+            consola_hw.Start();
 
             while (!consola_hw.StandardOutput.EndOfStream)
             {
-                std_out.Add(consola_hw.StandardOutput.ReadLine());                
+                std_out.Add(consola_hw.StandardOutput.ReadLine());
             }
             consola_hw.WaitForExit();
             consola_hw.Close();
             foreach (String str in std_out)
             {
                 if (str.ToLower().Contains("is not recognized by ffmpeg"))
-                {                    
-                    MessageBox.Show(Properties.Strings.enc_not_sup1 + curr_ff.Replace("FFmpeg version", "") + Environment.NewLine + Environment.NewLine + Properties.Strings.enc_not_sup2, Properties.Strings.enc_not_sup3, MessageBoxButtons.OK, MessageBoxIcon.Error) ;
+                {
+                    MessageBox.Show(Properties.Strings.enc_not_sup1 + curr_ff.Replace("FFmpeg version", "") + Environment.NewLine + Environment.NewLine + Properties.Strings.enc_not_sup2, Properties.Strings.enc_not_sup3, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     encoder_supp = false;
                     break;
                 }
-            }            
+            }
         }
 
         private void wz_end_Initialize(object sender, AeroWizard.WizardPageInitEventArgs e)
         {
             lbl_vcard.Text = "";
             lbl_help.Text = "";
-            pic_warn2.Visible = false;            
+            pic_warn2.Visible = false;
 
             Properties.Settings.Default.wiz_vid = Combo_encoders.SelectedIndex;
             Properties.Settings.Default.wiz_aud = cb_audio_encoder.SelectedIndex;
@@ -2385,7 +2385,6 @@ namespace FFBatch
             if (hw_enc.Contains("h264_qsv") || hw_enc.Contains("hevc_qsv"))
             {
                 ManagementObjectSearcher mosProcessor = new ManagementObjectSearcher("SELECT * FROM Win32_Processor");
-                string Procname = null;
 
                 foreach (ManagementObject moProcessor in mosProcessor.Get().Cast<ManagementObject>())
                 {
@@ -2763,8 +2762,8 @@ namespace FFBatch
         }
 
         private void reset_v_params()
-        {            
-            video_encoder_param = String.Empty;            
+        {
+            video_encoder_param = String.Empty;
             libx264_params = String.Empty;
             libx265_params = String.Empty;
             h264_qsv_params = String.Empty;
@@ -2785,7 +2784,7 @@ namespace FFBatch
             if (Combo_encoders.SelectedIndex == Combo_encoders.FindString("copy"))
             {
                 video_encoder_param = "-c:v copy";
-                wz1_1.Suppress = true;                
+                wz1_1.Suppress = true;
             }
             else wz2.Suppress = false;
             if (Combo_encoders.SelectedIndex == Combo_encoders.FindString("libx264"))
@@ -2845,7 +2844,7 @@ namespace FFBatch
 
             if (Combo_encoders.SelectedIndex == Combo_encoders.FindString("libsvtav1"))
             {
-                video_encoder_param = "-c:v libsvtav1";                
+                video_encoder_param = "-c:v libsvtav1";
                 if (cb_preset.SelectedIndex != -1) libsvtav1_params = " -preset " + cb_preset.SelectedItem.ToString().Replace(" (slow)", "").Replace(" (fast)", "");
                 if (cb_profile.SelectedIndex != -1) libsvtav1_params = libsvtav1_params + " -profile " + cb_profile.SelectedItem.ToString();
                 if (cb_level.SelectedIndex != -1) libsvtav1_params = libsvtav1_params + " -level " + cb_level.SelectedItem.ToString();
@@ -3546,7 +3545,6 @@ namespace FFBatch
                 }
                 video_encoder_param = video_encoder_param + dnxhr_params;
             }
-            MessageBox.Show(video_encoder_param);
         }
 
         private void wz1_Commit(object sender, AeroWizard.WizardPageConfirmEventArgs e)
@@ -3567,7 +3565,7 @@ namespace FFBatch
                 e.Cancel = true;
             }
 
-            if (curr_ff.ToLower().Contains("essential")) 
+            if (curr_ff.ToLower().Contains("essential"))
             {
                 if (Combo_encoders.SelectedItem.ToString().Contains("nvenc") || Combo_encoders.SelectedItem.ToString().Contains("amf"))
                 {
@@ -3607,12 +3605,12 @@ namespace FFBatch
         private void wz2_Commit(object sender, AeroWizard.WizardPageConfirmEventArgs e)
         {
             if (trailer_vparam.Length > 0 && chk_no_aud_tr.Checked)
-            {            
-                    audio_encoder_param = "-an";
-                    return;
+            {
+                audio_encoder_param = "-an";
+                return;
             }
 
-            
+
 
             if (trailer_vparam.Length > 0 && !chk_no_aud_tr.Checked && cb_audio_encoder.SelectedItem.ToString() == "none")
             {
@@ -3620,7 +3618,7 @@ namespace FFBatch
                 e.Cancel = true;
                 return;
             }
-                        
+
             if (trailer_aparam.Length > 0 && cb_audio_encoder.SelectedItem.ToString() == "copy" && !chk_no_aud_tr.Checked)
             {
                 MessageBox.Show(FFBatch.Properties.Strings.none_copy);
@@ -3804,7 +3802,6 @@ namespace FFBatch
             }
 
             Decimal a_sp = 0;
-            Decimal const1 = 0.5M;
             String afilter = String.Empty;
             String speed_a = String.Empty;
             String normalize = String.Empty;
@@ -3823,12 +3820,12 @@ namespace FFBatch
                 }
                 speed_a = "atempo=" + "'" + a_sp.ToString().Replace(",", ".") + "'";
                 if (chk_normalize.Checked)
-                {   
+                {
                     normalize = "loudnorm";
                     speed_a = '\u0022' + speed_a + "," + normalize + "," + '\u0022';
                     afilter = afilter + speed_a;
                 }
-                else afilter = afilter + speed_a;             
+                else afilter = afilter + speed_a;
             }
             else if (chk_normalize.Checked)
             {
@@ -3838,7 +3835,7 @@ namespace FFBatch
             }
             else
             {
-                if (trailer_aparam.Length > 0 ) afilter = " -filter:a " + trailer_aparam;
+                if (trailer_aparam.Length > 0) afilter = " -filter:a " + trailer_aparam;
             }
 
             audio_encoder_param = audio_encoder_param + " " + afilter + " ";
@@ -4133,9 +4130,13 @@ namespace FFBatch
         }
         private void BG1_DoWork(object sender, DoWorkEventArgs e)
         {
-            this.InvokeEx(f => this.Cursor = Cursors.WaitCursor);
-            this.InvokeEx(f => f.wizardControl1.Enabled = false);
-            this.InvokeEx(f => f.wizardControl1.Pages[6].AllowNext = false);
+            this.Invoke(new MethodInvoker(delegate
+            {
+                this.Cursor = Cursors.WaitCursor;
+                wizardControl1.Enabled = false;
+                wizardControl1.Pages[6].AllowNext = false;
+            }));
+
             ListBox LB1_o = new ListBox();
             Process consola_pre = new Process();
             String file_prueba = "";
@@ -4162,19 +4163,26 @@ namespace FFBatch
                     catch (System.Exception excpt)
                     {
                         MessageBox.Show(FFBatch.Properties.Strings.error + " " + excpt.Message, FFBatch.Properties.Strings.write_error2, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+                        }));
                         return;
                     }
                 }
 
                 String ext_output = String.Empty;
-                this.InvokeEx(f => ext_output = cb_container.SelectedItem.ToString());
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    ext_output = cb_container.SelectedItem.ToString();
+                }));
+
                 if (ext_output.Length == 0) ext_output = Path.GetExtension(file_prueba);
 
 
                 String textbox_params = wiz_params;
                 String file_prueba2 = file_prueba;
-                
+
                 while (textbox_params.Contains("%fn"))
                 {
                     if (textbox_params.Contains("%fn"))
@@ -4190,7 +4198,7 @@ namespace FFBatch
                         textbox_params = textbox_params.Replace("%ff", Path.GetFileName(file_prueba));
                     }
                 }
-                                
+
                 String to_replace = String.Empty;
                 int addit = 0;
 
@@ -4328,18 +4336,26 @@ namespace FFBatch
                 consola_pre.StartInfo.StandardErrorEncoding = Encoding.UTF8;
                 consola_pre.StartInfo.UseShellExecute = false;
                 consola_pre.StartInfo.CreateNoWindow = true;
-                consola_pre.EnableRaisingEvents = true;                
+                consola_pre.EnableRaisingEvents = true;
                 consola_pre.Start();
 
                 while (!consola_pre.StandardError.EndOfStream)
                 {
-                    this.InvokeEx(f => LB1_o.Items.Add(consola_pre.StandardError.ReadLine()));
-                    this.InvokeEx(f => LB1_o.TopIndex = LB1_o.Items.Count - 1);
-                    this.InvokeEx(f => LB1_o.Refresh());
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        LB1_o.Items.Add(consola_pre.StandardError.ReadLine());
+                        LB1_o.TopIndex = LB1_o.Items.Count - 1;
+                        LB1_o.Refresh();
+                    }));
+
                 }
                 consola_pre.WaitForExit();
                 consola_pre.StartInfo.Arguments = String.Empty;
-                this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    this.Cursor = Cursors.Arrow;
+                }));
+
             });
 
             if (!tt.Wait(1500) && consola_pre.StartInfo.Arguments != String.Empty)
@@ -4347,9 +4363,13 @@ namespace FFBatch
                 consola_pre.Kill();
                 pic_status.Image = img_status.Images[1];
                 preset_ok = true;
-                this.InvokeEx(f => lbl_help.Text = FFBatch.Properties.Strings.sel_seq_mul);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    lbl_help.Text = FFBatch.Properties.Strings.sel_seq_mul;
+                    this.Cursor = Cursors.Arrow;
+                }));
+
                 tried_ok = true;
-                this.InvokeEx(f => this.Cursor = Cursors.Arrow);
 
                 if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
                 {
@@ -4362,9 +4382,13 @@ namespace FFBatch
                         catch { }
                     }
                 }
-               
+
                 LB1_o.Items.Clear();
-                this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    this.Cursor = Cursors.Arrow;
+                }));
+
                 return;
             }
 
@@ -4374,7 +4398,11 @@ namespace FFBatch
                 {
                     pic_status.Image = img_status.Images[2];
                     preset_ok = false;
-                    this.InvokeEx(f => lbl_help.Text = FFBatch.Properties.Strings.invalid_p);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        lbl_help.Text = FFBatch.Properties.Strings.invalid_p;
+                    }));
+
                     if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
                     {
                         foreach (String file in Directory.GetFiles(destino_test))
@@ -4394,7 +4422,11 @@ namespace FFBatch
                         try { System.IO.Directory.Delete(destino_test); } catch { }
                     }
 
-                    this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        this.Cursor = Cursors.Arrow;
+                    }));
+
                     foreach (String lin in LB1_o.Items)
                     {
                         if (lin.Contains("not load the requested plugin") || lin.Contains("Cannot load nvcuda.dll"))
@@ -4402,10 +4434,14 @@ namespace FFBatch
                             unsupported = true;
                         }
                     }
-                    if (unsupported == true) MessageBox.Show(FFBatch.Properties.Strings.test_fail1 + " " + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.unsup_enc + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + Properties.Strings.try_pr, Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    else this.InvokeEx(f => MessageBox.Show(this, FFBatch.Properties.Strings.test_fail1 + " " + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + Properties.Strings.try_pr, "FFmpeg " + Properties.Strings.Try_current_preset + " " + Properties.Strings.failed, MessageBoxButtons.OK, MessageBoxIcon.Error));
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        if (unsupported == true) MessageBox.Show(FFBatch.Properties.Strings.test_fail1 + " " + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.unsup_enc + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + Properties.Strings.try_pr, Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        else MessageBox.Show(this, FFBatch.Properties.Strings.test_fail1 + " " + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + Properties.Strings.try_pr, "FFmpeg " + Properties.Strings.Try_current_preset + " " + Properties.Strings.failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-                    this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+                        this.Cursor = Cursors.Arrow;
+                    }));
+
                     tried_ok = false;
                     return;
                 }
@@ -4432,13 +4468,20 @@ namespace FFBatch
                     }
                     pic_status.Image = img_status.Images[1];
                     preset_ok = true;
-                    this.InvokeEx(f => lbl_help.Text = FFBatch.Properties.Strings.sel_seq_mul);
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        lbl_help.Text = FFBatch.Properties.Strings.sel_seq_mul;
+                        this.Cursor = Cursors.Arrow;
+                    }));
                     tried_ok = true;
-                    this.InvokeEx(f => this.Cursor = Cursors.Arrow);
                 }
             }
             //END try preset
-            this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+
+            this.Invoke(new MethodInvoker(delegate
+            {
+                this.Cursor = Cursors.Arrow;
+            }));
 
             if (Directory.Exists(destino_test))
             {
@@ -4481,7 +4524,11 @@ namespace FFBatch
                 }
                 catch { }
             }
-            this.InvokeEx(f => f.wizardControl1.Enabled = true);
+            this.Invoke(new MethodInvoker(delegate
+            {
+                wizardControl1.Enabled = true;
+            }));
+
             wizardControl1.Pages[6].AllowNext = true;
         }
 
@@ -4584,7 +4631,10 @@ namespace FFBatch
             }
             consola_pre.WaitForExit(1000);
             consola_pre.StartInfo.Arguments = String.Empty;
-            this.InvokeEx(f => this.Cursor = Cursors.Arrow);
+            this.Invoke(new MethodInvoker(delegate
+            {
+                this.Cursor = Cursors.Arrow;
+            }));
 
             if (bad_chars == false)
             {
@@ -4903,7 +4953,7 @@ namespace FFBatch
             pic_1.Image = images.Images[6];
             wizardControl1.Pages[1].AllowNext = true;
         }
-                
+
         private void combo_presets_ext_SelectedIndexChanged(object sender, EventArgs e)
         {
             String app_location = Application.StartupPath;
@@ -5010,7 +5060,7 @@ namespace FFBatch
                 {
                     combo_presets_ext.Items.Add(line.Substring(4, line.LastIndexOf("&") - 5));
                 }
-            }            
+            }
         }
 
         private void wz_0_1_Commit(object sender, AeroWizard.WizardPageConfirmEventArgs e)
@@ -5034,7 +5084,7 @@ namespace FFBatch
                 wizardControl1.CancelButtonText = Properties.Strings.cancel;
                 wizardControl1.FinishButtonText = Properties.Strings.finish;
             }
-            temp_dur = lv1_dur;            
+            temp_dur = lv1_dur;
         }
 
         private void refresh_lang()
@@ -5048,7 +5098,9 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            
+                res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
+            
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -5145,7 +5197,7 @@ namespace FFBatch
 
         private void n_speed_ValueChanged(object sender, EventArgs e)
         {
-            
+
             if (n_speed.Value != 0)
             {
                 foreach (Control ct in wz1_1.Controls) if (ct.Name != n_speed.Name) ct.Enabled = false;
@@ -5186,7 +5238,7 @@ namespace FFBatch
         }
 
         private void wz1_1_Initialize(object sender, AeroWizard.WizardPageInitEventArgs e)
-        {                        
+        {
             video_encoder_param = String.Empty;
             commit_video_1();
         }
@@ -5210,7 +5262,7 @@ namespace FFBatch
 
         private void n_height_ValueChanged(object sender, EventArgs e)
         {
-            get_aspect();            
+            get_aspect();
         }
 
         private void get_aspect()
@@ -5245,8 +5297,8 @@ namespace FFBatch
         }
 
         private void btn_crop_wiz_Click(object sender, EventArgs e)
-        {            
-            if (lv1_item.Length  == 0)
+        {
+            if (lv1_item.Length == 0)
             {
                 MessageBox.Show(Properties.Strings.list_empty);
                 return;
@@ -5308,17 +5360,17 @@ namespace FFBatch
             pic_warn_two.Visible = false;
             pic_warn_silence.Visible = false;
             pic_warn_img_v.Visible = false;
-            pic_1.Image = images.Images[0];            
-            wizardControl1.Pages[1].AllowNext = true;            
+            pic_1.Image = images.Images[0];
+            wizardControl1.Pages[1].AllowNext = true;
         }
 
         private void wz_trailer_Commit(object sender, AeroWizard.WizardPageConfirmEventArgs e)
         {
             if (lbl_dur.Text == "0" && lv1_item.Length > 0) e.Cancel = true;
-            
+
             String ss_t = "";
             String to_t = "";
-                        
+
             if (check_enable_trailer_start.Enabled && check_enable_trailer_start.Checked)
             {
                 ss_t = "-ss " + txt_trailer_init.Text;
@@ -5331,7 +5383,7 @@ namespace FFBatch
             {
                 String to_time = "%fdur-" + (TimeSpan.Parse(txt_trailer_final.Text).TotalSeconds).ToString();
                 to_t = "-to " + to_time;
-                if (chk_dur_trail_end.Enabled && chk_dur_trail_end .Checked)
+                if (chk_dur_trail_end.Enabled && chk_dur_trail_end.Checked)
                 {
                     to_t = "-to %fdur" + txt_trailer_end_dur.Text;
                 }
@@ -5339,18 +5391,18 @@ namespace FFBatch
             trailer_vparam = "select='lt(mod(t," + n_interval_secs.Value.ToString() + ")," + n_fragment_secs.Value.ToString().Replace(",", ".") + ")',setpts=N/FRAME_RATE/TB";
             if (!chk_no_aud_tr.Checked) trailer_aparam = "aselect='lt(mod(t," + n_interval_secs.Value.ToString() + ")," + n_fragment_secs.Value.ToString().Replace(",", ".") + ")',asetpts=N/SR/TB";
             else trailer_aparam = "-an";
-            
+
             pre_input = ss_t + " " + to_t;
 
             if (chk_trailer_dur.Checked)
             {
-                trailer_vparam = "select='lt(mod(t,%fdur/" + n_trailer_secs.Value.ToString() + ")," + n_fragment_secs.Value.ToString().Replace(",", ".") + ")',setpts=N/FRAME_RATE/TB"; 
+                trailer_vparam = "select='lt(mod(t,%fdur/" + n_trailer_secs.Value.ToString() + ")," + n_fragment_secs.Value.ToString().Replace(",", ".") + ")',setpts=N/FRAME_RATE/TB";
                 trailer_aparam = "aselect='lt(mod(t,%fdur/" + n_trailer_secs.Value.ToString() + ")," + n_fragment_secs.Value.ToString().Replace(",", ".") + ")',asetpts=N/SR/TB" + " -t " + n_trailer_secs.Value.ToString() + " ";
             }
         }
 
         private void wz_trailer_Initialize(object sender, AeroWizard.WizardPageInitEventArgs e)
-        {            
+        {
             trailer_vparam = String.Empty;
             trailer_aparam = String.Empty;
             pre_input = String.Empty;
@@ -5359,7 +5411,7 @@ namespace FFBatch
         }
 
         private void get_fdur()
-        {            
+        {
             String dur_secs = lv1_dur.ToString();
             int length = 0;
             String dur_2 = String.Empty;
@@ -5384,22 +5436,24 @@ namespace FFBatch
 
                     dur_2 = TimeSpan.Parse(dur_secs).TotalSeconds.ToString();
                     result_init = Convert.ToDouble(new DataTable().Compute(dur_2 + txt_init_trailer_dur.Text, null));
-                    
+
                     TimeSpan t = TimeSpan.FromSeconds(result_init);
                     String tx_elapsed = string.Format("{0:D2}:{1:D2}:{2:D2}",
                         t.Hours,
                         t.Minutes,
                         t.Seconds);
-                    
+
                     txt_trailer_init.Text = tx_elapsed;
                 }
-                catch { 
-                    
+                catch
+                {
+
                     txt_trailer_init.Text = "00:00:00";
                     result_init = 0;
-                };
+                }
+                ;
             }
-            
+
             if (chk_dur_trail_end.Enabled && chk_dur_trail_end.Checked)
             {
                 try //End
@@ -5421,33 +5475,31 @@ namespace FFBatch
                     result_end = Convert.ToDouble(new DataTable().Compute(dur_2 + txt_trailer_end_dur.Text, null));
                     //lbl_end_trailer.Text = Math.Round(result).ToString();
                     result_end = TimeSpan.Parse(lv1_dur).TotalSeconds - result_end;
-                                        
+
                     TimeSpan t = TimeSpan.FromSeconds(result_end);
 
                     String tx_elapsed = string.Format("{0:D2}:{1:D2}:{2:D2}",
                         t.Hours,
                         t.Minutes,
-                        t.Seconds);                    
-                        txt_trailer_final.Text = tx_elapsed;
+                        t.Seconds);
+                    txt_trailer_final.Text = tx_elapsed;
                 }
 
-                catch {
-                    
+                catch
+                {
+
                     txt_trailer_final.Text = "00:00:00";
                     result_end = 0;
                 }
-            }            
-    }
+            }
+        }
 
         private void get_trailer_info()
         {
             if (lv1_dur.Length > 0 && n_fragment_secs.Value > 0)
             {
-                Double dur_secs = TimeSpan.Parse(lv1_dur).TotalSeconds;                
+                Double dur_secs = TimeSpan.Parse(lv1_dur).TotalSeconds;
                 Decimal dur_secs_d = Convert.ToDecimal(dur_secs);
-                Double temp_secs = 0;
-                Decimal dur_start = 0;
-                Decimal dur_end = 0;
                 Double init_time = 0;
                 Double end_time = 0;
                 Decimal fragments = dur_secs_d / n_interval_secs.Value;
@@ -5490,7 +5542,7 @@ namespace FFBatch
                 }
 
                 if (chk_trailer_dur.Checked == false)
-                {                 
+                {
                     if (length <= 0) length = 0;
                     lbl_dur.Text = Math.Ceiling(length).ToString();
                 }
@@ -5501,13 +5553,13 @@ namespace FFBatch
                     lbl_dur.Text = n_trailer_secs.Value.ToString();
                     Double dur = 0;
                     if (lv1_dur.Length > 0)
-                    {                        
+                    {
                         dur = TimeSpan.Parse(lv1_dur).TotalSeconds;
                         if ((decimal)dur > n_trailer_secs.Value) n_interval_secs.Value = Math.Round((decimal)dur / n_fragment_secs.Value / n_trailer_secs.Value);
                         else
                         {
                             n_trailer_secs.Value = (decimal)dur;
-                        }                        
+                        }
                     }
                 }
             }
@@ -5535,35 +5587,35 @@ namespace FFBatch
                 txt_trailer_end_dur.Enabled = true;
                 txt_trailer_final.Enabled = false;
                 get_fdur();
-                
+
             }
             else
             {
                 txt_trailer_end_dur.Enabled = false;
-                txt_trailer_final.Enabled = true;                
+                txt_trailer_final.Enabled = true;
             }
             get_trailer_info();
         }
 
         private void check_enable_trailer_start_CheckedChanged(object sender, EventArgs e)
-        {           
-                if (check_enable_trailer_start.Checked)
+        {
+            if (check_enable_trailer_start.Checked)
+            {
+                txt_trailer_init.Enabled = true;
+                chk_init_trailer_time.Enabled = true;
+                DateTime t = new DateTime();
+                if (DateTime.TryParse(txt_trailer_init.Text, out t))
                 {
-                    txt_trailer_init.Enabled = true;
-                    chk_init_trailer_time.Enabled = true;                 
-                    DateTime t = new DateTime();
-                    if (DateTime.TryParse(txt_trailer_init.Text, out t))
-                    {
-                        get_trailer_info();
-                    }
+                    get_trailer_info();
+                }
             }
-                else
-                {
-                    chk_init_trailer_time.Enabled = false;
-                    chk_init_trailer_time.Checked = false;
-                    txt_trailer_init.Enabled = false;
-                    get_trailer_info();                                 
-                }                   
+            else
+            {
+                chk_init_trailer_time.Enabled = false;
+                chk_init_trailer_time.Checked = false;
+                txt_trailer_init.Enabled = false;
+                get_trailer_info();
+            }
         }
 
         private void check_enable_trailer_end_CheckedChanged(object sender, EventArgs e)
@@ -5577,7 +5629,7 @@ namespace FFBatch
             {
                 chk_dur_trail_end.Enabled = false;
                 chk_dur_trail_end.Checked = false;
-                txt_trailer_end_dur.Enabled = false;                
+                txt_trailer_end_dur.Enabled = false;
             }
             get_trailer_info();
 
@@ -5593,7 +5645,7 @@ namespace FFBatch
             else
             {
                 txt_init_trailer_dur.Enabled = false;
-                txt_trailer_init.Enabled = true;                
+                txt_trailer_init.Enabled = true;
             }
             get_fdur();
             get_trailer_info();
@@ -5601,13 +5653,13 @@ namespace FFBatch
 
         private void txt_init_trailer_dur_TextChanged(object sender, EventArgs e)
         {
-            get_fdur();            
+            get_fdur();
         }
 
         private void txt_trailer_end_dur_TextChanged(object sender, EventArgs e)
         {
             get_fdur();
-            
+
         }
 
         private void txt_trailer_init_TextChanged(object sender, EventArgs e)
