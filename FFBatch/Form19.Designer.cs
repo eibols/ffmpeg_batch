@@ -42,8 +42,11 @@ namespace FFBatch
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.chk_blu = new System.Windows.Forms.CheckBox();
+            this.pic_bl = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_bl)).BeginInit();
             this.SuspendLayout();
             // 
             // textBox1
@@ -61,8 +64,8 @@ namespace FFBatch
             // 
             // btn_cancel
             // 
-            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.Name = "btn_cancel";
             this.btn_cancel.UseVisualStyleBackColor = true;
             this.btn_cancel.Click += new System.EventHandler(this.button2_Click);
@@ -92,22 +95,21 @@ namespace FFBatch
             // 
             // panel1
             // 
-            resources.ApplyResources(this.panel1, "panel1");
             this.panel1.BackColor = System.Drawing.SystemColors.InactiveBorder;
             this.panel1.Controls.Add(this.button1);
-            this.panel1.Controls.Add(this.button3);
             this.panel1.Controls.Add(this.btn_cancel);
+            resources.ApplyResources(this.panel1, "panel1");
             this.panel1.Name = "panel1";
             // 
             // contextMenuStrip1
             // 
-            resources.ApplyResources(this.contextMenuStrip1, "contextMenuStrip1");
             this.contextMenuStrip1.Name = "contextMenuStrip1";
+            resources.ApplyResources(this.contextMenuStrip1, "contextMenuStrip1");
             // 
             // label3
             // 
-            resources.ApplyResources(this.label3, "label3");
             this.label3.BackColor = System.Drawing.Color.WhiteSmoke;
+            resources.ApplyResources(this.label3, "label3");
             this.label3.Name = "label3";
             // 
             // label4
@@ -115,12 +117,28 @@ namespace FFBatch
             resources.ApplyResources(this.label4, "label4");
             this.label4.Name = "label4";
             // 
+            // chk_blu
+            // 
+            resources.ApplyResources(this.chk_blu, "chk_blu");
+            this.chk_blu.Name = "chk_blu";
+            this.chk_blu.UseVisualStyleBackColor = true;
+            this.chk_blu.CheckedChanged += new System.EventHandler(this.chk_blu_CheckedChanged);
+            // 
+            // pic_bl
+            // 
+            resources.ApplyResources(this.pic_bl, "pic_bl");
+            this.pic_bl.Name = "pic_bl";
+            this.pic_bl.TabStop = false;
+            // 
             // Form19
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btn_cancel;
+            this.Controls.Add(this.button3);
+            this.Controls.Add(this.pic_bl);
+            this.Controls.Add(this.chk_blu);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.panel1);
@@ -135,6 +153,7 @@ namespace FFBatch
             this.Load += new System.EventHandler(this.Form19_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pic_bl)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -152,5 +171,7 @@ namespace FFBatch
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.Label label3;
         public System.Windows.Forms.Label label4;
+        public System.Windows.Forms.CheckBox chk_blu;
+        public System.Windows.Forms.PictureBox pic_bl;
     }
 }

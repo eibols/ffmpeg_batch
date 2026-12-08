@@ -6,8 +6,6 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Linq;
-
-//using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -190,7 +188,9 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+           
+                res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
+         
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -307,14 +307,12 @@ namespace FFBatch
             if (this.Width < 1113) this.Width = 1113;
             if (this.Height < 571) this.Height = 571;
         }
-
         private void btn_cancel_Click(object sender, EventArgs e)
         {
             start_jobs = false;
             view_logs = false;
             this.Close();
         }
-
         public Form16()
         {
             InitializeComponent();

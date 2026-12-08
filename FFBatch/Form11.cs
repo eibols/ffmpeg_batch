@@ -77,8 +77,9 @@ namespace FFBatch
 
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
-            ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            ctrl.SuspendLayout();            
+                res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
+            
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -111,9 +112,31 @@ namespace FFBatch
             Process[] localByName = Process.GetProcessesByName("ffmpeg");
             foreach (Process p in localByName)
             {
-                if (p.Id == procId)
+                try
                 {
-                    p.Kill();
+                    if (p.Id == procId)
+                    {
+                        p.Kill();
+                    }
+                }
+                catch
+                {
+                    Thread.Sleep(500);
+                    Process[] localByName2 = Process.GetProcessesByName("ffmpeg");
+                    foreach (Process p2 in localByName2)
+                    {
+                        try
+                        {
+                            if (p2.Id == procId)
+                            {
+                                p2.Kill();
+                            }
+                        }
+                        catch
+                        {
+                            this.Close();
+                        }
+                    }
                 }
             }
         }

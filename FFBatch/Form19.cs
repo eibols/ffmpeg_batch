@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -22,6 +23,8 @@ namespace FFBatch
 
         public Boolean canceled = false;
         public Boolean subfs = false;
+        public Bitmap _original;
+        private Boolean _isGrayscale = false;
 
         private void button2_Click(object sender, EventArgs e)
         {
@@ -45,10 +48,54 @@ namespace FFBatch
             this.Close();
         }
 
+        public static long GetFolderSizeSafe(string folderPath)
+        {
+            long size = 0;
+            var dirInfo = new DirectoryInfo(folderPath);
+
+            foreach (var file in dirInfo.EnumerateFiles("*", SearchOption.AllDirectories))
+            {
+                try { size += file.Length; }
+                catch (UnauthorizedAccessException) { /* skip protected files */ }
+                catch (FileNotFoundException) { /* skip files deleted mid-enumeration */ }
+            }
+
+            return size;
+        }
+        public static Bitmap ToGrayscaleDisabled(Bitmap original)
+        {
+            Bitmap result = new Bitmap(original.Width, original.Height);
+
+            using (Graphics g = Graphics.FromImage(result))
+            {
+                float scale = 0.3f;  // reduce contrast
+                float offset = 0.55f; // push toward light grey
+
+                var colorMatrix = new ColorMatrix(new float[][]
+                {
+            new float[] { 0.299f * scale, 0.299f * scale, 0.299f * scale, 0,      0 },
+            new float[] { 0.587f * scale, 0.587f * scale, 0.587f * scale, 0,      0 },
+            new float[] { 0.114f * scale, 0.114f * scale, 0.114f * scale, 0,      0 },
+            new float[] { 0,              0,              0,              1,      0 },
+            new float[] { offset,         offset,         offset,         0,      1 }
+                });
+
+                var attrs = new ImageAttributes();
+                attrs.SetColorMatrix(colorMatrix);
+
+                g.DrawImage(original,
+                    new Rectangle(0, 0, original.Width, original.Height),
+                    0, 0, original.Width, original.Height,
+                    GraphicsUnit.Pixel, attrs);
+            }
+
+            return result;
+        }
         private void Form19_Load(object sender, EventArgs e)
         {
             refresh_lang();
             this.Text = FFBatch.Properties.Strings.man_path;
+            chk_blu.Text = Properties.Strings.blu_p1;
             textBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             textBox1.AutoCompleteSource = AutoCompleteSource.FileSystem;
             canceled = true;
@@ -69,6 +116,12 @@ namespace FFBatch
                 this.BackColor = Color.FromArgb(255, 64, 64, 64);
             }
             foreach (Control ct in this.Controls) ct.AccessibleDescription = ct.Text;
+
+            pic_bl.Image = ToGrayscaleDisabled(_original);
+            _isGrayscale = true;
+
+            pic_bl.Left = chk_blu.Left + chk_blu.Width + 2;
+            pic_bl.Top = chk_blu.Top + 1;
         }
 
         public void UpdateColorDark(Control myControl)
@@ -92,7 +145,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -102,13 +155,22 @@ namespace FFBatch
         {
             if (e.KeyCode == Keys.Enter) button1.PerformClick();
         }
-
         private void button3_Click(object sender, EventArgs e)
         {
             FolderBrowserDialog fd = new FolderBrowserDialog();
             fd.ShowNewFolderButton = false;
+            if (chk_blu.Checked == true)
+            {
+                fd.Description = fd.Description + " (Bluray)";
+            }
             if (fd.ShowDialog() == DialogResult.OK)
                 textBox1.Text = fd.SelectedPath;
+        }
+
+        private void chk_blu_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chk_blu.Checked) pic_bl.Image = _original;
+            else pic_bl.Image = ToGrayscaleDisabled(_original);
         }
     }
 }

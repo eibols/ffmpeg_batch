@@ -125,10 +125,10 @@
     <value>342, 20</value>
   </data>
   <data name="button1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>184, 13</value>
+    <value>334, 12</value>
   </data>
   <data name="btn_cancel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>263, 13</value>
+    <value>413, 12</value>
   </data>
   <data name="btn_cancel.Text" xml:space="preserve">
     <value>Annulla</value>
@@ -151,37 +151,37 @@
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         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
-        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
+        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
 </value>
   </data>
   <data name="button3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>342, 13</value>
+    <value>406, 49</value>
   </data>
   <data name="button3.Text" xml:space="preserve">
     <value>Sfoglia...</value>
   </data>
   <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>445, 58</value>
+    <value>509, 51</value>
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
     <value>289, 25</value>
@@ -193,7 +193,7 @@
     <value>Sottocartelle abilitate</value>
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>413, 143</value>
+    <value>485, 152</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

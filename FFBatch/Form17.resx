@@ -117,231 +117,62 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="cb_custom_med.Items12" xml:space="preserve">
-    <value>Bit depth</value>
-  </data>
-  <data name="cb_custom_med.Items13" xml:space="preserve">
-    <value>Scan type</value>
-  </data>
-  <data name="&gt;&gt;cb_col.Name" xml:space="preserve">
-    <value>cb_col</value>
-  </data>
-  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
-    <value>panel1</value>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="label1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="label3.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
-  <data name="label1.Text" xml:space="preserve">
-    <value>Select column type</value>
-  </data>
-  <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;btn_add_col.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;cb_custom_med.Name" xml:space="preserve">
-    <value>cb_custom_med</value>
-  </data>
-  <data name="cb_custom_med.Items7" xml:space="preserve">
-    <value>Display aspect ratio</value>
-  </data>
-  <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btn_add_col.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn_add_col.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-</value>
-  </data>
-  <data name="btn_all.Size" type="System.Drawing.Size, System.Drawing">
-    <value>67, 82</value>
-  </data>
-  <data name="cb_custom_med.Items9" xml:space="preserve">
-    <value>Frame rate</value>
-  </data>
-  <data name="cb_custom_med.Items18" xml:space="preserve">
-    <value>-----------------</value>
-  </data>
-  <data name="cb_custom_med.Items29" xml:space="preserve">
-    <value>Writing library</value>
-  </data>
-  <data name="&gt;&gt;btn_del_col.Name" xml:space="preserve">
-    <value>btn_del_col</value>
-  </data>
-  <data name="cb_custom_med.Items21" xml:space="preserve">
-    <value>Format/Info</value>
-  </data>
-  <data name="&gt;&gt;cb_custom_med.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="btn_add_col.Location" type="System.Drawing.Point, System.Drawing">
-    <value>200, 40</value>
-  </data>
-  <data name="&gt;&gt;label5.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="cb_custom_med.Items5" xml:space="preserve">
-    <value>Codec ID</value>
-  </data>
-  <data name="cb_custom_med.Items1" xml:space="preserve">
-    <value>-----------------</value>
-  </data>
-  <data name="&gt;&gt;label2.Name" xml:space="preserve">
-    <value>label2</value>
-  </data>
-  <data name="btn_add_col.Size" type="System.Drawing.Size, System.Drawing">
-    <value>25, 27</value>
-  </data>
-  <data name="&gt;&gt;label3.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;btn_del_col.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;btn_del_col.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="&gt;&gt;cb_col.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;cb_custom_med.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btn_del_col.Size" type="System.Drawing.Size, System.Drawing">
-    <value>70, 80</value>
-  </data>
-  <data name="cb_custom_med.Items27" xml:space="preserve">
-    <value>Bit depth</value>
-  </data>
-  <data name="&gt;&gt;btn_all.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn_add_col.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;btn_all.Name" xml:space="preserve">
-    <value>btn_all</value>
-  </data>
-  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>-1, 192</value>
-  </data>
-  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>395, 13</value>
-  </data>
-  <data name="label2.Text" xml:space="preserve">
-    <value>NOTE: Adding custom columns increases required time to read and add files to list.</value>
-  </data>
-  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>11, 7</value>
-  </data>
-  <data name="cb_custom_med.Size" type="System.Drawing.Size, System.Drawing">
-    <value>159, 21</value>
-  </data>
-  <data name="&gt;&gt;btn_all.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="btn_add_col.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;btn_add_col.Name" xml:space="preserve">
-    <value>btn_add_col</value>
-  </data>
-  <data name="cb_col.Items" xml:space="preserve">
-    <value />
-  </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btn_del_col.TabIndex" type="System.Int32, mscorlib">
-    <value>155</value>
-  </data>
-  <data name="cb_custom_med.Items17" xml:space="preserve">
-    <value>Language</value>
-  </data>
-  <data name="cb_custom_med.Items31" xml:space="preserve">
-    <value>-----------------</value>
-  </data>
-  <data name="cb_custom_med.Items28" xml:space="preserve">
-    <value>Compression mode</value>
-  </data>
-  <data name="cb_custom_med.Items2" xml:space="preserve">
-    <value>Format/Info</value>
-  </data>
-  <data name="cb_custom_med.TabIndex" type="System.Int32, mscorlib">
-    <value>158</value>
-  </data>
-  <data name="btn_del_col.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>BottomCenter</value>
-  </data>
-  <data name="cb_custom_med.Items25" xml:space="preserve">
-    <value>Channel layout</value>
-  </data>
-  <data name="cb_custom_med.Items26" xml:space="preserve">
-    <value>Sampling rate</value>
+  <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>40, 23</value>
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>97, 13</value>
   </data>
-  <data name="cb_custom_med.Items20" xml:space="preserve">
-    <value>-----------------</value>
+  <data name="label1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
   </data>
-  <data name="cb_custom_med.Items8" xml:space="preserve">
-    <value>Frame rate mode</value>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Select column type</value>
   </data>
   <data name="&gt;&gt;label1.Name" xml:space="preserve">
     <value>label1</value>
   </data>
-  <data name="cb_custom_med.Items23" xml:space="preserve">
-    <value>Bit rate mode</value>
+  <data name="&gt;&gt;label1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="cb_custom_med.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="&gt;&gt;label1.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
-  <data name="&gt;&gt;btn_add_col.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
+    <value>8</value>
   </data>
-  <data name="btn_all.Location" type="System.Drawing.Point, System.Drawing">
-    <value>132, 101</value>
+  <data name="cb_col.Items" xml:space="preserve">
+    <value />
   </data>
-  <data name="label3.TabIndex" type="System.Int32, mscorlib">
-    <value>154</value>
+  <data name="cb_col.Location" type="System.Drawing.Point, System.Drawing">
+    <value>43, 44</value>
   </data>
-  <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>258, 23</value>
+  <data name="cb_col.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 21</value>
   </data>
-  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>156, 17</value>
+  <data name="cb_col.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;cb_col.Name" xml:space="preserve">
+    <value>cb_col</value>
+  </data>
+  <data name="&gt;&gt;cb_col.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cb_col.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;cb_col.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="btn_all.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
   </data>
   <data name="btn_all.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -352,27 +183,81 @@
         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
-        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
+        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
 </value>
   </data>
-  <data name="cb_custom_med.Items3" xml:space="preserve">
-    <value>Format profile</value>
+  <data name="btn_all.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
   </data>
-  <data name="label5.TabIndex" type="System.Int32, mscorlib">
-    <value>157</value>
+  <data name="btn_all.Location" type="System.Drawing.Point, System.Drawing">
+    <value>132, 101</value>
+  </data>
+  <data name="btn_all.Size" type="System.Drawing.Size, System.Drawing">
+    <value>67, 82</value>
+  </data>
+  <data name="btn_all.TabIndex" type="System.Int32, mscorlib">
+    <value>152</value>
+  </data>
+  <data name="btn_all.Text" xml:space="preserve">
+    <value>Remove all columns</value>
+  </data>
+  <data name="btn_all.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>BottomCenter</value>
+  </data>
+  <data name="&gt;&gt;btn_all.Name" xml:space="preserve">
+    <value>btn_all</value>
+  </data>
+  <data name="&gt;&gt;btn_all.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_all.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btn_all.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>49, 68</value>
+  </data>
+  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 17</value>
+  </data>
+  <data name="label3.TabIndex" type="System.Int32, mscorlib">
+    <value>154</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>(First audio stream found)</value>
+  </data>
+  <data name="label3.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;label3.Name" xml:space="preserve">
+    <value>label3</value>
+  </data>
+  <data name="&gt;&gt;label3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label3.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="btn_del_col.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
   </data>
   <data name="btn_del_col.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -383,40 +268,329 @@
         ELsI6Akg+wtIfTqYzcQBNgfClgGxS1IrQPYyOOcXVBZlpmeUKBhaWloqOKbkJ6UqBFcWl6TmFit45iXn
         FxXkFyWWpKYA1ULcBwaCEIWgENMAarTQZKAyAMUDhPU5EBy+jGJnEGIIkFxaVAZlMjIZE+YjzJgjwcDg
         v5SBgeUPQsykl4FhgQ4DA/9UhJiaIQODgD4Dw745AMDGT/0ZOjZcAAAACXBIWXMAAAsMAAALDAE/QCLI
-        AAADMklEQVRYR9WUSVeTWRRFHZVliOloFKURiYASkFZCbEAlgIo9qAhGwSp/1v2nWdvzSFC/qlurdHYd
-        nMF3Bslee537zgC/Vdwyctwyctwyctwyctwyctwyctwyctwyctwyctwyctwyctwyctwyctwyctwyctwy
-        ctwycv5VTBWL1fbBgdFqGW/fGq93jRcvjGfPjJ0dY3vbaDaNhw+N+/eNe/eM27eNet24dctYXDTm5ozZ
-        GaM2bVy/bkxMGOPjxtiYMTpqDA0bly4ZFy8aA/1GX69RLhuFgpHPG7lzRk/BVv84N/VPvsxHioDX24cH
-        0PqIgGF3F16+RMAIGB49gs1NBIyAETAChvoqAoalJZifg9lZqNXgxg2YnIBqFa6OwZUrMDyMgBEwDAxA
-        Xx9UylAswPnzkMtBvoCA9UdZvsxHioAb7cND+PQJ3r2DvTfw6hU8fw5Pn8Ljx7C1BRsb8OABrK3DnTvQ
-        aMDKCiwvw8IC3LwJMzMwLeApibp2DcavCljQIyNw+TIMDsKFC9DfL+AKlErIMvT0CLyYgPXjWb7MR8pU
-        qdRot1oCPoL9fVkW8O5rNIuu5SeyvC3LzazlBFyvdywvLqJZyLKAa9NoFmgWAh5Hs0Cz6FgePLUs4L5e
-        NIsOcF7ABQGf/Vngj5rD0TG8f9+Zxd5eZxbJ8sksZDnNIllOwGtrsqxZrGoWyfLJLOZl+cdZTHZnkSxr
-        FiPeLGS5WJTdvIBLvwB8JLufPwtYW06W36RZJMvdWTyR5S1ZbspymsW6fvfu3e+Wl2U5MwtZ/jaLHywP
-        DWVn0SvLaRZpx6WygHM/BbzRPhbw339B2vJ+1/K34zu1rONresd3Oouu5ZPjS7OQ5TSLqoCT5dH/OL6T
-        WSTgCo2zOZnJ8mU+UgRcbR8fG1++GB8+mGZhOj7TLEzHZ5qFybLp+IzNLdMsTJZNszAdn8mynrcVY3nJ
-        mF8wWdbzVjPNwmTZZNkEbJqF6fhMx2eyrOdtQM+bnriKnriinrdyxRp/5v7/WYset4wct4wct4wct4wc
-        t4wct4wct4wct4wct4wct4wct4wct4wct4wct4wct4wct4wct4wbznwFnYK3QVw6xcQAAAAASUVORK5C
-        YII=
+        AAADHUlEQVRYR9WU2VKaaRRFcxVbRCaBiAODIEFEcUSmCCqg4hgjomhQTHce67wptbp+f+w2HFJJ3319
+        sW7W1a5d+5x3wLv/E0qYjhKmo4TpKGE6SpiOEqajhOkoYTpKmI4SpqOE6ShhOkqYjhKmo4TpKGE6SpiO
+        Eim3O9G/vxe6XaHdFr5cC5eXwvm5cHoqHB0J9bpwcCDs7Qm7u0KpJOTzQi4nbG4Ka2vC6oqQWRaWloRk
+        UojHhVhMiESEuXlhZkaYnhaCAcE/JXi9gsslOJ2CY1yYcEnh/XhqON+owNX+wz10H6Hdhutr+PwZzs/h
+        9BSOj6HRgIMD2NuD3V0olSBfgFwOtrZgfQ1WVyGTgXQaPiYhkYCFGESjMD8PMzMwPQ3BIPj94POC2wWT
+        k+BwgNNF4f14YzjfqMDF/sMDPD3B7S20buDqCi4u4OwMmk04PIRaDfb3oVKFchmKRdjZge1t2NiAbBZW
+        VmA5DakULC5CfAGiMQiHYXYWQiH48AECAfD5wOMBlwsmJmDSbQWuDufTgT2eYr/bhace3N1B+wauv8Dl
+        5aDlEzg+gkb9x5atwPm83fLmJqxZLa9AZhmWliCZhHgcYjGIROyWQ68tB8A/BV6vHdg5AS43hbHfDfz4
+        CL1n6HTsWbRa9iysll9m0bRnYbVsBa5UoFyCQsFu+WUW65B9O4uPg1lYLUchPGoWPnC7YdIJLs9/CNzr
+        wbdv0Lm3W76xZmG1PJjFyQkcHkG9bs+iWoVPn/5teTs3NIvlN7N40/Lc3I+zmJqyZ2Ht2OOlMOb4rcC1
+        /nMP/voTrC3fDVr+5/heWz6G+qjje53FoOWX47NmkbZnkYjbLUd+cnwvs7AC+yiOOU6G840KnOg/Pwvf
+        vwtfvwqdjnB7K7RawtWVcHEhnJ0JzabQOBRqNWF/X6hUhHJZKBaF3I6wvSWsbwjZrJDJCOm0kEoJi4vC
+        woIQjQrhsDA7K4RCQjAo+AOCb0pwuwSvT4p/OH791kxHCdNRwnSUMB0lTEcJ01HCdJQwHSVMRwnTUcJ0
+        lDAdJUxHCdNRwnSUMB0lTEcJ0/kbnYK3QcvPVzEAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="btn_add_col.TabIndex" type="System.Int32, mscorlib">
-    <value>159</value>
-  </data>
-  <data name="btn_all.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btn_del_col.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>TopCenter</value>
+  </data>
+  <data name="btn_del_col.Location" type="System.Drawing.Point, System.Drawing">
+    <value>57, 102</value>
+  </data>
+  <data name="btn_del_col.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 80</value>
+  </data>
+  <data name="btn_del_col.TabIndex" type="System.Int32, mscorlib">
+    <value>155</value>
+  </data>
+  <data name="btn_del_col.Text" xml:space="preserve">
+    <value>Remove last column</value>
+  </data>
+  <data name="btn_del_col.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>BottomCenter</value>
+  </data>
+  <data name="&gt;&gt;btn_del_col.Name" xml:space="preserve">
+    <value>btn_del_col</value>
+  </data>
+  <data name="&gt;&gt;btn_del_col.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_del_col.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btn_del_col.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;label2.Name" xml:space="preserve">
+    <value>label2</value>
+  </data>
+  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-1, 192</value>
+  </data>
+  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>448, 31</value>
+  </data>
+  <data name="panel1.TabIndex" type="System.Int32, mscorlib">
+    <value>156</value>
+  </data>
+  <data name="&gt;&gt;panel1.Name" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;panel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="label2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 7</value>
+  </data>
+  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>395, 13</value>
+  </data>
+  <data name="label2.TabIndex" type="System.Int32, mscorlib">
+    <value>158</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>NOTE: Adding custom columns increases required time to read and add files to list.</value>
+  </data>
+  <data name="&gt;&gt;label2.Name" xml:space="preserve">
+    <value>label2</value>
+  </data>
+  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label5.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label5.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>258, 23</value>
+  </data>
+  <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 13</value>
+  </data>
+  <data name="label5.TabIndex" type="System.Int32, mscorlib">
+    <value>157</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>Select mediainfo field</value>
+  </data>
+  <data name="&gt;&gt;label5.Name" xml:space="preserve">
+    <value>label5</value>
+  </data>
+  <data name="&gt;&gt;label5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label5.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
   <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="cb_custom_med.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="cb_custom_med.Items" xml:space="preserve">
     <value>Video</value>
   </data>
-  <data name="&gt;&gt;label3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="cb_custom_med.Items1" xml:space="preserve">
+    <value>-----------------</value>
   </data>
-  <data name="&gt;&gt;btn_all.ZOrder" xml:space="preserve">
-    <value>7</value>
+  <data name="cb_custom_med.Items2" xml:space="preserve">
+    <value>Format/Info</value>
+  </data>
+  <data name="cb_custom_med.Items3" xml:space="preserve">
+    <value>Format profile</value>
+  </data>
+  <data name="cb_custom_med.Items4" xml:space="preserve">
+    <value>Format settings</value>
+  </data>
+  <data name="cb_custom_med.Items5" xml:space="preserve">
+    <value>Codec ID</value>
+  </data>
+  <data name="cb_custom_med.Items6" xml:space="preserve">
+    <value>Maximum bitrate</value>
+  </data>
+  <data name="cb_custom_med.Items7" xml:space="preserve">
+    <value>Display aspect ratio</value>
+  </data>
+  <data name="cb_custom_med.Items8" xml:space="preserve">
+    <value>Frame rate mode</value>
+  </data>
+  <data name="cb_custom_med.Items9" xml:space="preserve">
+    <value>Frame rate</value>
+  </data>
+  <data name="cb_custom_med.Items10" xml:space="preserve">
+    <value>Color space</value>
+  </data>
+  <data name="cb_custom_med.Items11" xml:space="preserve">
+    <value>Chroma subsampling</value>
+  </data>
+  <data name="cb_custom_med.Items12" xml:space="preserve">
+    <value>Bit depth</value>
+  </data>
+  <data name="cb_custom_med.Items13" xml:space="preserve">
+    <value>Scan type</value>
+  </data>
+  <data name="cb_custom_med.Items14" xml:space="preserve">
+    <value>Color range</value>
+  </data>
+  <data name="cb_custom_med.Items15" xml:space="preserve">
+    <value>Color primaries</value>
+  </data>
+  <data name="cb_custom_med.Items16" xml:space="preserve">
+    <value>Writing library</value>
+  </data>
+  <data name="cb_custom_med.Items17" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="cb_custom_med.Items18" xml:space="preserve">
+    <value>-----------------</value>
+  </data>
+  <data name="cb_custom_med.Items19" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="cb_custom_med.Items20" xml:space="preserve">
+    <value>-----------------</value>
+  </data>
+  <data name="cb_custom_med.Items21" xml:space="preserve">
+    <value>Format/Info</value>
+  </data>
+  <data name="cb_custom_med.Items22" xml:space="preserve">
+    <value>Codec ID</value>
+  </data>
+  <data name="cb_custom_med.Items23" xml:space="preserve">
+    <value>Bit rate mode</value>
+  </data>
+  <data name="cb_custom_med.Items24" xml:space="preserve">
+    <value>Channel(s)</value>
+  </data>
+  <data name="cb_custom_med.Items25" xml:space="preserve">
+    <value>Channel layout</value>
+  </data>
+  <data name="cb_custom_med.Items26" xml:space="preserve">
+    <value>Sampling rate</value>
+  </data>
+  <data name="cb_custom_med.Items27" xml:space="preserve">
+    <value>Bit depth</value>
+  </data>
+  <data name="cb_custom_med.Items28" xml:space="preserve">
+    <value>Compression mode</value>
+  </data>
+  <data name="cb_custom_med.Items29" xml:space="preserve">
+    <value>Writing library</value>
+  </data>
+  <data name="cb_custom_med.Items30" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="cb_custom_med.Items31" xml:space="preserve">
+    <value>-----------------</value>
+  </data>
+  <data name="cb_custom_med.Items32" xml:space="preserve">
+    <value>Subtitles</value>
+  </data>
+  <data name="cb_custom_med.Location" type="System.Drawing.Point, System.Drawing">
+    <value>261, 44</value>
+  </data>
+  <data name="cb_custom_med.Size" type="System.Drawing.Size, System.Drawing">
+    <value>159, 21</value>
+  </data>
+  <data name="cb_custom_med.TabIndex" type="System.Int32, mscorlib">
+    <value>158</value>
+  </data>
+  <data name="&gt;&gt;cb_custom_med.Name" xml:space="preserve">
+    <value>cb_custom_med</value>
+  </data>
+  <data name="&gt;&gt;cb_custom_med.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cb_custom_med.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;cb_custom_med.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="btn_add_col.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn_add_col.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        YII=
+</value>
+  </data>
+  <data name="btn_add_col.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btn_add_col.Location" type="System.Drawing.Point, System.Drawing">
+    <value>200, 40</value>
+  </data>
+  <data name="btn_add_col.Size" type="System.Drawing.Size, System.Drawing">
+    <value>25, 27</value>
+  </data>
+  <data name="btn_add_col.TabIndex" type="System.Int32, mscorlib">
+    <value>159</value>
+  </data>
+  <data name="&gt;&gt;btn_add_col.Name" xml:space="preserve">
+    <value>btn_add_col</value>
+  </data>
+  <data name="&gt;&gt;btn_add_col.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_add_col.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btn_add_col.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>448, 223</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -2208,181 +2382,16 @@
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAA=
 </value>
   </data>
-  <data name="btn_del_col.Text" xml:space="preserve">
-    <value>Remove last column</value>
-  </data>
-  <data name="btn_all.Text" xml:space="preserve">
-    <value>Remove all columns</value>
-  </data>
-  <data name="cb_custom_med.Items6" xml:space="preserve">
-    <value>Maximum bitrate</value>
-  </data>
-  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>448, 223</value>
-  </data>
-  <data name="&gt;&gt;label5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panel1.Name" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="cb_col.Size" type="System.Drawing.Size, System.Drawing">
-    <value>156, 21</value>
-  </data>
-  <data name="btn_del_col.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
-  <data name="&gt;&gt;cb_col.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panel1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>6, 13</value>
-  </data>
   <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
     <value>CenterParent</value>
-  </data>
-  <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
-  <data name="cb_custom_med.Items24" xml:space="preserve">
-    <value>Channel(s)</value>
-  </data>
-  <data name="label1.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label2.TabIndex" type="System.Int32, mscorlib">
-    <value>158</value>
-  </data>
-  <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>40, 23</value>
-  </data>
-  <data name="label3.Text" xml:space="preserve">
-    <value>(First audio stream found)</value>
-  </data>
-  <data name="panel1.TabIndex" type="System.Int32, mscorlib">
-    <value>156</value>
-  </data>
-  <data name="cb_custom_med.Items4" xml:space="preserve">
-    <value>Format settings</value>
-  </data>
-  <data name="btn_all.TabIndex" type="System.Int32, mscorlib">
-    <value>152</value>
-  </data>
-  <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 13</value>
-  </data>
-  <data name="&gt;&gt;cb_col.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="label1.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;btn_del_col.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="cb_custom_med.Location" type="System.Drawing.Point, System.Drawing">
-    <value>261, 44</value>
-  </data>
-  <data name="&gt;&gt;label2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>Form17</value>
-  </data>
-  <data name="cb_custom_med.Items22" xml:space="preserve">
-    <value>Codec ID</value>
-  </data>
-  <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="btn_all.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>BottomCenter</value>
-  </data>
-  <data name="cb_col.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="label5.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="btn_all.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="&gt;&gt;label1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>49, 68</value>
-  </data>
-  <data name="cb_custom_med.Items30" xml:space="preserve">
-    <value>Language</value>
-  </data>
-  <data name="&gt;&gt;label1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="cb_custom_med.Items32" xml:space="preserve">
-    <value>Subtitles</value>
-  </data>
-  <data name="btn_del_col.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="label5.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="btn_del_col.Location" type="System.Drawing.Point, System.Drawing">
-    <value>57, 102</value>
-  </data>
-  <data name="&gt;&gt;cb_custom_med.Parent" xml:space="preserve">
-    <value>$this</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>Add custom column</value>
   </data>
-  <data name="&gt;&gt;label3.Name" xml:space="preserve">
-    <value>label3</value>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>Form17</value>
   </data>
-  <data name="cb_col.Location" type="System.Drawing.Point, System.Drawing">
-    <value>43, 44</value>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;label5.Name" xml:space="preserve">
-    <value>label5</value>
-  </data>
-  <data name="cb_custom_med.Items19" xml:space="preserve">
-    <value>Audio</value>
-  </data>
-  <data name="label5.Text" xml:space="preserve">
-    <value>Select mediainfo field</value>
-  </data>
-  <data name="cb_custom_med.Items14" xml:space="preserve">
-    <value>Color range</value>
-  </data>
-  <data name="cb_custom_med.Items15" xml:space="preserve">
-    <value>Color primaries</value>
-  </data>
-  <data name="cb_custom_med.Items16" xml:space="preserve">
-    <value>Writing library</value>
-  </data>
-  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>448, 31</value>
-  </data>
-  <data name="cb_custom_med.Items10" xml:space="preserve">
-    <value>Color space</value>
-  </data>
-  <data name="cb_custom_med.Items11" xml:space="preserve">
-    <value>Chroma subsampling</value>
-  </data>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>pl</value>
-  </metadata>
 </root>
