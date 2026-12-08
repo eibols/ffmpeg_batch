@@ -1531,7 +1531,7 @@
     <value>Logging is required to store full silence detection information. Do you want to enable it?</value>
   </data>
   <data name="log_siz" xml:space="preserve">
-    <value>Log size is</value>
+    <value>Log folder size is</value>
   </data>
   <data name="log_size" xml:space="preserve">
     <value>LOG SIZE:</value>
@@ -3644,5 +3644,23 @@
   </data>
   <data name="members_only1" xml:space="preserve">
     <value>Videos for members only require session information. Please select a session cookies browser.</value>
+  </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>Add Bluray path</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>Store all logs</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>Search file in logs</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>NOTE: Store all logs settings is disabled.</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>All log files will be deleted. Are you sure?</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>Delete logs</value>
   </data>
 </root>

@@ -3645,4 +3645,22 @@
   <data name="members_only1" xml:space="preserve">
     <value>Les vidéos réservées aux membres nécessitent des informations de session. Veuillez sélectionner un navigateur autorisant les cookies de session.</value>
   </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>Ajouter le chemin Blu-ray</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>Conserver tous les journaux</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>Rechercher un fichier dans les journaux</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>REMARQUE : Le paramètre « Enregistrer tous les journaux » est désactivé.</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>Supprimer les journaux</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>Supprimer les journaux</value>
+  </data>
 </root>

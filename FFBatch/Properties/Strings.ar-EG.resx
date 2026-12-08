@@ -244,7 +244,7 @@
     <value>تم ترميز كافة العناصر بنجاح</value>
   </data>
   <data name="almost_done" xml:space="preserve">
-    <value>يكاد ينتهي</value>
+    <value>ملاحظة: خيار تخزين جميع السجلات (logs) معطل.</value>
   </data>
   <data name="already_encoded" xml:space="preserve">
     <value>تم بالفعل ترميز بعض عناصر القائمة وليست في حالة</value>
@@ -3645,5 +3645,23 @@
   </data>
   <data name="members_only1" xml:space="preserve">
     <value>مقاطع الفيديو المخصصة للأعضاء فقط تتطلب معلومات الجلسة. يرجى اختيار متصفح ملفات تعريف الارتباط للجلسة.</value>
+  </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>إضافة مسار Blu-ray</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>احفظ جميع السجلات</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>البحث عن ملف في السجلات</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>حذف السجلات</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>سيتم حذف جميع ملفات السجلات. هل أنت متأكد؟</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>حذف السجلات</value>
   </data>
 </root>

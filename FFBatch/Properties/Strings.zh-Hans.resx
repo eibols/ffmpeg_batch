@@ -1531,7 +1531,7 @@
     <value>需要启用日志来完全存储静音检测信息，您要启用它吗？</value>
   </data>
   <data name="log_siz" xml:space="preserve">
-    <value>日志大小为</value>
+    <value>日志文件夹大小为</value>
   </data>
   <data name="log_size" xml:space="preserve">
     <value>日志大小:</value>
@@ -3646,5 +3646,23 @@
   </data>
   <data name="members_only1" xml:space="preserve">
     <value>仅限会员观看的视频需要会话信息。请选择支持会话 cookie 的浏览器。</value>
+  </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>添加蓝光路径</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>存储所有日志</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>在日志中搜索文件</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>注意：已禁用“存储所有日志”设置。</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>删除日志</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>删除日志</value>
   </data>
 </root>

@@ -439,6 +439,15 @@ namespace FFBatch.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a NOTE: Store all logs settings is disabled..
+        /// </summary>
+        internal static string all_logs_not_ena {
+            get {
+                return ResourceManager.GetString("all_logs_not_ena", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Please allow command prompt admin rights to replace current ffmpeg..
         /// </summary>
         internal static string allow_adm {
@@ -961,6 +970,15 @@ namespace FFBatch.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Add Bluray path.
+        /// </summary>
+        internal static string blu_p1 {
+            get {
+                return ResourceManager.GetString("blu_p1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Browsing url contents: Page.
         /// </summary>
         internal static string brow_page {
@@ -1353,6 +1371,24 @@ namespace FFBatch.Properties {
         internal static string clear_list {
             get {
                 return ResourceManager.GetString("clear_list", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Delete logs.
+        /// </summary>
+        internal static string clear_logs {
+            get {
+                return ResourceManager.GetString("clear_logs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a All log files will be deleted. Are you sure?.
+        /// </summary>
+        internal static string clear_logs1 {
+            get {
+                return ResourceManager.GetString("clear_logs1", resourceCulture);
             }
         }
         
@@ -4435,7 +4471,7 @@ namespace FFBatch.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Log size is.
+        ///   Busca una cadena traducida similar a Log folder size is.
         /// </summary>
         internal static string log_siz {
             get {
@@ -8161,6 +8197,15 @@ namespace FFBatch.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Search file in logs.
+        /// </summary>
+        internal static string search_f_logs {
+            get {
+                return ResourceManager.GetString("search_f_logs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a System performanace.
         /// </summary>
         internal static string sec_perf {
@@ -8814,6 +8859,15 @@ namespace FFBatch.Properties {
         internal static string stopping2 {
             get {
                 return ResourceManager.GetString("stopping2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Store all logs.
+        /// </summary>
+        internal static string store_log_all1 {
+            get {
+                return ResourceManager.GetString("store_log_all1", resourceCulture);
             }
         }
         

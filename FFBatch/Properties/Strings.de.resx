@@ -3647,4 +3647,22 @@ Nicht‑englische Zeichen im Dateinamen können in ANSI Fehlwerte verursachen</v
   <data name="members_only1" xml:space="preserve">
     <value>Videos sind nur für Mitglieder zugänglich und erfordern Sitzungsinformationen. Bitte wählen Sie einen Browser, der Sitzungscookies verwendet.</value>
   </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>Bluray-Pfad hinzufügen</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>Alle Protokolle speichern</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>Datei in Protokollen suchen</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>HINWEIS: Die Einstellung zum Speichern aller Protokolle ist deaktiviert.</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>Protokolle löschen</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>Protokolle löschen</value>
+  </data>
 </root>

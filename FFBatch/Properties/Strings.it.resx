@@ -1532,7 +1532,7 @@ Non è possibile visualizzare l'anteprima del ritaglio.</value>
     <value>La registrazione è necessaria per memorizzare le informazioni di rilevamento silenzio completo. Vuoi abilitarla?</value>
   </data>
   <data name="log_siz" xml:space="preserve">
-    <value>Dimnensione file registro</value>
+    <value>La dimensione della cartella dei log è</value>
   </data>
   <data name="log_size" xml:space="preserve">
     <value>DIM. REGISTRO:</value>
@@ -3635,18 +3635,36 @@ Puoi annullare l'aggiunta di file in qualsiasi momento.</value>
     <value>Riduci a icona</value>
   </data>
   <data name="frame" xml:space="preserve">
-    <value>frame</value>
+    <value>fotogramma</value>
   </data>
   <data name="time" xml:space="preserve">
     <value>tempo</value>
   </data>
   <data name="end_of" xml:space="preserve">
-    <value />
+    <value>Fine di</value>
   </data>
   <data name="down_deno" xml:space="preserve">
     <value>Avviso: Deno.exe è necessario per scaricare alcuni link di YouTube. Scaricalo nella cartella Applicazioni per evitare errori di download.</value>
   </data>
   <data name="members_only1" xml:space="preserve">
     <value>I video riservati agli abbonati richiedono le informazioni di sessione. Seleziona un browser che supporti i cookie di sessione.</value>
+  </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>Aggiungi percorso Blu-ray</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>Archivia tutti i log</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>Cerca file nei log</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>NOTA: L'impostazione per archiviare tutti i log è disabilitata.</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>Elimina log</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>Elimina log</value>
   </data>
 </root>

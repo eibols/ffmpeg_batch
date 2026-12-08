@@ -3646,4 +3646,22 @@
   <data name="members_only1" xml:space="preserve">
     <value>Os vídeos exclusivos para membros requerem informações de sessão. Selecione um navegador que aceite cookies de sessão.</value>
   </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>Adicionar caminho do Blu-ray</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>Armazenar todos os logs</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>Buscar arquivo nos logs</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>NOTA: A configuração de armazenamento de todos os logs está desativada.</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>Excluir logs</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>Excluir logs</value>
+  </data>
 </root>

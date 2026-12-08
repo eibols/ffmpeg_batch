@@ -1531,7 +1531,7 @@
     <value>Rejestrowanie jest wymagane do przechowywania pełnych informacji o wykrywaniu ciszy. Czy chcesz je włączyć?</value>
   </data>
   <data name="log_siz" xml:space="preserve">
-    <value>Log size is</value>
+    <value>Rozmiar folderu z logami wynosi</value>
   </data>
   <data name="log_size" xml:space="preserve">
     <value>ROZMIAR LOG:</value>
@@ -3645,5 +3645,23 @@
   </data>
   <data name="members_only1" xml:space="preserve">
     <value>Filmy dla członków wymagają jedynie informacji o sesji. Wybierz przeglądarkę plików cookie sesji.</value>
+  </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>Dodaj ścieżkę Blu-ray</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>Zapisuj wszystkie logi</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>Wyszukaj plik w logach</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>UWAGA: Opcja zapisywania wszystkich dzienników jest wyłączona.</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>Usuń dzienniki</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>Usuń dzienniki</value>
   </data>
 </root>

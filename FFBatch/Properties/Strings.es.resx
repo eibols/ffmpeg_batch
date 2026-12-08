@@ -1531,7 +1531,7 @@
     <value>El registro de aplicación es necesario para almacenar toda la información sobre la detección de silencio. ¿Desea habilitarlo?</value>
   </data>
   <data name="log_siz" xml:space="preserve">
-    <value>El tamaño del archivo de registro es de</value>
+    <value>El tamaño de la carpeta de registro es de</value>
   </data>
   <data name="log_size" xml:space="preserve">
     <value>TAMAÑO DE REGISTRO:</value>
@@ -2395,7 +2395,7 @@
     <value>¿Desea continuar?</value>
   </data>
   <data name="processing" xml:space="preserve">
-    <value>Iniciando</value>
+    <value>Procesando</value>
   </data>
   <data name="proc_aud" xml:space="preserve">
     <value>Procesando audio, espere por favor...</value>
@@ -3645,5 +3645,23 @@
   </data>
   <data name="members_only1" xml:space="preserve">
     <value>Los vídeos exclusivos para miembros requieren información de sesión. Use el selector de cookies de navegador apropiado.</value>
+  </data>
+  <data name="blu_p1" xml:space="preserve">
+    <value>Añadir ruta bluray</value>
+  </data>
+  <data name="store_log_all1" xml:space="preserve">
+    <value>Guardar todos los registros</value>
+  </data>
+  <data name="search_f_logs" xml:space="preserve">
+    <value>Buscar archivo en los registros</value>
+  </data>
+  <data name="all_logs_not_ena" xml:space="preserve">
+    <value>NOTA: La opción de almacenar todos los registros está desactivada.</value>
+  </data>
+  <data name="clear_logs1" xml:space="preserve">
+    <value>Todos los ficheros de registro serán eliminados. ¿Desea continuar?</value>
+  </data>
+  <data name="clear_logs" xml:space="preserve">
+    <value>Borrar registros</value>
   </data>
 </root>
