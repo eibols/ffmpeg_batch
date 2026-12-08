@@ -117,16 +117,1163 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="chk_all.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="chk_all.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 18</value>
+  </data>
+  <data name="chk_all.Size" type="System.Drawing.Size, System.Drawing">
+    <value>99, 17</value>
+  </data>
+  <data name="chk_all.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="chk_all.Text" xml:space="preserve">
+    <value>Map all streams</value>
+  </data>
+  <data name="&gt;&gt;chk_all.Name" xml:space="preserve">
+    <value>chk_all</value>
+  </data>
+  <data name="&gt;&gt;chk_all.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_all.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_all.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;tab_all.Name" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;tab_all.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_all.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_all.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;tab_video.Name" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;tab_video.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_video.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_video.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.Name" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.Name" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="tab_s.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 22</value>
+  </data>
+  <data name="tab_s.Size" type="System.Drawing.Size, System.Drawing">
+    <value>410, 205</value>
+  </data>
+  <data name="tab_s.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;tab_s.Name" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_s.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_s.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;tab_s.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.Name" xml:space="preserve">
+    <value>chk_n9</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.Name" xml:space="preserve">
+    <value>chk_n8</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.Name" xml:space="preserve">
+    <value>chk_n7</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.Name" xml:space="preserve">
+    <value>chk_n6</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.Name" xml:space="preserve">
+    <value>chk_n5</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.Name" xml:space="preserve">
+    <value>chk_n4</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.Name" xml:space="preserve">
+    <value>chk_n3</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.Name" xml:space="preserve">
+    <value>chk_n2</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.Name" xml:space="preserve">
+    <value>chk_n1</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.Name" xml:space="preserve">
+    <value>chk_n0</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="tab_all.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="tab_all.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="tab_all.Size" type="System.Drawing.Size, System.Drawing">
+    <value>402, 179</value>
+  </data>
+  <data name="tab_all.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="tab_all.Text" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="&gt;&gt;tab_all.Name" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;tab_all.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_all.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_all.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="chk_n9.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>172, 143</value>
+  </data>
+  <data name="chk_n9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n9.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="chk_n9.Text" xml:space="preserve">
+    <value>Map stream 9</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.Name" xml:space="preserve">
+    <value>chk_n9</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n9.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="chk_n8.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>172, 120</value>
+  </data>
+  <data name="chk_n8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n8.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="chk_n8.Text" xml:space="preserve">
+    <value>Map stream 8</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.Name" xml:space="preserve">
+    <value>chk_n8</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n8.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="chk_n7.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>172, 96</value>
+  </data>
+  <data name="chk_n7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n7.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="chk_n7.Text" xml:space="preserve">
+    <value>Map stream 7</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.Name" xml:space="preserve">
+    <value>chk_n7</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n7.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="chk_n6.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>172, 73</value>
+  </data>
+  <data name="chk_n6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n6.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="chk_n6.Text" xml:space="preserve">
+    <value>Map stream 6</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.Name" xml:space="preserve">
+    <value>chk_n6</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n6.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="chk_n5.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>172, 50</value>
+  </data>
+  <data name="chk_n5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n5.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="chk_n5.Text" xml:space="preserve">
+    <value>Map stream 5</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.Name" xml:space="preserve">
+    <value>chk_n5</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n5.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="chk_n4.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 143</value>
+  </data>
+  <data name="chk_n4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n4.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="chk_n4.Text" xml:space="preserve">
+    <value>Map stream 4</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.Name" xml:space="preserve">
+    <value>chk_n4</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n4.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="chk_n3.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 120</value>
+  </data>
+  <data name="chk_n3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n3.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="chk_n3.Text" xml:space="preserve">
+    <value>Map stream 3</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.Name" xml:space="preserve">
+    <value>chk_n3</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n3.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="chk_n2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 96</value>
+  </data>
+  <data name="chk_n2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n2.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="chk_n2.Text" xml:space="preserve">
+    <value>Map stream 2</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.Name" xml:space="preserve">
+    <value>chk_n2</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n2.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="chk_n1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 73</value>
+  </data>
+  <data name="chk_n1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n1.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="chk_n1.Text" xml:space="preserve">
+    <value>Map stream 1</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.Name" xml:space="preserve">
+    <value>chk_n1</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n1.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="chk_n0.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_n0.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 50</value>
+  </data>
+  <data name="chk_n0.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="chk_n0.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="chk_n0.Text" xml:space="preserve">
+    <value>Map stream 0</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.Name" xml:space="preserve">
+    <value>chk_n0</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.Parent" xml:space="preserve">
+    <value>tab_all</value>
+  </data>
+  <data name="&gt;&gt;chk_n0.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.Name" xml:space="preserve">
+    <value>pic_vid</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.Name" xml:space="preserve">
+    <value>chk_v_3</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.Name" xml:space="preserve">
+    <value>chk_v_2</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.Name" xml:space="preserve">
+    <value>chk_v_1</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.Name" xml:space="preserve">
+    <value>chk_all_v</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="tab_video.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tab_video.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="tab_video.Size" type="System.Drawing.Size, System.Drawing">
+    <value>402, 179</value>
+  </data>
+  <data name="tab_video.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="tab_video.Text" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="&gt;&gt;tab_video.Name" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;tab_video.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_video.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_video.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pic_vid.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="pic_vid.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="pic_vid.Location" type="System.Drawing.Point, System.Drawing">
+    <value>361, 19</value>
+  </data>
+  <data name="pic_vid.Size" type="System.Drawing.Size, System.Drawing">
+    <value>16, 16</value>
+  </data>
+  <data name="pic_vid.TabIndex" type="System.Int32, mscorlib">
+    <value>180</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.Name" xml:space="preserve">
+    <value>pic_vid</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;pic_vid.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="chk_v_3.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_v_3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 97</value>
+  </data>
+  <data name="chk_v_3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 17</value>
+  </data>
+  <data name="chk_v_3.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="chk_v_3.Text" xml:space="preserve">
+    <value>Map third</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.Name" xml:space="preserve">
+    <value>chk_v_3</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_v_3.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="chk_v_2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_v_2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 74</value>
+  </data>
+  <data name="chk_v_2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>85, 17</value>
+  </data>
+  <data name="chk_v_2.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="chk_v_2.Text" xml:space="preserve">
+    <value>Map second</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.Name" xml:space="preserve">
+    <value>chk_v_2</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_v_2.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="chk_v_1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_v_1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 51</value>
+  </data>
+  <data name="chk_v_1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>66, 17</value>
+  </data>
+  <data name="chk_v_1.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="chk_v_1.Text" xml:space="preserve">
+    <value>Map first</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.Name" xml:space="preserve">
+    <value>chk_v_1</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_v_1.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="chk_all_v.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_all_v.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 19</value>
+  </data>
+  <data name="chk_all_v.Size" type="System.Drawing.Size, System.Drawing">
+    <value>128, 17</value>
+  </data>
+  <data name="chk_all_v.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="chk_all_v.Text" xml:space="preserve">
+    <value>Map all video streams</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.Name" xml:space="preserve">
+    <value>chk_all_v</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.Parent" xml:space="preserve">
+    <value>tab_video</value>
+  </data>
+  <data name="&gt;&gt;chk_all_v.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.Name" xml:space="preserve">
+    <value>rad_def_aud3</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.Name" xml:space="preserve">
+    <value>rad_def_aud2</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.Name" xml:space="preserve">
+    <value>rad_def_aud1</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.Name" xml:space="preserve">
+    <value>pic_aud</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.Name" xml:space="preserve">
+    <value>chk_a_3</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.Name" xml:space="preserve">
+    <value>chk_a_2</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.Name" xml:space="preserve">
+    <value>chk_a_1</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.Name" xml:space="preserve">
+    <value>chk_all_a</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="tab_audio.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
   <data name="tab_audio.Size" type="System.Drawing.Size, System.Drawing">
     <value>402, 179</value>
   </data>
-  <data name="lbl_f.Size" type="System.Drawing.Size, System.Drawing">
-    <value>40, 13</value>
+  <data name="tab_audio.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
   </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="rad_def_sub6.ImageIndex" type="System.Int32, mscorlib">
+  <data name="tab_audio.Text" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.Name" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_audio.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="rad_def_aud3.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="rad_def_aud3.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_aud3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>150, 98</value>
+  </data>
+  <data name="rad_def_aud3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>59, 17</value>
+  </data>
+  <data name="rad_def_aud3.TabIndex" type="System.Int32, mscorlib">
+    <value>184</value>
+  </data>
+  <data name="rad_def_aud3.Text" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.Name" xml:space="preserve">
+    <value>rad_def_aud3</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud3.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="rad_def_aud2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="rad_def_aud2.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_aud2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>150, 75</value>
+  </data>
+  <data name="rad_def_aud2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>59, 17</value>
+  </data>
+  <data name="rad_def_aud2.TabIndex" type="System.Int32, mscorlib">
+    <value>183</value>
+  </data>
+  <data name="rad_def_aud2.Text" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.Name" xml:space="preserve">
+    <value>rad_def_aud2</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud2.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="rad_def_aud1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="rad_def_aud1.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_aud1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>150, 52</value>
+  </data>
+  <data name="rad_def_aud1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>59, 17</value>
+  </data>
+  <data name="rad_def_aud1.TabIndex" type="System.Int32, mscorlib">
+    <value>182</value>
+  </data>
+  <data name="rad_def_aud1.Text" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.Name" xml:space="preserve">
+    <value>rad_def_aud1</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;rad_def_aud1.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="pic_aud.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="pic_aud.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="pic_aud.Location" type="System.Drawing.Point, System.Drawing">
+    <value>361, 20</value>
+  </data>
+  <data name="pic_aud.Size" type="System.Drawing.Size, System.Drawing">
+    <value>16, 16</value>
+  </data>
+  <data name="pic_aud.TabIndex" type="System.Int32, mscorlib">
+    <value>181</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.Name" xml:space="preserve">
+    <value>pic_aud</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;pic_aud.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="chk_a_3.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_a_3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 98</value>
+  </data>
+  <data name="chk_a_3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 17</value>
+  </data>
+  <data name="chk_a_3.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="chk_a_3.Text" xml:space="preserve">
+    <value>Map third</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.Name" xml:space="preserve">
+    <value>chk_a_3</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_a_3.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="chk_a_2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_a_2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 75</value>
+  </data>
+  <data name="chk_a_2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>85, 17</value>
+  </data>
+  <data name="chk_a_2.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="chk_a_2.Text" xml:space="preserve">
+    <value>Map second</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.Name" xml:space="preserve">
+    <value>chk_a_2</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_a_2.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="chk_a_1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_a_1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 52</value>
+  </data>
+  <data name="chk_a_1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>66, 17</value>
+  </data>
+  <data name="chk_a_1.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="chk_a_1.Text" xml:space="preserve">
+    <value>Map first</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.Name" xml:space="preserve">
+    <value>chk_a_1</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_a_1.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="chk_all_a.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_all_a.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 19</value>
+  </data>
+  <data name="chk_all_a.Size" type="System.Drawing.Size, System.Drawing">
+    <value>128, 17</value>
+  </data>
+  <data name="chk_all_a.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="chk_all_a.Text" xml:space="preserve">
+    <value>Map all audio streams</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.Name" xml:space="preserve">
+    <value>chk_all_a</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.Parent" xml:space="preserve">
+    <value>tab_audio</value>
+  </data>
+  <data name="&gt;&gt;chk_all_a.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;pic_f.Name" xml:space="preserve">
+    <value>pic_f</value>
+  </data>
+  <data name="&gt;&gt;pic_f.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_f.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;pic_f.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.Name" xml:space="preserve">
+    <value>lbl_f</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.Name" xml:space="preserve">
+    <value>rad_def_sub10</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.Name" xml:space="preserve">
+    <value>rad_def_sub8</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub9.Name" xml:space="preserve">
+    <value>rad_def_sub9</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub9.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub9.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.Name" xml:space="preserve">
+    <value>rad_def_sub7</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub6.Name" xml:space="preserve">
+    <value>rad_def_sub6</value>
   </data>
   <data name="&gt;&gt;rad_def_sub6.Type" xml:space="preserve">
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -134,550 +1281,413 @@
   <data name="&gt;&gt;rad_def_sub6.Parent" xml:space="preserve">
     <value>tab_subs</value>
   </data>
-  <data name="&gt;&gt;chk_a_1.Parent" xml:space="preserve">
-    <value>tab_audio</value>
+  <data name="&gt;&gt;rad_def_sub6.ZOrder" xml:space="preserve">
+    <value>6</value>
   </data>
-  <data name="&gt;&gt;rad_def_sub2.ZOrder" xml:space="preserve">
-    <value>10</value>
+  <data name="&gt;&gt;rad_def_sub5.Name" xml:space="preserve">
+    <value>rad_def_sub5</value>
   </data>
-  <data name="rad_def_sub4.TabIndex" type="System.Int32, mscorlib">
-    <value>186</value>
+  <data name="&gt;&gt;rad_def_sub5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="chk_s_8.TabIndex" type="System.Int32, mscorlib">
-    <value>20</value>
+  <data name="&gt;&gt;rad_def_sub5.Parent" xml:space="preserve">
+    <value>tab_subs</value>
   </data>
-  <data name="&gt;&gt;chk_s_1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_n5.Text" xml:space="preserve">
-    <value>Map stream 5</value>
-  </data>
-  <data name="lbl_explain.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="rad_def_sub2.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="chk_attach.TabIndex" type="System.Int32, mscorlib">
-    <value>13</value>
-  </data>
-  <data name="btn_ok.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 23</value>
-  </data>
-  <data name="chk_all_v.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 19</value>
-  </data>
-  <data name="&gt;&gt;chk_n2.Name" xml:space="preserve">
-    <value>chk_n2</value>
-  </data>
-  <data name="img_icons.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
-    <value>
-        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
-        LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
-        ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAACU
-        BwAAAk1TRnQBSQFMAgEBAgEAAbABAAG4AQABEAEAARABAAT/ARkBEAj/AUIBTQE2BwABNgMAASgDAAFA
-        AwABEAMAAQEBAAEYBgABDEIAA/8D/gP9A/wG+wn6BvsD/AP9Bv51AAHGAcwBxgP7GAAD+AG2Ac4B1gGU
-        Ab4BzwGKAbgBygGFAbYByQGAAbMBxwF/AbMBxgF9AbIBxgF9AbIBxgGAAbQBxwGCAbUBxwGIAbcBygGP
-        AbsBzAHQAdkB2wPyA/9vAAHhAeMB4AEPAXcBPgHKAdIBzBgAAfcB+AH5AREBqwHlAREBrAHlAREBrAHl
-        AREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAV8BwQHm
-        cgAB5AHjAeIBBQGHATQBCAH/AXABAQGeATwBygHMAccVAAHvAfIB9AEiAaIB3QEbAa8B5wEbAa8B5wEb
-        Aa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEdAa8B5wL6
-        AftsAALqAekBBAF9AS0BBQHfAVUBCgHWAUoBCwHmAVoBBAGPATUB1QHXAdMSAAHkAeoB7gFhAa4B2wEl
-        AbIB6QElAbIB6QElAbIB6QElAbIB6QElAbIB6QElAbIB6QElAbIB6QElAbIB6QElAbIB6QElAbIB6QEl
-        AbIB6QElAbIB6QHbAesB8WkAAecB6QHmAQgBeQEoAQ4BwgFOAREBvQFHARUBwwFPAQsBugFEAQABvgFB
-        AQABegEZAdYB3AHVDwAB1wHhAeoBewGwAdgBVAHAAesBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1
-        AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBqAHZAe1mAAHuAe8B7QEVAX8BLAE9
-        AcEBZAFJAcMBZgFMAckBbwEzAagBVwFGAcIBawFFAb8BZQE1AbsBYAEgAYgBNgHcAeEB2gwAAcgB2gHo
-        AWUBpwHaAawB2gHsAU4BwgHvAUEBuwHtAUEBuwHtAUEBuwHtAT8BugHtATsBuAHsATsBuAHsATsBuAHs
-        ATsBuAHsATsBuAHsATsBuAHsAWYBxAHsYwAB6gHtAeoBFwGAASYBTAG3AWYBVQG7AWkBWQHLAXYBPwGd
-        AVMBswG+AbABQAGUAU8BVgHKAXMBXAHAAW8BZwHGAX4BMAGQAT4B2QHhAdkJAAG4AdUB6QFQAaEB3QHr
-        AewB7QGaAbgBqgGhAc8B3gGfAcwB2gGmAdQB5AGSAcUB1AFpAcgB7gFGAbwB7gFFAbsB7gFFAbsB7gFF
-        AbsB7gFFAbsB7gFFAbsB7gH3AvlgAAEsAYcBMQFVAbIBZgFvAb4BewFtAccBfgE6AZsBSAHVAd0B1AMA
-        AekB6wHoATQBkgE/AWoBxwF9AWABuAFuAW0BvQF8AS0BjQE1AeEB5wHhBgABrQHRAesBPQGeAeMD7QHq
-        AegB5AHbAdQBzQHSAckBvwHbAdQBzQHUAc0BxAHIAdEB0gFtAcoB8gFQAb4B8AFQAb4B8AFQAb4B8AFQ
-        Ab4B8AFQAb4B8AHcAesB8mAAAfEB8wHxATABkgEzAXUBxwF/AUUBpQFLAdEB3AHRCQAB6AHsAegBPAGc
-        AUEBgAHKAYoBdwG9AX0BgQHCAYgBJQGLASkB3wHmAd8DAAH0AfYB+AG3AdcB7QHqAewB7QbsAeUB4gHf
-        AeEB3AHXAeAB3AHXAeMB4AHeAdIB4wHqAXYBzwH0AWwBywH0AWwBywH0AWwBywH0AW0BzAH1AcgB5AHx
-        YwAB8AHyAfABVQGpAVUBzQHcAc0PAAHhAegB4QE+AaIBQAGaAdYBnQGMAcgBjgGSAcoBkwEgAYwBIAHi
-        AekB4gkABu0D8APzA/wB8gH2AfQDAAH3AvkB3gHpAe8B3QHpAe8B3QHpAe8B3wHqAe8D/GYAA/4VAAHe
-        AeYB3gFDAasBQwGuAeYBrgGrAeEBqwGiAeABogE3AZ8BNxgAAW4B0gGiAZcB2AG2AfcB+QH4kAAB2AHk
-        AdgBTwG6AU8BwwH8AcMBLQGlAS0B5gHsAeYJAAH5AvoB+QL6Af0B/gH9AfQB9wH2AdEB7QHiAU4B1wGf
-        ASMBzAGCATcByAGEAeUB8QHrkAAB1QHiAdUBXwG5AV8B6wHvAesPAAGfAecBzQEaAdsBlAEaAdsBlAEa
-        AdoBkwEaAdoBkgEcAdcBjwEtAdYBkQHxAfYB9JAAA/0B3gHnAd4SAAP/AdUB7wHlAYYB5QHBAXEB4wG4
-        AZgB5wHJASEB3AGXAbsB6wHYugABpQHoAc8D/W8AAUIBTQE+BwABPgMAASgDAAFAAwABEAMAAQEBAAEB
-        BQABgBcAA/8BAAL/AQABAQQAAfwB/wYAAfgB/wEAAQMEAAHwAX8BAAEBBAAB4AE/AQABAQQAAcABHwEA
-        AQEEAAGAAQ8BAAEBBQABBwYAAQIBAwYAAQcBAQYAAY8BgAHgAUAEAAHfAcAB/wEfBAAB/wLgAQ8EAAH/
-        AfEB8AEPBAAB/wHzAfABHwQAA/8BnxoACw==
-</value>
-  </data>
-  <data name="chk_a_1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 52</value>
-  </data>
-  <data name="chk_n5.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;chk_s_2.ZOrder" xml:space="preserve">
-    <value>21</value>
-  </data>
-  <data name="&gt;&gt;chk_n0.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_v_2.Text" xml:space="preserve">
-    <value>Map second</value>
-  </data>
-  <data name="rad_def_aud1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>150, 52</value>
-  </data>
-  <data name="chk_a_1.TabIndex" type="System.Int32, mscorlib">
-    <value>10</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub9.ZOrder" xml:space="preserve">
-    <value>4</value>
+  <data name="&gt;&gt;rad_def_sub5.ZOrder" xml:space="preserve">
+    <value>7</value>
   </data>
   <data name="&gt;&gt;rad_def_sub4.Name" xml:space="preserve">
     <value>rad_def_sub4</value>
   </data>
-  <data name="&gt;&gt;chk_n6.Name" xml:space="preserve">
-    <value>chk_n6</value>
-  </data>
-  <data name="&gt;&gt;chk_n7.Name" xml:space="preserve">
-    <value>chk_n7</value>
-  </data>
-  <data name="&gt;&gt;chk_s_7.ZOrder" xml:space="preserve">
-    <value>16</value>
-  </data>
-  <data name="chk_s_8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
-  </data>
-  <data name="&gt;&gt;chk_n4.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="chk_attach.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 14</value>
-  </data>
-  <data name="&gt;&gt;chk_a_1.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="rad_def_sub8.TabIndex" type="System.Int32, mscorlib">
-    <value>191</value>
-  </data>
-  <data name="btn_ok.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;chk_s_9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_attach.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="tab_video.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
-  </data>
-  <data name="chk_n7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>172, 96</value>
-  </data>
-  <data name="rad_def_sub4.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub3.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;chk_all_v.Name" xml:space="preserve">
-    <value>chk_all_v</value>
-  </data>
-  <data name="chk_all.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud1.Type" xml:space="preserve">
+  <data name="&gt;&gt;rad_def_sub4.Type" xml:space="preserve">
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="chk_s_5.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;img_icons.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ImageList, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_n2.Text" xml:space="preserve">
-    <value>Map stream 2</value>
-  </data>
-  <data name="&gt;&gt;chk_s_5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_n3.Name" xml:space="preserve">
-    <value>chk_n3</value>
-  </data>
-  <data name="chk_n4.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;chk_s_2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;pic_subs.Name" xml:space="preserve">
-    <value>pic_subs</value>
-  </data>
-  <data name="pic_f.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="rad_def_aud2.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tab_video.Text" xml:space="preserve">
-    <value>Video</value>
-  </data>
-  <data name="rad_def_sub7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>308, 73</value>
-  </data>
-  <data name="&gt;&gt;pic_subs.Parent" xml:space="preserve">
+  <data name="&gt;&gt;rad_def_sub4.Parent" xml:space="preserve">
     <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;chk_meta.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="chk_s_3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>70, 17</value>
-  </data>
-  <data name="pic_aud.Size" type="System.Drawing.Size, System.Drawing">
-    <value>16, 16</value>
-  </data>
-  <data name="&gt;&gt;pic_aud.Name" xml:space="preserve">
-    <value>pic_aud</value>
-  </data>
-  <data name="&gt;&gt;chk_s_4.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;lbl_f.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_s_10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>209, 144</value>
-  </data>
-  <data name="&gt;&gt;tab_audio.Name" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub6.Name" xml:space="preserve">
-    <value>rad_def_sub6</value>
-  </data>
-  <data name="&gt;&gt;chk_s_5.ZOrder" xml:space="preserve">
-    <value>18</value>
-  </data>
-  <data name="pic_f.Location" type="System.Drawing.Point, System.Drawing">
-    <value>231, 18</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;tab_all.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="rad_def_sub5.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="chk_n2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 96</value>
-  </data>
-  <data name="chk_n8.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_n9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="&gt;&gt;chk_s_10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_s_9.Text" xml:space="preserve">
-    <value>Map nineth</value>
-  </data>
-  <data name="&gt;&gt;chk_n0.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="&gt;&gt;img_icons.Name" xml:space="preserve">
-    <value>img_icons</value>
-  </data>
-  <data name="pic_subs.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;lbl_explain.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
-  </data>
-  <data name="&gt;&gt;pic_vid.Name" xml:space="preserve">
-    <value>pic_vid</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub7.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="&gt;&gt;chk_n3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_n1.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="chk_s_3.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="rad_def_sub2.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;chk_n3.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="tab_subs.Size" type="System.Drawing.Size, System.Drawing">
-    <value>402, 179</value>
-  </data>
-  <data name="&gt;&gt;chk_a_3.Name" xml:space="preserve">
-    <value>chk_a_3</value>
-  </data>
-  <data name="chk_a_2.TabIndex" type="System.Int32, mscorlib">
-    <value>11</value>
-  </data>
-  <data name="chk_attach.Location" type="System.Drawing.Point, System.Drawing">
-    <value>186, 233</value>
-  </data>
-  <data name="chk_s_6.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>429, 330</value>
-  </data>
-  <data name="rad_def_sub8.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;tab_all.Name" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="&gt;&gt;pic_aud.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="pic_vid.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="tab_all.Size" type="System.Drawing.Size, System.Drawing">
-    <value>402, 179</value>
-  </data>
-  <data name="&gt;&gt;chk_s_10.Name" xml:space="preserve">
-    <value>chk_s_10</value>
-  </data>
-  <data name="&gt;&gt;lbl_explain.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="tab_s.Size" type="System.Drawing.Size, System.Drawing">
-    <value>410, 205</value>
-  </data>
-  <data name="&gt;&gt;chk_n0.Name" xml:space="preserve">
-    <value>chk_n0</value>
-  </data>
-  <data name="&gt;&gt;chk_n2.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="chk_a_3.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;chk_a_3.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="chk_n5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>172, 50</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub3.Name" xml:space="preserve">
-    <value>rad_def_sub3</value>
-  </data>
-  <data name="&gt;&gt;chk_s_7.Name" xml:space="preserve">
-    <value>chk_s_7</value>
-  </data>
-  <data name="chk_s_5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>64, 17</value>
-  </data>
-  <data name="chk_n8.Text" xml:space="preserve">
-    <value>Map stream 8</value>
-  </data>
-  <data name="&gt;&gt;pic_f.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="chk_v_2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 74</value>
-  </data>
-  <data name="tab_all.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="rad_def_sub2.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="chk_all_a.Size" type="System.Drawing.Size, System.Drawing">
-    <value>128, 17</value>
-  </data>
-  <data name="tab_video.Size" type="System.Drawing.Size, System.Drawing">
-    <value>402, 179</value>
-  </data>
-  <data name="pic_aud.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="pic_subs.Location" type="System.Drawing.Point, System.Drawing">
-    <value>327, 20</value>
-  </data>
-  <data name="lbl_f.Text" xml:space="preserve">
-    <value>Forced</value>
-  </data>
-  <data name="chk_n9.Text" xml:space="preserve">
-    <value>Map stream 9</value>
-  </data>
-  <data name="&gt;&gt;chk_s_8.ZOrder" xml:space="preserve">
-    <value>15</value>
-  </data>
-  <data name="btn_clear.TabIndex" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="&gt;&gt;chk_all.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="rad_def_sub9.TabIndex" type="System.Int32, mscorlib">
-    <value>190</value>
-  </data>
-  <data name="tab_subs.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 22</value>
-  </data>
-  <data name="rad_def_sub6.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;pic_vid.Parent" xml:space="preserve">
-    <value>tab_video</value>
-  </data>
-  <data name="rad_def_sub3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
-  </data>
-  <data name="pic_aud.Location" type="System.Drawing.Point, System.Drawing">
-    <value>361, 20</value>
-  </data>
-  <data name="&gt;&gt;pic_subs.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_s_3.Name" xml:space="preserve">
-    <value>chk_s_3</value>
-  </data>
-  <data name="chk_s_3.TabIndex" type="System.Int32, mscorlib">
-    <value>15</value>
-  </data>
-  <data name="&gt;&gt;tab_subs.Parent" xml:space="preserve">
-    <value>tab_s</value>
-  </data>
-  <data name="chk_n6.Text" xml:space="preserve">
-    <value>Map stream 6</value>
-  </data>
-  <data name="chk_n3.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="&gt;&gt;chk_s_6.Name" xml:space="preserve">
-    <value>chk_s_6</value>
-  </data>
-  <data name="tab_audio.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 22</value>
-  </data>
-  <data name="chk_s_2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>85, 17</value>
-  </data>
-  <data name="chk_all_v.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub1.Name" xml:space="preserve">
-    <value>rad_def_sub1</value>
-  </data>
-  <data name="&gt;&gt;chk_v_3.Parent" xml:space="preserve">
-    <value>tab_video</value>
-  </data>
-  <data name="&gt;&gt;chk_n6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_v_1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>66, 17</value>
-  </data>
-  <data name="&gt;&gt;lbl_f.Name" xml:space="preserve">
-    <value>lbl_f</value>
-  </data>
-  <data name="chk_s_8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>209, 98</value>
-  </data>
-  <data name="chk_s_4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 121</value>
-  </data>
-  <data name="chk_n9.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="&gt;&gt;rad_def_sub4.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
-  <data name="chk_n2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
+  <data name="&gt;&gt;rad_def_sub3.Name" xml:space="preserve">
+    <value>rad_def_sub3</value>
   </data>
-  <data name="rad_def_sub8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
+  <data name="&gt;&gt;rad_def_sub3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="chk_a_1.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="&gt;&gt;rad_def_sub3.Parent" xml:space="preserve">
+    <value>tab_subs</value>
   </data>
-  <data name="&gt;&gt;chk_s_1.Name" xml:space="preserve">
-    <value>chk_s_1</value>
+  <data name="&gt;&gt;rad_def_sub3.ZOrder" xml:space="preserve">
+    <value>9</value>
   </data>
-  <data name="&gt;&gt;chk_v_2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;rad_def_sub2.Name" xml:space="preserve">
+    <value>rad_def_sub2</value>
   </data>
-  <data name="&gt;&gt;chk_all.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;rad_def_sub2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub2.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub2.ZOrder" xml:space="preserve">
     <value>10</value>
   </data>
-  <data name="rad_def_sub9.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="&gt;&gt;rad_def_sub1.Name" xml:space="preserve">
+    <value>rad_def_sub1</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub1.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub1.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="&gt;&gt;pic_subs.Name" xml:space="preserve">
+    <value>pic_subs</value>
+  </data>
+  <data name="&gt;&gt;pic_subs.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_subs.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;pic_subs.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.Name" xml:space="preserve">
+    <value>chk_s_10</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.Name" xml:space="preserve">
+    <value>chk_s_9</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.Name" xml:space="preserve">
+    <value>chk_s_8</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="&gt;&gt;chk_s_7.Name" xml:space="preserve">
+    <value>chk_s_7</value>
   </data>
   <data name="&gt;&gt;chk_s_7.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="rad_def_aud1.TabIndex" type="System.Int32, mscorlib">
-    <value>182</value>
+  <data name="&gt;&gt;chk_s_7.Parent" xml:space="preserve">
+    <value>tab_subs</value>
   </data>
-  <data name="chk_n6.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="&gt;&gt;chk_s_7.ZOrder" xml:space="preserve">
+    <value>16</value>
   </data>
-  <data name="&gt;&gt;rad_def_aud3.Name" xml:space="preserve">
-    <value>rad_def_aud3</value>
+  <data name="&gt;&gt;chk_s_6.Name" xml:space="preserve">
+    <value>chk_s_6</value>
   </data>
-  <data name="tab_subs.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="chk_s_4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>77, 17</value>
-  </data>
-  <data name="&gt;&gt;pic_f.Name" xml:space="preserve">
-    <value>pic_f</value>
-  </data>
-  <data name="chk_s_9.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;tab_all.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub10.TabIndex" type="System.Int32, mscorlib">
-    <value>192</value>
-  </data>
-  <data name="&gt;&gt;chk_all_v.Type" xml:space="preserve">
+  <data name="&gt;&gt;chk_s_6.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btn_cancel.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
+  <data name="&gt;&gt;chk_s_6.Parent" xml:space="preserve">
+    <value>tab_subs</value>
   </data>
-  <data name="chk_all.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 18</value>
+  <data name="&gt;&gt;chk_s_6.ZOrder" xml:space="preserve">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;chk_s_5.Name" xml:space="preserve">
+    <value>chk_s_5</value>
+  </data>
+  <data name="&gt;&gt;chk_s_5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chk_s_5.Parent" xml:space="preserve">
     <value>tab_subs</value>
   </data>
-  <data name="&gt;&gt;rad_def_aud1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;chk_s_5.ZOrder" xml:space="preserve">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.Name" xml:space="preserve">
+    <value>chk_s_4</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.ZOrder" xml:space="preserve">
+    <value>19</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.Name" xml:space="preserve">
+    <value>chk_s_3</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.ZOrder" xml:space="preserve">
+    <value>20</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.Name" xml:space="preserve">
+    <value>chk_s_2</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.ZOrder" xml:space="preserve">
+    <value>21</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.Name" xml:space="preserve">
+    <value>chk_s_1</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.ZOrder" xml:space="preserve">
+    <value>22</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.Name" xml:space="preserve">
+    <value>chk_all_s</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.ZOrder" xml:space="preserve">
+    <value>23</value>
+  </data>
+  <data name="tab_subs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tab_subs.Size" type="System.Drawing.Size, System.Drawing">
+    <value>402, 179</value>
+  </data>
+  <data name="tab_subs.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="tab_subs.Text" xml:space="preserve">
+    <value>Subtitles</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.Name" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.Parent" xml:space="preserve">
+    <value>tab_s</value>
+  </data>
+  <data name="&gt;&gt;tab_subs.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="pic_f.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="pic_f.InitialImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="pic_f.Location" type="System.Drawing.Point, System.Drawing">
+    <value>231, 18</value>
+  </data>
+  <data name="pic_f.Size" type="System.Drawing.Size, System.Drawing">
+    <value>16, 16</value>
+  </data>
+  <data name="pic_f.TabIndex" type="System.Int32, mscorlib">
+    <value>193</value>
+  </data>
+  <data name="&gt;&gt;pic_f.Name" xml:space="preserve">
+    <value>pic_f</value>
+  </data>
+  <data name="&gt;&gt;pic_f.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_f.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;pic_f.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbl_f.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lbl_f.Location" type="System.Drawing.Point, System.Drawing">
+    <value>249, 20</value>
+  </data>
+  <data name="lbl_f.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 13</value>
+  </data>
+  <data name="lbl_f.TabIndex" type="System.Int32, mscorlib">
+    <value>194</value>
+  </data>
+  <data name="lbl_f.Text" xml:space="preserve">
+    <value>Forced</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.Name" xml:space="preserve">
+    <value>lbl_f</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;lbl_f.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="rad_def_sub10.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_sub10.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <metadata name="img_icons.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="img_icons.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
+        LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
+        ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAADK
+        CgAAAk1TRnQBSQFMAgEBAwEAAcgBAAHIAQABEAEAARABAAT/ARkBAAj/AUIBTQE2BwABNgMAASgDAAFA
+        AwABEAMAAQEBAAEYBgABDEIAA/8D/gP9A/wG+wn6BvsD/AP9Bv51AAHGAcwBxgP7GAAD+AG2Ac4B1gGU
+        Ab4BzwGKAbgBygGFAbYByQGAAbMBxwF/AbMBxgF9AbIBxgF9AbIBxgGAAbQBxwGCAbUBxwGIAbcBygGP
+        AbsBzAHQAdkB2wPyA/9vAAHhAeMB4AEPAXcBPgHKAdIBzBgAAfcB+AH5AREBqwHlAREBrAHlAREBrAHl
+        AREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAREBrAHlAV8BwQHm
+        GAAD/wHaAcsBrAHlAeAB1wP/TgAB5AHjAeIBBQGHATQBCAH/AXABAQGeATwBygHMAccVAAHvAfIB9AEi
+        AaIB3QEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEbAa8B5wEb
+        Aa8B5wEbAa8B5wEdAa8B5wL6AfsDABX/AdoBwgGQAdUBpAE9AdYBwgGZA/oD/0UAAuoB6QEEAX0BLQEF
+        Ad8BVQEKAdYBSgELAeYBWgEEAY8BNQHVAdcB0xIAAeQB6gHuAWEBrgHbASUBsgHpASUBsgHpASUBsgHp
+        ASUBsgHpASUBsgHpASUBsgHpASUBsgHpASUBsgHpASUBsgHpASUBsgHpASUBsgHpASUBsgHpAdsB6wHx
+        AwAB4AHaAc8B2AHQAb8B2AHQAb8B2AHQAb8B2AHQAb8B2AHQAb8B2AHPAb4B2QG1AWoB3AGnAT8B2wGp
+        AUEB1QGtAVwB6gHoAeID/z8AAecB6QHmAQgBeQEoAQ4BwgFOAREBvQFHARUBwwFPAQsBugFEAQABvgFB
+        AQABegEZAdYB3AHVDwAB1wHhAeoBewGwAdgBVAHAAesBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1
+        AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBMAG1AeoBqAHZAe0DAAHbAakBQgHdAaoBQgHd
+        AaoBQgHdAaoBQgHdAaoBQgHdAaoBQgHeAakBQQHeAakBQQHeAakBQQHeAakBQQHeAakBQQHZAacBQQHa
+        AcoBqwP8OQAB7gHvAe0BFQF/ASwBPQHBAWQBSQHDAWYBTAHJAW8BMwGoAVcBRgHCAWsBRQG/AWUBNQG7
+        AWABIAGIATYB3AHhAdoMAAHIAdoB6AFlAacB2gGsAdoB7AFOAcIB7wFBAbsB7QFBAbsB7QFBAbsB7QE/
+        AboB7QE7AbgB7AE7AbgB7AE7AbgB7AE7AbgB7AE7AbgB7AE7AbgB7AFmAcQB7AMAAeEBrAFEAeEBrAFE
+        AeEBrAFCAeEBrAFCAeEBrAFCAeEBrAFCAeEBrAFCAeEBrAFCAeEBrAFCAeEBrAFCAeEBrAFDAeABqwFD
+        Ad8BrQFDAdcBswFrAe8B7QHqA/8wAAHqAe0B6gEXAYABJgFMAbcBZgFVAbsBaQFZAcsBdgE/AZ0BUwGz
+        Ab4BsAFAAZQBTwFWAcoBcwFcAcABbwFnAcYBfgEwAZABPgHZAeEB2QkAAbgB1QHpAVABoQHdAesB7AHt
+        AZoBuAGqAaEBzwHeAZ8BzAHaAaYB1AHkAZIBxQHUAWkByAHuAUYBvAHuAUUBuwHuAUUBuwHuAUUBuwHu
+        AUUBuwHuAUUBuwHuAfcC+QHjAa4BRAHjAa4BRAHjAa4BRAHjAa4BRAHjAa4BRAHjAa4BRAHjAa4BRAHj
+        Aa4BRAHjAa4BRAHjAa4BRAHjAa4BRAHjAa4BRAHjAa4BRgHjAa4BRQHdAa0BSgHdAdIBuzAAASwBhwEx
+        AVUBsgFmAW8BvgF7AW0BxwF+AToBmwFIAdUB3QHUAwAB6QHrAegBNAGSAT8BagHHAX0BYAG4AW4BbQG9
+        AXwBLQGNATUB4QHnAeEGAAGtAdEB6wE9AZ4B4wPtAeoB6AHkAdsB1AHNAdIByQG/AdsB1AHNAdQBzQHE
+        AcgB0QHSAW0BygHyAVABvgHwAVABvgHwAVABvgHwAVABvgHwAVABvgHwAdwB6wHyAeYBsQFGAeYBsQFG
+        AeYBsQFGAeYBsQFGAeYBsQFGAeYBsQFGAeYBsQFGAeYBsQFGAeYBsQFGAeYBsQFGAeYBsQFGAeYBsQFG
+        AeYBsQFIAeUBsAFIAeQBsgFNAeYB1gG4MAAB8QHzAfEBMAGSATMBdQHHAX8BRQGlAUsB0QHcAdEJAAHo
+        AewB6AE8AZwBQQGAAcoBigF3Ab0BfQGBAcIBiAElAYsBKQHfAeYB3wMAAfQB9gH4AbcB1wHtAeoB7AHt
+        BuwB5QHiAd8B4QHcAdcB4AHcAdcB4wHgAd4B0gHjAeoBdgHPAfQBbAHLAfQBbAHLAfQBbAHLAfQBbQHM
+        AfUByAHkAfEB6AGzAUkB6AGzAUkB6AGzAUkB6AGzAUkB6AGzAUkB6AGzAUkB6AGzAUkB6AGzAUkB6AGz
+        AUkB6AGzAUkB6AGzAUsB5wGyAUoB5wG0AUoB5gG9AW4B8AHtAegD/zMAAfAB8gHwAVUBqQFVAc0B3AHN
+        DwAB4QHoAeEBPgGiAUABmgHWAZ0BjAHIAY4BkgHKAZMBIAGMASAB4gHpAeIJAAbtA/AD8wP8AfIB9gH0
+        AwAB9wL5Ad4B6QHvAd0B6QHvAd0B6QHvAd8B6gHvA/wB6QG0AUwB6QG0AU0B6gG1AU0B6gG1AU0B6gG1
+        AU0B6gG1AU0B6gG1AU0B6gG1AU0B6gG1AU0B6gG1AU0B6QG0AUwB5wG0AU0B5gHTAa0D/DwAA/4VAAHe
+        AeYB3gFDAasBQwGuAeYBrgGrAeEBqwGiAeABogE3AZ8BNxgAAW4B0gGiAZcB2AG2AfcB+QH4DwAB6QHV
+        AasB6gHOAZgB6gHOAZgB6gHOAZgB6gHOAZgB6gHOAZgB6gHOAZcB6wG+AWUB6wG2AU8B6wG4AU8B6QG+
+        AWoB7gHqAeMD/1oAAdgB5AHYAU8BugFPAcMB/AHDAS0BpQEtAeYB7AHmCQAB+QL6AfkC+gH9Af4B/QH0
+        AfcB9gHRAe0B4gFOAdcBnwEjAcwBggE3AcgBhAHlAfEB6wwAFf8B5gHMAZkB6wG4AVIB6AHRAaQD+gP/
+        YAAB1QHiAdUBXwG5AV8B6wHvAesPAAGfAecBzQEaAdsBlAEaAdsBlAEaAdoBkwEaAdoBkgEcAdcBjwEt
+        AdYBkQHxAfYB9B4AA/8B6AHXAbQB7AHmAdsD/2YAA/0B3gHnAd4SAAP/AdUB7wHlAYYB5QHBAXEB4wG4
+        AZgB5wHJASEB3AGXAbsB6wHYugABpQHoAc8D/W8AAUIBTQE+BwABPgMAASgDAAFAAwABEAMAAQEBAAEB
+        BQABgBcAA/8BAAL/AQABAQL/AgAB/AH/AgAC/wIAAfgB/wEAAQMB/AE/AgAB8AF/AQABAQEAAQ8CAAHg
+        AT8BAAEBAQABBwIAAcABHwEAAQEBAAEDAgABgAEPAQABAQUAAQcGAAECAQMGAAEHAQEGAAGPAYAB4AFA
+        AQABAwIAAd8BwAH/AR8BAAEHAgAB/wLgAQ8BAAEPAgAB/wHxAfABDwH8AT8CAAH/AfMB8AEfAv8CAAP/
+        AZ8C/wIACw==
+</value>
+  </data>
+  <data name="rad_def_sub10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>308, 139</value>
+  </data>
+  <data name="rad_def_sub10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
+  </data>
+  <data name="rad_def_sub10.TabIndex" type="System.Int32, mscorlib">
+    <value>192</value>
+  </data>
+  <data name="rad_def_sub10.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.Name" xml:space="preserve">
+    <value>rad_def_sub10</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub10.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="chk_n3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 120</value>
+  <data name="rad_def_sub8.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
-  <data name="&gt;&gt;chk_a_1.Name" xml:space="preserve">
-    <value>chk_a_1</value>
+  <data name="rad_def_sub8.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="rad_def_sub8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>308, 96</value>
+  </data>
+  <data name="rad_def_sub8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
+  </data>
+  <data name="rad_def_sub8.TabIndex" type="System.Int32, mscorlib">
+    <value>191</value>
+  </data>
+  <data name="rad_def_sub8.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.Name" xml:space="preserve">
+    <value>rad_def_sub8</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub8.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="rad_def_sub9.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_sub9.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
   </data>
   <data name="rad_def_sub9.Location" type="System.Drawing.Point, System.Drawing">
     <value>308, 119</value>
@@ -685,1123 +1695,739 @@
   <data name="rad_def_sub9.Size" type="System.Drawing.Size, System.Drawing">
     <value>41, 19</value>
   </data>
-  <data name="chk_all.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="rad_def_sub8.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="chk_all_a.Text" xml:space="preserve">
-    <value>Map all audio streams</value>
-  </data>
-  <data name="&gt;&gt;btn_clear.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lbl_f.Location" type="System.Drawing.Point, System.Drawing">
-    <value>249, 20</value>
-  </data>
-  <data name="&gt;&gt;chk_n8.Name" xml:space="preserve">
-    <value>chk_n8</value>
-  </data>
-  <data name="&gt;&gt;btn_ok.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_a_2.Name" xml:space="preserve">
-    <value>chk_a_2</value>
-  </data>
-  <data name="chk_n7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="chk_n5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="chk_all_s.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 18</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub4.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="chk_s_10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>74, 17</value>
-  </data>
-  <data name="rad_def_aud2.Text" xml:space="preserve">
-    <value>Default</value>
-  </data>
-  <data name="chk_n6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>172, 73</value>
-  </data>
-  <data name="&gt;&gt;chk_v_2.Parent" xml:space="preserve">
-    <value>tab_video</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub1.ZOrder" xml:space="preserve">
-    <value>11</value>
-  </data>
-  <data name="&gt;&gt;chk_all_a.Name" xml:space="preserve">
-    <value>chk_all_a</value>
-  </data>
-  <data name="&gt;&gt;chk_s_8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub10.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="chk_attach.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="tab_subs.Text" xml:space="preserve">
-    <value>Subtitles</value>
-  </data>
-  <data name="btn_clear.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 23</value>
-  </data>
-  <data name="rad_def_sub4.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="chk_s_4.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="rad_def_sub5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>125, 139</value>
-  </data>
-  <data name="&gt;&gt;pic_vid.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub3.TabIndex" type="System.Int32, mscorlib">
-    <value>185</value>
-  </data>
-  <data name="&gt;&gt;chk_n8.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="&gt;&gt;lbl_f.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="rad_def_sub7.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub8.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="chk_n1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="&gt;&gt;chk_n5.Name" xml:space="preserve">
-    <value>chk_n5</value>
-  </data>
-  <data name="rad_def_sub9.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;chk_all_a.Parent" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="rad_def_sub1.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="chk_v_3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>70, 17</value>
-  </data>
-  <data name="chk_v_2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;chk_v_3.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;chk_n9.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="&gt;&gt;chk_all_v.Parent" xml:space="preserve">
-    <value>tab_video</value>
-  </data>
-  <data name="&gt;&gt;btn_cancel.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;chk_v_2.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="pic_vid.Size" type="System.Drawing.Size, System.Drawing">
-    <value>16, 16</value>
-  </data>
-  <data name="rad_def_sub1.TabIndex" type="System.Int32, mscorlib">
-    <value>183</value>
-  </data>
-  <data name="chk_n3.Text" xml:space="preserve">
-    <value>Map stream 3</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub7.Name" xml:space="preserve">
-    <value>rad_def_sub7</value>
-  </data>
-  <data name="&gt;&gt;chk_v_3.Name" xml:space="preserve">
-    <value>chk_v_3</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub5.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;chk_s_9.Name" xml:space="preserve">
-    <value>chk_s_9</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub9.Name" xml:space="preserve">
-    <value>rad_def_sub9</value>
-  </data>
-  <data name="lbl_explain.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="rad_def_sub4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
-  </data>
-  <data name="rad_def_sub7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
-  </data>
-  <data name="&gt;&gt;chk_s_3.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="btn_clear.Text" xml:space="preserve">
-    <value>Clear</value>
-  </data>
-  <data name="&gt;&gt;pic_aud.Parent" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="chk_s_2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 75</value>
-  </data>
-  <data name="&gt;&gt;chk_n2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>308, 96</value>
-  </data>
-  <data name="chk_s_3.Text" xml:space="preserve">
-    <value>Map third</value>
-  </data>
-  <data name="&gt;&gt;chk_n1.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;chk_a_3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_s_4.Text" xml:space="preserve">
-    <value>Map fourth</value>
-  </data>
-  <data name="btn_ok.Location" type="System.Drawing.Point, System.Drawing">
-    <value>256, 297</value>
-  </data>
-  <data name="pic_aud.TabIndex" type="System.Int32, mscorlib">
-    <value>181</value>
-  </data>
-  <data name="chk_n7.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub9.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="chk_s_8.Text" xml:space="preserve">
-    <value>Map eight</value>
-  </data>
-  <data name="&gt;&gt;btn_clear.Name" xml:space="preserve">
-    <value>btn_clear</value>
-  </data>
-  <data name="&gt;&gt;chk_n9.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="chk_s_1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>66, 17</value>
-  </data>
-  <data name="pic_vid.Location" type="System.Drawing.Point, System.Drawing">
-    <value>361, 19</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_all.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_all_s.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="chk_s_6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>209, 52</value>
-  </data>
-  <data name="chk_s_7.TabIndex" type="System.Int32, mscorlib">
-    <value>19</value>
-  </data>
-  <data name="&gt;&gt;tab_video.Name" xml:space="preserve">
-    <value>tab_video</value>
-  </data>
-  <data name="&gt;&gt;btn_cancel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_v_1.Name" xml:space="preserve">
-    <value>chk_v_1</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud3.Parent" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="tab_video.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 22</value>
-  </data>
-  <data name="chk_s_10.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="rad_def_sub1.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;chk_v_1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_all_a.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_s_1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 52</value>
-  </data>
-  <data name="&gt;&gt;btn_cancel.Name" xml:space="preserve">
-    <value>btn_cancel</value>
-  </data>
-  <data name="rad_def_sub3.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="chk_a_2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_attach.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="rad_def_sub5.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tab_s.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 22</value>
-  </data>
-  <data name="chk_v_1.Text" xml:space="preserve">
-    <value>Map first</value>
-  </data>
-  <data name="chk_n4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 143</value>
-  </data>
-  <data name="tab_all.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
-  </data>
-  <data name="rad_def_aud1.Text" xml:space="preserve">
-    <value>Default</value>
-  </data>
-  <data name="rad_def_sub2.TabIndex" type="System.Int32, mscorlib">
-    <value>184</value>
-  </data>
-  <data name="&gt;&gt;tab_subs.Name" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="rad_def_sub7.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="chk_s_10.Text" xml:space="preserve">
-    <value>Map tenth</value>
-  </data>
-  <data name="btn_cancel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 23</value>
-  </data>
-  <data name="&gt;&gt;chk_s_1.ZOrder" xml:space="preserve">
-    <value>22</value>
-  </data>
-  <data name="&gt;&gt;chk_v_3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tab_all.Text" xml:space="preserve">
-    <value>All</value>
-  </data>
-  <data name="chk_n1.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_n0.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 50</value>
-  </data>
-  <data name="chk_v_2.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;tab_s.Name" xml:space="preserve">
-    <value>tab_s</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud1.Parent" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="rad_def_sub3.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="chk_a_1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>66, 17</value>
-  </data>
-  <data name="chk_n7.TabIndex" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="chk_v_3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 97</value>
-  </data>
-  <data name="rad_def_aud1.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="rad_def_sub6.TabIndex" type="System.Int32, mscorlib">
-    <value>188</value>
-  </data>
-  <data name="&gt;&gt;chk_n2.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="chk_n6.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="rad_def_aud3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>150, 98</value>
-  </data>
-  <data name="&gt;&gt;lbl_explain.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="&gt;&gt;chk_n5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
-  </data>
-  <data name="&gt;&gt;chk_s_4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_aud2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;pic_aud.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="pic_f.InitialImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="rad_def_sub5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
-  </data>
-  <data name="chk_n2.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="chk_n4.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud1.Name" xml:space="preserve">
-    <value>rad_def_aud1</value>
-  </data>
-  <data name="chk_s_2.TabIndex" type="System.Int32, mscorlib">
-    <value>14</value>
-  </data>
-  <data name="rad_def_aud3.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_all.Text" xml:space="preserve">
-    <value>Map all streams</value>
-  </data>
-  <data name="&gt;&gt;chk_meta.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="chk_all_v.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_all.Size" type="System.Drawing.Size, System.Drawing">
-    <value>99, 17</value>
-  </data>
-  <data name="chk_n7.Text" xml:space="preserve">
-    <value>Map stream 7</value>
-  </data>
-  <data name="chk_n9.TabIndex" type="System.Int32, mscorlib">
-    <value>11</value>
-  </data>
-  <data name="&gt;&gt;btn_clear.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="rad_def_sub8.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;chk_a_1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_aud3.TabIndex" type="System.Int32, mscorlib">
-    <value>184</value>
-  </data>
-  <data name="&gt;&gt;chk_n9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_n8.TabIndex" type="System.Int32, mscorlib">
-    <value>10</value>
-  </data>
-  <data name="&gt;&gt;chk_a_2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_a_3.Parent" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="chk_v_1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 51</value>
-  </data>
-  <data name="lbl_f.TabIndex" type="System.Int32, mscorlib">
-    <value>194</value>
-  </data>
-  <data name="&gt;&gt;chk_s_6.ZOrder" xml:space="preserve">
-    <value>17</value>
-  </data>
-  <data name="chk_n4.Text" xml:space="preserve">
-    <value>Map stream 4</value>
-  </data>
-  <data name="pic_vid.TabIndex" type="System.Int32, mscorlib">
-    <value>180</value>
-  </data>
-  <data name="&gt;&gt;tab_s.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="rad_def_sub10.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;lbl_f.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="rad_def_aud2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>150, 75</value>
-  </data>
-  <data name="&gt;&gt;chk_s_6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub10.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="chk_s_8.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_n0.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="pic_vid.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="&gt;&gt;rad_def_sub1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>Form33</value>
-  </data>
-  <data name="&gt;&gt;chk_all_s.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btn_cancel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>337, 297</value>
-  </data>
-  <data name="chk_s_3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 98</value>
-  </data>
-  <data name="pic_subs.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="&gt;&gt;chk_n4.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="&gt;&gt;chk_s_9.ZOrder" xml:space="preserve">
-    <value>14</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_meta.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 14</value>
-  </data>
-  <data name="&gt;&gt;chk_v_1.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="rad_def_sub7.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub1.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="chk_s_6.Text" xml:space="preserve">
-    <value>Map sixth</value>
-  </data>
-  <data name="tab_all.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 22</value>
-  </data>
-  <data name="&gt;&gt;chk_a_2.Parent" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="tab_s.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="rad_def_sub4.ImageIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="pic_aud.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="&gt;&gt;pic_f.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="rad_def_sub10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>308, 139</value>
-  </data>
-  <data name="&gt;&gt;chk_meta.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_n7.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="chk_v_3.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="rad_def_aud1.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;chk_s_3.ZOrder" xml:space="preserve">
-    <value>20</value>
-  </data>
-  <data name="chk_s_5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 144</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub2.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub5.Name" xml:space="preserve">
-    <value>rad_def_sub5</value>
-  </data>
-  <data name="chk_all_a.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub7.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="chk_v_2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>85, 17</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub2.Name" xml:space="preserve">
-    <value>rad_def_sub2</value>
-  </data>
-  <data name="chk_a_2.Text" xml:space="preserve">
-    <value>Map second</value>
-  </data>
-  <data name="&gt;&gt;chk_s_8.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="lbl_f.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;chk_v_2.Name" xml:space="preserve">
-    <value>chk_v_2</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud2.Name" xml:space="preserve">
-    <value>rad_def_aud2</value>
-  </data>
-  <data name="pic_f.TabIndex" type="System.Int32, mscorlib">
-    <value>193</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub10.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;chk_all_a.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="&gt;&gt;chk_s_2.Name" xml:space="preserve">
-    <value>chk_s_2</value>
-  </data>
-  <data name="chk_n8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="chk_a_3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>70, 17</value>
-  </data>
-  <data name="&gt;&gt;btn_ok.Name" xml:space="preserve">
-    <value>btn_ok</value>
-  </data>
-  <data name="rad_def_sub1.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="&gt;&gt;chk_n5.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="chk_s_1.TabIndex" type="System.Int32, mscorlib">
-    <value>13</value>
-  </data>
-  <data name="chk_s_9.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
-  </data>
-  <data name="rad_def_sub2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>125, 73</value>
-  </data>
-  <data name="chk_all_v.Text" xml:space="preserve">
-    <value>Map all video streams</value>
-  </data>
-  <data name="chk_all_s.Text" xml:space="preserve">
-    <value>Map all subtitle streams</value>
-  </data>
-  <data name="&gt;&gt;chk_all_v.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_n6.Parent" xml:space="preserve">
-    <value>tab_all</value>
-  </data>
-  <data name="&gt;&gt;chk_n1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub6.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="rad_def_sub3.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageAboveText</value>
-  </data>
-  <data name="chk_n3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="&gt;&gt;tab_all.Parent" xml:space="preserve">
-    <value>tab_s</value>
-  </data>
-  <data name="&gt;&gt;chk_attach.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_s_1.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;chk_s_10.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="chk_all_s.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;chk_n9.Name" xml:space="preserve">
-    <value>chk_n9</value>
-  </data>
-  <data name="&gt;&gt;chk_s_3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;tab_video.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="chk_s_6.TabIndex" type="System.Int32, mscorlib">
-    <value>18</value>
-  </data>
-  <data name="chk_n5.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub8.Name" xml:space="preserve">
-    <value>rad_def_sub8</value>
-  </data>
-  <data name="chk_s_1.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="tab_audio.Text" xml:space="preserve">
-    <value>Audio</value>
-  </data>
-  <data name="lbl_explain.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 261</value>
-  </data>
-  <data name="chk_s_5.Text" xml:space="preserve">
-    <value>Map fith</value>
-  </data>
-  <data name="&gt;&gt;chk_n8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_s_2.Text" xml:space="preserve">
-    <value>Map second</value>
-  </data>
-  <data name="&gt;&gt;chk_n4.Name" xml:space="preserve">
-    <value>chk_n4</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub10.Name" xml:space="preserve">
-    <value>rad_def_sub10</value>
-  </data>
-  <data name="&gt;&gt;pic_vid.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;tab_video.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 19</value>
-  </data>
-  <data name="chk_n1.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="chk_meta.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub6.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;chk_attach.Name" xml:space="preserve">
-    <value>chk_attach</value>
-  </data>
-  <data name="chk_n0.Text" xml:space="preserve">
-    <value>Map stream 0</value>
-  </data>
-  <data name="chk_n1.Text" xml:space="preserve">
-    <value>Map stream 1</value>
-  </data>
-  <data name="chk_n0.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;chk_n0.ZOrder" xml:space="preserve">
-    <value>9</value>
-  </data>
-  <data name="&gt;&gt;lbl_explain.Name" xml:space="preserve">
-    <value>lbl_explain</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud2.Parent" xml:space="preserve">
-    <value>tab_audio</value>
-  </data>
-  <data name="&gt;&gt;tab_subs.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_n8.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;chk_n6.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="&gt;&gt;chk_s_10.ZOrder" xml:space="preserve">
-    <value>13</value>
-  </data>
-  <data name="&gt;&gt;chk_s_7.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chk_all_a.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;pic_f.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub5.TabIndex" type="System.Int32, mscorlib">
-    <value>187</value>
-  </data>
-  <data name="rad_def_sub7.TabIndex" type="System.Int32, mscorlib">
-    <value>189</value>
-  </data>
-  <data name="&gt;&gt;tab_video.Parent" xml:space="preserve">
-    <value>tab_s</value>
-  </data>
-  <data name="chk_all_v.Size" type="System.Drawing.Size, System.Drawing">
-    <value>128, 17</value>
-  </data>
-  <data name="&gt;&gt;chk_s_4.ZOrder" xml:space="preserve">
-    <value>19</value>
-  </data>
-  <data name="&gt;&gt;chk_all.Name" xml:space="preserve">
-    <value>chk_all</value>
-  </data>
-  <data name="&gt;&gt;chk_n7.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="chk_all_s.Size" type="System.Drawing.Size, System.Drawing">
-    <value>135, 17</value>
+  <data name="rad_def_sub9.TabIndex" type="System.Int32, mscorlib">
+    <value>190</value>
   </data>
   <data name="rad_def_sub9.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
     <value>ImageAboveText</value>
   </data>
-  <data name="rad_def_aud2.TabIndex" type="System.Int32, mscorlib">
-    <value>183</value>
+  <data name="&gt;&gt;rad_def_sub9.Name" xml:space="preserve">
+    <value>rad_def_sub9</value>
   </data>
-  <data name="chk_a_2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>85, 17</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub2.Type" xml:space="preserve">
+  <data name="&gt;&gt;rad_def_sub9.Type" xml:space="preserve">
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="chk_s_9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>209, 121</value>
-  </data>
-  <data name="&gt;&gt;chk_s_2.Parent" xml:space="preserve">
+  <data name="&gt;&gt;rad_def_sub9.Parent" xml:space="preserve">
     <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub9.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="rad_def_sub7.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_sub7.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="rad_def_sub7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>308, 73</value>
+  </data>
+  <data name="rad_def_sub7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
+  </data>
+  <data name="rad_def_sub7.TabIndex" type="System.Int32, mscorlib">
+    <value>189</value>
+  </data>
+  <data name="rad_def_sub7.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.Name" xml:space="preserve">
+    <value>rad_def_sub7</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub7.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="rad_def_sub6.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_sub6.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="rad_def_sub6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>308, 50</value>
+  </data>
+  <data name="rad_def_sub6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
+  </data>
+  <data name="rad_def_sub6.TabIndex" type="System.Int32, mscorlib">
+    <value>188</value>
+  </data>
+  <data name="rad_def_sub6.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub6.Name" xml:space="preserve">
+    <value>rad_def_sub6</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub6.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub6.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="rad_def_sub5.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="rad_def_sub5.ImageIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="chk_v_3.Text" xml:space="preserve">
-    <value>Map third</value>
+  <data name="rad_def_sub5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>125, 139</value>
   </data>
-  <data name="chk_s_9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>79, 17</value>
+  <data name="rad_def_sub5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
   </data>
-  <data name="chk_all_a.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 19</value>
+  <data name="rad_def_sub5.TabIndex" type="System.Int32, mscorlib">
+    <value>187</value>
   </data>
-  <data name="chk_s_7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>88, 17</value>
+  <data name="rad_def_sub5.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
   </data>
-  <data name="&gt;&gt;tab_s.ZOrder" xml:space="preserve">
-    <value>6</value>
+  <data name="&gt;&gt;rad_def_sub5.Name" xml:space="preserve">
+    <value>rad_def_sub5</value>
   </data>
-  <data name="chk_v_1.TabIndex" type="System.Int32, mscorlib">
+  <data name="&gt;&gt;rad_def_sub5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub5.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub5.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
-  <data name="chk_s_10.TabIndex" type="System.Int32, mscorlib">
-    <value>22</value>
+  <data name="rad_def_sub4.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
-  <data name="chk_n3.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;tab_subs.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
-    <value>CenterParent</value>
-  </data>
-  <data name="&gt;&gt;chk_n4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lbl_explain.Text" xml:space="preserve">
-    <value>By default, only first of each stream type is mapped.</value>
-  </data>
-  <data name="chk_s_7.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_s_2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chk_a_2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 75</value>
+  <data name="rad_def_sub4.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
   </data>
   <data name="rad_def_sub4.Location" type="System.Drawing.Point, System.Drawing">
     <value>125, 119</value>
   </data>
-  <data name="rad_def_sub2.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="rad_def_sub4.Size" type="System.Drawing.Size, System.Drawing">
     <value>41, 19</value>
   </data>
-  <data name="chk_n9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>172, 143</value>
+  <data name="rad_def_sub4.TabIndex" type="System.Int32, mscorlib">
+    <value>186</value>
   </data>
-  <data name="&gt;&gt;tab_audio.ZOrder" xml:space="preserve">
-    <value>2</value>
+  <data name="rad_def_sub4.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
   </data>
-  <data name="chk_n2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="&gt;&gt;rad_def_sub4.Name" xml:space="preserve">
+    <value>rad_def_sub4</value>
   </data>
-  <data name="chk_s_7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>209, 75</value>
+  <data name="&gt;&gt;rad_def_sub4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;chk_v_1.Parent" xml:space="preserve">
-    <value>tab_video</value>
+  <data name="&gt;&gt;rad_def_sub4.Parent" xml:space="preserve">
+    <value>tab_subs</value>
   </data>
-  <data name="&gt;&gt;chk_s_4.Name" xml:space="preserve">
-    <value>chk_s_4</value>
+  <data name="&gt;&gt;rad_def_sub4.ZOrder" xml:space="preserve">
+    <value>8</value>
   </data>
-  <data name="&gt;&gt;tab_audio.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_all_s.Name" xml:space="preserve">
-    <value>chk_all_s</value>
-  </data>
-  <data name="tab_video.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;btn_ok.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>6, 13</value>
-  </data>
-  <data name="chk_a_1.Text" xml:space="preserve">
-    <value>Map first</value>
-  </data>
-  <data name="rad_def_aud3.Enabled" type="System.Boolean, mscorlib">
+  <data name="rad_def_sub3.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="&gt;&gt;chk_n3.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;chk_s_6.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="rad_def_aud2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>59, 17</value>
-  </data>
-  <data name="&gt;&gt;rad_def_aud3.ZOrder" xml:space="preserve">
+  <data name="rad_def_sub3.ImageIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="lbl_explain.Size" type="System.Drawing.Size, System.Drawing">
-    <value>248, 13</value>
+  <data name="rad_def_sub3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>125, 96</value>
   </data>
-  <data name="chk_a_3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 98</value>
+  <data name="rad_def_sub3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
   </data>
-  <data name="chk_n0.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="rad_def_sub3.TabIndex" type="System.Int32, mscorlib">
+    <value>185</value>
   </data>
-  <data name="chk_s_7.Text" xml:space="preserve">
-    <value>Map seventh</value>
+  <data name="rad_def_sub3.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
   </data>
-  <data name="rad_def_aud1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>59, 17</value>
+  <data name="&gt;&gt;rad_def_sub3.Name" xml:space="preserve">
+    <value>rad_def_sub3</value>
   </data>
-  <data name="chk_n1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 73</value>
+  <data name="&gt;&gt;rad_def_sub3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="pic_f.Size" type="System.Drawing.Size, System.Drawing">
-    <value>16, 16</value>
-  </data>
-  <data name="&gt;&gt;chk_all_s.Parent" xml:space="preserve">
-    <value>tab_subs</value>
-  </data>
-  <data name="&gt;&gt;tab_s.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chk_n5.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="chk_v_3.TabIndex" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="&gt;&gt;btn_ok.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="chk_a_3.Text" xml:space="preserve">
-    <value>Map third</value>
-  </data>
-  <data name="pic_subs.Size" type="System.Drawing.Size, System.Drawing">
-    <value>16, 16</value>
-  </data>
-  <data name="chk_n6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
-  </data>
-  <data name="&gt;&gt;chk_s_9.Parent" xml:space="preserve">
+  <data name="&gt;&gt;rad_def_sub3.Parent" xml:space="preserve">
     <value>tab_subs</value>
   </data>
   <data name="&gt;&gt;rad_def_sub3.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
-  <data name="rad_def_aud3.Text" xml:space="preserve">
-    <value>Default</value>
+  <data name="rad_def_sub2.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
-  <data name="&gt;&gt;btn_cancel.ZOrder" xml:space="preserve">
-    <value>4</value>
+  <data name="rad_def_sub2.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
   </data>
-  <data name="&gt;&gt;chk_all_s.ZOrder" xml:space="preserve">
-    <value>23</value>
+  <data name="rad_def_sub2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>125, 73</value>
   </data>
-  <data name="chk_n4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
+  <data name="rad_def_sub2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
   </data>
-  <data name="btn_clear.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 297</value>
+  <data name="rad_def_sub2.TabIndex" type="System.Int32, mscorlib">
+    <value>184</value>
   </data>
-  <data name="btn_cancel.Text" xml:space="preserve">
-    <value>Cancel</value>
+  <data name="rad_def_sub2.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
   </data>
-  <data name="&gt;&gt;rad_def_sub8.Type" xml:space="preserve">
+  <data name="&gt;&gt;rad_def_sub2.Name" xml:space="preserve">
+    <value>rad_def_sub2</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub2.Type" xml:space="preserve">
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="tab_audio.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
+  <data name="&gt;&gt;rad_def_sub2.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub2.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="rad_def_sub1.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="rad_def_sub1.ImageIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="rad_def_sub1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>125, 50</value>
+  </data>
+  <data name="rad_def_sub1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 19</value>
+  </data>
+  <data name="rad_def_sub1.TabIndex" type="System.Int32, mscorlib">
+    <value>183</value>
+  </data>
+  <data name="rad_def_sub1.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageAboveText</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub1.Name" xml:space="preserve">
+    <value>rad_def_sub1</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub1.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;rad_def_sub1.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="pic_subs.ErrorImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="pic_subs.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="pic_subs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>327, 20</value>
+  </data>
+  <data name="pic_subs.Size" type="System.Drawing.Size, System.Drawing">
+    <value>16, 16</value>
   </data>
   <data name="pic_subs.TabIndex" type="System.Int32, mscorlib">
     <value>181</value>
   </data>
-  <data name="&gt;&gt;rad_def_sub10.Parent" xml:space="preserve">
+  <data name="&gt;&gt;pic_subs.Name" xml:space="preserve">
+    <value>pic_subs</value>
+  </data>
+  <data name="&gt;&gt;pic_subs.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pic_subs.Parent" xml:space="preserve">
     <value>tab_subs</value>
   </data>
-  <data name="&gt;&gt;chk_meta.Name" xml:space="preserve">
-    <value>chk_meta</value>
+  <data name="&gt;&gt;pic_subs.ZOrder" xml:space="preserve">
+    <value>12</value>
   </data>
-  <data name="&gt;&gt;chk_attach.ZOrder" xml:space="preserve">
-    <value>0</value>
+  <data name="chk_s_10.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
-  <data name="chk_s_5.TabIndex" type="System.Int32, mscorlib">
-    <value>17</value>
+  <data name="chk_s_10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>209, 144</value>
+  </data>
+  <data name="chk_s_10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>74, 17</value>
+  </data>
+  <data name="chk_s_10.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="chk_s_10.Text" xml:space="preserve">
+    <value>Map tenth</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.Name" xml:space="preserve">
+    <value>chk_s_10</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_10.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="chk_s_9.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>209, 121</value>
+  </data>
+  <data name="chk_s_9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>79, 17</value>
+  </data>
+  <data name="chk_s_9.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="chk_s_9.Text" xml:space="preserve">
+    <value>Map nineth</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.Name" xml:space="preserve">
+    <value>chk_s_9</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_9.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="chk_s_8.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>209, 98</value>
+  </data>
+  <data name="chk_s_8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>73, 17</value>
+  </data>
+  <data name="chk_s_8.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="chk_s_8.Text" xml:space="preserve">
+    <value>Map eight</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.Name" xml:space="preserve">
+    <value>chk_s_8</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_8.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="chk_s_7.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>209, 75</value>
+  </data>
+  <data name="chk_s_7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 17</value>
+  </data>
+  <data name="chk_s_7.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="chk_s_7.Text" xml:space="preserve">
+    <value>Map seventh</value>
+  </data>
+  <data name="&gt;&gt;chk_s_7.Name" xml:space="preserve">
+    <value>chk_s_7</value>
+  </data>
+  <data name="&gt;&gt;chk_s_7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_7.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_7.ZOrder" xml:space="preserve">
+    <value>16</value>
+  </data>
+  <data name="chk_s_6.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>209, 52</value>
   </data>
   <data name="chk_s_6.Size" type="System.Drawing.Size, System.Drawing">
     <value>71, 17</value>
   </data>
-  <data name="chk_v_1.AutoSize" type="System.Boolean, mscorlib">
+  <data name="chk_s_6.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="chk_s_6.Text" xml:space="preserve">
+    <value>Map sixth</value>
+  </data>
+  <data name="&gt;&gt;chk_s_6.Name" xml:space="preserve">
+    <value>chk_s_6</value>
+  </data>
+  <data name="&gt;&gt;chk_s_6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_6.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_6.ZOrder" xml:space="preserve">
+    <value>17</value>
+  </data>
+  <data name="chk_s_5.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="&gt;&gt;rad_def_sub8.ZOrder" xml:space="preserve">
-    <value>3</value>
+  <data name="chk_s_5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 144</value>
   </data>
-  <data name="$this.Text" xml:space="preserve">
-    <value>Stream mapping</value>
+  <data name="chk_s_5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>64, 17</value>
   </data>
-  <data name="chk_a_3.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
+  <data name="chk_s_5.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="chk_s_5.Text" xml:space="preserve">
+    <value>Map fith</value>
+  </data>
+  <data name="&gt;&gt;chk_s_5.Name" xml:space="preserve">
+    <value>chk_s_5</value>
+  </data>
+  <data name="&gt;&gt;chk_s_5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_5.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_5.ZOrder" xml:space="preserve">
+    <value>18</value>
+  </data>
+  <data name="chk_s_4.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 121</value>
+  </data>
+  <data name="chk_s_4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 17</value>
   </data>
   <data name="chk_s_4.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
   </data>
+  <data name="chk_s_4.Text" xml:space="preserve">
+    <value>Map fourth</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.Name" xml:space="preserve">
+    <value>chk_s_4</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_4.ZOrder" xml:space="preserve">
+    <value>19</value>
+  </data>
+  <data name="chk_s_3.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 98</value>
+  </data>
+  <data name="chk_s_3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 17</value>
+  </data>
+  <data name="chk_s_3.TabIndex" type="System.Int32, mscorlib">
+    <value>15</value>
+  </data>
+  <data name="chk_s_3.Text" xml:space="preserve">
+    <value>Map third</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.Name" xml:space="preserve">
+    <value>chk_s_3</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_3.ZOrder" xml:space="preserve">
+    <value>20</value>
+  </data>
+  <data name="chk_s_2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 75</value>
+  </data>
+  <data name="chk_s_2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>85, 17</value>
+  </data>
+  <data name="chk_s_2.TabIndex" type="System.Int32, mscorlib">
+    <value>14</value>
+  </data>
+  <data name="chk_s_2.Text" xml:space="preserve">
+    <value>Map second</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.Name" xml:space="preserve">
+    <value>chk_s_2</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_2.ZOrder" xml:space="preserve">
+    <value>21</value>
+  </data>
+  <data name="chk_s_1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_s_1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 52</value>
+  </data>
+  <data name="chk_s_1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>66, 17</value>
+  </data>
+  <data name="chk_s_1.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="chk_s_1.Text" xml:space="preserve">
+    <value>Map first</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.Name" xml:space="preserve">
+    <value>chk_s_1</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_s_1.ZOrder" xml:space="preserve">
+    <value>22</value>
+  </data>
+  <data name="chk_all_s.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_all_s.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 18</value>
+  </data>
+  <data name="chk_all_s.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 17</value>
+  </data>
+  <data name="chk_all_s.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="chk_all_s.Text" xml:space="preserve">
+    <value>Map all subtitle streams</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.Name" xml:space="preserve">
+    <value>chk_all_s</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.Parent" xml:space="preserve">
+    <value>tab_subs</value>
+  </data>
+  <data name="&gt;&gt;chk_all_s.ZOrder" xml:space="preserve">
+    <value>23</value>
+  </data>
+  <data name="btn_ok.Location" type="System.Drawing.Point, System.Drawing">
+    <value>256, 297</value>
+  </data>
+  <data name="btn_ok.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 23</value>
+  </data>
+  <data name="btn_ok.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
   <data name="btn_ok.Text" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="&gt;&gt;chk_a_2.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btn_ok.Name" xml:space="preserve">
+    <value>btn_ok</value>
+  </data>
+  <data name="&gt;&gt;btn_ok.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_ok.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btn_ok.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="&gt;&gt;rad_def_aud3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="btn_cancel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>337, 297</value>
   </data>
-  <data name="rad_def_sub3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>125, 96</value>
+  <data name="btn_cancel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 23</value>
   </data>
-  <data name="&gt;&gt;rad_def_aud2.ZOrder" xml:space="preserve">
+  <data name="btn_cancel.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="btn_cancel.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="&gt;&gt;btn_cancel.Name" xml:space="preserve">
+    <value>btn_cancel</value>
+  </data>
+  <data name="&gt;&gt;btn_cancel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_cancel.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btn_cancel.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="lbl_explain.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lbl_explain.Location" type="System.Drawing.Point, System.Drawing">
+    <value>28, 261</value>
+  </data>
+  <data name="lbl_explain.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 13</value>
+  </data>
+  <data name="lbl_explain.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="lbl_explain.Text" xml:space="preserve">
+    <value>By default, only first of each stream type is mapped.</value>
+  </data>
+  <data name="&gt;&gt;lbl_explain.Name" xml:space="preserve">
+    <value>lbl_explain</value>
+  </data>
+  <data name="&gt;&gt;lbl_explain.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl_explain.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lbl_explain.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="btn_clear.Location" type="System.Drawing.Point, System.Drawing">
+    <value>15, 297</value>
+  </data>
+  <data name="btn_clear.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 23</value>
+  </data>
+  <data name="btn_clear.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="btn_clear.Text" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="&gt;&gt;btn_clear.Name" xml:space="preserve">
+    <value>btn_clear</value>
+  </data>
+  <data name="&gt;&gt;btn_clear.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_clear.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btn_clear.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
   <data name="chk_meta.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chk_meta.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 233</value>
-  </data>
-  <data name="&gt;&gt;rad_def_sub5.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="rad_def_sub6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>308, 50</value>
-  </data>
-  <data name="rad_def_aud3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>59, 17</value>
-  </data>
-  <data name="chk_s_1.Text" xml:space="preserve">
-    <value>Map first</value>
-  </data>
-  <data name="&gt;&gt;tab_audio.Parent" xml:space="preserve">
-    <value>tab_s</value>
-  </data>
-  <data name="&gt;&gt;chk_s_5.Name" xml:space="preserve">
-    <value>chk_s_5</value>
-  </data>
-  <data name="&gt;&gt;chk_n7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="rad_def_sub1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>125, 50</value>
-  </data>
-  <data name="&gt;&gt;chk_s_8.Name" xml:space="preserve">
-    <value>chk_s_8</value>
-  </data>
-  <data name="chk_n8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>172, 120</value>
-  </data>
   <data name="chk_meta.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;chk_n1.Name" xml:space="preserve">
-    <value>chk_n1</value>
+  <data name="chk_meta.Location" type="System.Drawing.Point, System.Drawing">
+    <value>31, 233</value>
   </data>
-  <data name="&gt;&gt;btn_clear.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="chk_meta.Size" type="System.Drawing.Size, System.Drawing">
+    <value>15, 14</value>
   </data>
-  <data name="&gt;&gt;pic_subs.ZOrder" xml:space="preserve">
+  <data name="chk_meta.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
   </data>
-  <metadata name="img_icons.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
-  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>31</value>
-  </metadata>
+  <data name="&gt;&gt;chk_meta.Name" xml:space="preserve">
+    <value>chk_meta</value>
+  </data>
+  <data name="&gt;&gt;chk_meta.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_meta.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;chk_meta.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="chk_attach.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chk_attach.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="chk_attach.Location" type="System.Drawing.Point, System.Drawing">
+    <value>186, 233</value>
+  </data>
+  <data name="chk_attach.Size" type="System.Drawing.Size, System.Drawing">
+    <value>15, 14</value>
+  </data>
+  <data name="chk_attach.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="&gt;&gt;chk_attach.Name" xml:space="preserve">
+    <value>chk_attach</value>
+  </data>
+  <data name="&gt;&gt;chk_attach.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chk_attach.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;chk_attach.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>45</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>429, 330</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterParent</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Stream mapping</value>
+  </data>
+  <data name="&gt;&gt;img_icons.Name" xml:space="preserve">
+    <value>img_icons</value>
+  </data>
+  <data name="&gt;&gt;img_icons.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ImageList, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>Form33</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

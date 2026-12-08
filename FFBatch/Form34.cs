@@ -79,7 +79,9 @@ namespace FFBatch
             }
 
             btn_down_g.Enabled = true;
-            lbl_expl.Text = Strings.ff_req; lbl_expl.Refresh();
+            lbl_expl.Text = Properties.Settings.Default.ffm_path;
+            if (Properties.Settings.Default.ffm_path == "Application.StartupPath") lbl_expl.Text = Properties.Strings.local_file;
+            //lbl_expl.Refresh();
             if (srv_ok.ToLower() != "ok") return;                        
             this.Close();
         }
@@ -106,7 +108,7 @@ namespace FFBatch
             {                
                 cb_srv.Enabled = false;
                 cb_srv.SelectedIndex = 1;
-                lbl_ff_v.Text = lbl_ff_v.Text;                
+                //lbl_ff_v.Text = lbl_ff_v.Text;                
                 String show_path = Path.GetDirectoryName(full_path);
                 if (show_path.Length > 46) { show_path = show_path.Substring(0, 46) + "..."; }
                 if (Path.GetDirectoryName(full_path) != Path.GetDirectoryName(Application.ExecutablePath))
@@ -128,12 +130,14 @@ namespace FFBatch
             {
                 lbl_ff_v.Text = lbl_ff_v.Text + " ffmpeg.exe";
                 btn_down_g.Text = Strings.download + " " + "ffmpeg";
-                lbl_expl.Text = Strings.ff_req;
+                //lbl_expl.Text = Strings.ff_req;
+                lbl_expl.Text = Properties.Settings.Default.ffm_path;
+                if (Properties.Settings.Default.ffm_path == "Application.StartupPath") lbl_expl.Text = Properties.Strings.local_file;
                 cb_srv.SelectedIndex = 0;
             }
             
             lbl_srv.Text = Strings.server;
-            lbl_ff_v.Text = lbl_ff_v.Text;            
+            //lbl_ff_v.Text = lbl_ff_v.Text;            
             this.Text = Strings.browse + " " + "ffmpeg";            
             btn_close.Text = Strings.close_win;
             btn_br_ff.Text = Strings.browse + " " + Strings.pc;

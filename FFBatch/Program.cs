@@ -7,6 +7,8 @@ using System.Linq;
 using System.Runtime;
 using System.Threading;
 using System.Windows.Forms;
+using System.Xml;
+using System.Xml.Xsl;
 
 namespace FFBatch
 {    
@@ -28,6 +30,7 @@ namespace FFBatch
                     if (a == DialogResult.No) return;                    
                 }
 
+                PortableSettingsProvider.AllRoaming = true;
                 Boolean is_portable = false;
                 String portable_flag = Application.StartupPath + "\\" + "portable.ini";
                 if (File.Exists(portable_flag))
@@ -38,7 +41,27 @@ namespace FFBatch
                 }
                 else
                 {
-                    ProfileOptimization.SetProfileRoot(Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch"));
+                    String settings_folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Eibolsoft");
+                    String final_folder = settings_folder;
+                    try
+                    {
+                        if (!Directory.Exists(settings_folder)) Directory.CreateDirectory(settings_folder);
+                    } catch { }
+
+                    if (Directory.Exists(settings_folder)) final_folder = settings_folder;
+                    else final_folder = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch");
+
+                    ProfileOptimization.SetProfileRoot(final_folder);
+                    PortableSettingsProvider.SettingsDirectory = final_folder;
+                    PortableSettingsProvider.SettingsFileName = "user.config";
+
+                    PortableSettingsProvider.ApplyProvider(Properties.Settings.Default);
+                    if (Properties.Settings.Default.UpgradeRequired)
+                    {
+                        Properties.Settings.Default.Upgrade();
+                        Properties.Settings.Default.UpgradeRequired = false;
+                        Properties.Settings.Default.Save();
+                    }
                 }
                 
                 ProfileOptimization.StartProfile("FFBatch.Startup.Profile");
