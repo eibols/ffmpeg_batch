@@ -27,9 +27,12 @@ namespace FFBatch
 
         private void btn_abort_pls_Click(object sender, EventArgs e)
         {
+            this.Invoke(new MethodInvoker(delegate
+            {
+                TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
+            }));
             pictureBox1.Visible = false;
             lab_err.Visible = false;
-            this.InvokeEx(f => TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress));
             Thread.Sleep(50);
             abort_validate = true;
             label1.Text = "Aborting...";
@@ -120,7 +123,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);

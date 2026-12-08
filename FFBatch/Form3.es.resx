@@ -118,6 +118,18 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="pic_prog_color.Location" type="System.Drawing.Point, System.Drawing">
+    <value>417, 233</value>
+  </data>
+  <data name="pic_prog_color.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 15</value>
+  </data>
+  <data name="chk_prog_color.Size" type="System.Drawing.Size, System.Drawing">
+    <value>109, 17</value>
+  </data>
+  <data name="chk_prog_color.Text" xml:space="preserve">
+    <value>Color de progreso</value>
+  </data>
   <data name="chk_ext_rep.Location" type="System.Drawing.Point, System.Drawing">
     <value>219, 207</value>
   </data>
@@ -293,50 +305,13 @@
   <data name="panel2.Text" xml:space="preserve">
     <value>Ajustes de ejecución</value>
   </data>
-  <data name="pic_bat.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-</value>
+  <data name="chk_keep_logs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>149, 80</value>
   </data>
-  <data name="pic_bat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>285, 26</value>
-  </data>
-  <data name="checkBox1.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="chk_no_logs.Size" type="System.Drawing.Size, System.Drawing">
     <value>113, 17</value>
   </data>
-  <data name="checkBox1.Text" xml:space="preserve">
+  <data name="chk_no_logs.Text" xml:space="preserve">
     <value>No salvar registros</value>
   </data>
   <data name="btn_save.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -392,9 +367,6 @@
   </data>
   <data name="btn_save.Text" xml:space="preserve">
     <value>Guardar cambios</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Preajuste por defecto</value>
   </data>
   <data name="chk_autor.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -549,6 +521,9 @@
   <data name="textBox1.Size" type="System.Drawing.Size, System.Drawing">
     <value>773, 39</value>
   </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Preajuste por defecto</value>
+  </data>
   <data name="btn_cancel.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAIGNIUk0AAHolAACAgwAA+f8AAIDoAABS
@@ -595,9 +570,6 @@
   </data>
   <data name="btn_cancel.Text" xml:space="preserve">
     <value>Descartar cambios</value>
-  </data>
-  <data name="groupBox2.Text" xml:space="preserve">
-    <value>Ajustes generales</value>
   </data>
   <data name="n_sunrise.Location" type="System.Drawing.Point, System.Drawing">
     <value>375, 231</value>
@@ -787,12 +759,15 @@
   <data name="chk_auto_updates.Text" xml:space="preserve">
     <value>Buscar actualizaciones</value>
   </data>
+  <data name="groupBox2.Text" xml:space="preserve">
+    <value>Ajustes generales</value>
+  </data>
   <data name="img_edit.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAACA
-        FgAAAk1TRnQBSQFMAgEBAwEAAcgBBAHIAQQBFAEAARQBAAT/ASEBAAj/AUIBTQE2BwABNgMAASgDAAFQ
+        FgAAAk1TRnQBSQFMAgEBAwEAASABBQEgAQUBFAEAARQBAAT/ASEBAAj/AUIBTQE2BwABNgMAASgDAAFQ
         AwABFAMAAQEBAAEgBgABGRIAAwQBBQNIAYQDTgGWA1YBswNaAccDXwHVA2EB3gNhAeQDYwHpA10B6gNe
         Ae0DYwHpA2UB5wNhAeIDYAHbA10BzwNaAb8DUwGlA0oBiwMwAUssAAQBAwIBAwMCAQMDBQEGAwIBAwMC
         AQMEAhAAAxgBIQJcAWEB1gJfAWEB2gMbASYgAAMMAQ8DVgGyAlkBYgHvAj8BQAFuBAJYAAMLAQ4CagFB
@@ -872,7 +847,7 @@
         AekB/wGSAaEB6gH/AY4BngHpAf8BiQGaAegB/wGDAZYB5QH/AY4BnwHyAf8DUgGjAwwBDwQAAzkBXgGK
         AYsB7AH/AgAB2AH/AgAB1wH/AgAB2gH/AgAB3AH/AgAB3wH/AgAB6QH/A2AB4FQAA0MBdwHSAasBAAH/
         AZ4BBgEAAf8C/QH7Af8BqgGKAQAB/wGVAgAB/wHTAcIBmxX/AeIBywGvAf8BsAEFAQAB/wHjAaQBAAH/
-        Ad0BnwEAAf8CgAFyAf4DRwGACAAD1QH/AdYBxQGlAf8B0gHBAaEB/wHNAb0BnAH/AcgBuAGYAf8BwwG0
+        Ad0BnwEAAf8CgAF9Af4DRwGACAAD1QH/AdYBxQGlAf8B0gHBAaEB/wHNAb0BnAH/AcgBuAGYAf8BwwG0
         AZQB/wPVAf8wAANVAa0DKwH8AZ4BrQHrAf8BmwGpAesB/wGWAaYB6gH/AZEBogHpAf8BnQGrAfQB/wNY
         AbcDCAEKDAADNAFTA20B9wIAAdUB/wIAAdgB/wIAAdoB/wIAAdwB/wIAAeUB/wJcAV4B2VQAA0MBdwHW
         Aa4BAAH/AakBhAEAAf8C/QH7Af8BuQGYAQAB/wGnAYABAAH/AdoBygGlFf8B3gHPAa8B/wGwAYkBAAH/
@@ -959,9 +934,6 @@
   <data name="btn_defaults.Text" xml:space="preserve">
     <value>Usar valores por defecto</value>
   </data>
-  <data name="groupBox3.Text" xml:space="preserve">
-    <value>Caché de ficheros en red</value>
-  </data>
   <data name="chk_cache_dialog.Location" type="System.Drawing.Point, System.Drawing">
     <value>306, 26</value>
   </data>
@@ -1002,6 +974,9 @@
         cnJfc0ZenpUzLlH7FYPBMEC+LNkuiz6yBUfc8ngMDg4iITGJr6iaoA9qzZpFlMcuXS5liMYUzuD3881t
         UhKvwC5/f3+Pn5+fh3+5TnzCnRrFJ8RERkBAAGd0E7ypkwThH641I49s1FhyAAAAAElFTkSuQmCC
 </value>
+  </data>
+  <data name="groupBox3.Text" xml:space="preserve">
+    <value>Caché de ficheros en red</value>
   </data>
   <data name="btn_reset.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -1121,11 +1096,11 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAACQ
-        DgAAAk1TRnQBSQFMAgEBAgEAAaABAwGgAQMBFAEAARQBAAT/ASEBAAj/AUIBTQE2BwABNgMAASgDAAFQ
+        DgAAAk1TRnQBSQFMAgEBAgEAAfgBAwH4AQMBFAEAARQBAAT/ASEBAAj/AUIBTQE2BwABNgMAASgDAAFQ
         AwABFAMAAQEBAAEgBgABGRYAAwgBCgMVAR0DQQFyAx8BLDwABAIEAQQCAwMBBAMGAQcDDAEQAxMBGgMZ
         ASIDHQEpAx4BKgMeASoDHQEpAxkBIwMUARsDDQERAwcBCQMEAQUEAgQABAKkAAMGAQcDEwEaA10BzwFb
         AV8BWwHYAyoBQDgAAwgBCgMwBEoBigNMAZADUAGcA1MBpwNVAbEDVwG5A1kBwANaAcQDWgHEA1kBwANY
-        AboDVgGzA1MBqQNQAZwDTQGSA0oBiwMzAVIDCgENpAADAgEDAwsBDgNWAbIBAAGUAQAB/wEhAYABIQH+
+        AboDVgGzA1MBqQNQAZwDTQGSA0oBiwMzAVIDCgENpAADAgEDAwsBDgNWAbIBAAGUAQAB/wEsAYABLAH+
         A1IBowMgAS0wAAMEAQUDTAGQAgAB5QH/AgAB1gH/AgABzwH/AgAB0AH/AgAB0AH/AgAB0AH/AgAB0AH/
         AgAB0AH/AgAB0AH/AgAB0AH/AgAB0AH/AgAB0AH/AgAB0AH/AgABzwH/AgAB1QH/AgAB5gH/A1MBqQMK
         AQ2kAAMDAQQDDAEQA1gBtwEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wNgAegDRgF9AxIBGCwAA0UBfAIA
@@ -1145,11 +1120,11 @@
         AwIBAxAAA0YBfQIAAdQB/wIAAdIB/wIAAckB/wIAAcwB/wIAAcwB/wIAAcwB/wIAAcwB/wIAAcwB/wIA
         AcwB/wIAAcwB/wIAAcwB/wIAAcwB/wIAAcwB/wIAAcsB/wIAAdMB/wIAAdMB/wNOAZQDBAEFpAADAgED
         AwwBEANWAbYBAAGUAQAB/wEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/AQABlAEAAf8BAAGU
-        AQAB/wEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/ASEBgAEhAf4DWQHBAzQBUwMCAQMIAANG
+        AQAB/wEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/ASwBgAEsAf4DWQHBAzQBUwMCAQMIAANG
         AX0CAAHbAf8CAAHYAf8CAAHLAf8CAAHLAf8CAAHLAf8CAAHMAf8CAAHMAf8CAAHMAf8CAAHMAf8CAAHM
         Af8CAAHMAf8CAAHMAf8CAAHMAf8CAAHLAf8CAAHTAf8CAAHUAf8DTgGUAwQBBaQAAwIBAwMMARADVgG2
         AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/AQABlAEAAf8BAAGU
-        AQAB/wEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/AQABlAEAAf8BIQGAASEB/gNYAboDLQFF
+        AQAB/wEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/AQABlAEAAf8BLAGAASwB/gNYAboDLQFF
         BAADRgF9AgAB2wH/AgAB3AH/AgAB0gH/AgAB0AH/AgABzQH/AgABywH/AgABywH/AgABzAH/AgABzAH/
         AgABzAH/AgABzAH/AgABzAH/AgABzAH/AgABywH/AgAB0wH/AgAB1AH/A04BlAMEAQWkAAMCAQMDDAEQ
         A1YBtgEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/AQABlAEAAf8BAAGUAQAB/wEAAZQBAAH/
@@ -1222,9 +1197,6 @@
   <data name="btn_add_ex.Text" xml:space="preserve">
     <value>Rendimiento</value>
   </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Eliminar ficheros de origen</value>
-  </data>
   <data name="chk_delete_one.Location" type="System.Drawing.Point, System.Drawing">
     <value>312, 26</value>
   </data>
@@ -1276,6 +1248,9 @@
         k1wcwi8TxZGpONEUK0T3Nrqt2Ow2M6Evu/pdJ7u6upZ/ammZZE4+4nu3iJisl9DzlOuriMtax3HUnwTy
         GeeSVlgCAAAAAElFTkSuQmCC
 </value>
+  </data>
+  <data name="groupBox5.Text" xml:space="preserve">
+    <value>Eliminar ficheros de origen</value>
   </data>
   <data name="pic_night.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -1722,9 +1697,6 @@
   <data name="button2.Text" xml:space="preserve">
     <value>Reemplazar</value>
   </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Monitorizar carpeta</value>
-  </data>
   <data name="btn_excl.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABUAAAAYCAYAAAAVibZIAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAACH
@@ -1938,6 +1910,9 @@
   </data>
   <data name="chk_monitor.Text" xml:space="preserve">
     <value>Activar monitorización</value>
+  </data>
+  <data name="groupBox6.Text" xml:space="preserve">
+    <value>Monitorizar carpeta</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

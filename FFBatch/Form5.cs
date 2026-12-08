@@ -22,6 +22,7 @@ namespace FFBatch
             InitializeComponent();
         }
 
+        public Boolean is_Bluray = false;
         private Boolean is_portable = false;
         private String port_path = Path.Combine(Application.StartupPath, "settings") + "\\";
         public Boolean ff_ess = false;
@@ -113,7 +114,10 @@ namespace FFBatch
             dg_streams.Columns[3].HeaderText = FFBatch.Properties.Strings.str_ouput;
             this.Enabled = false;
 
-            if (!lv1_item.ToLower().Substring(0, 4).Contains("http")) pic_frame.Image = null;
+            if (is_Bluray == false)
+            {
+                if (!lv1_item.ToLower().Substring(0, 4).Contains("http")) pic_frame.Image = null;
+            }
 
             dg_streams.BackgroundColor = this.BackColor;
             dg_streams.Columns[1].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -126,15 +130,19 @@ namespace FFBatch
             dg_streams.Rows.Clear();
             String filepath, name = "";
 
-            if (!lv1_item.ToLower().Substring(0, 4).Contains("http"))
+            if (is_Bluray == false)
             {
-                filepath = lv1_item.Substring(0, lv1_item.LastIndexOf("\\"));
-                name = lv1_item.Substring(filepath.Length + 1, lv1_item.Length - filepath.Length - 1);
+                if (!lv1_item.ToLower().Substring(0, 4).Contains("http"))
+                {
+                    filepath = lv1_item.Substring(0, lv1_item.LastIndexOf("\\"));
+                    name = lv1_item.Substring(filepath.Length + 1, lv1_item.Length - filepath.Length - 1);
+                }
+                else
+                {
+                    name = lv1_item;
+                }
             }
-            else
-            {
-                name = lv1_item;
-            }
+            else name = lv1_item;
 
             txt_file.Text = name + " - " + dur_lv1;
             img_prog.Width = 0;
@@ -142,6 +150,7 @@ namespace FFBatch
 
             ff_str.StartInfo.FileName = System.IO.Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
             ff_str.StartInfo.Arguments = " -i " + '\u0022' + lv1_item + '\u0022' + " -hide_banner";
+            if (is_Bluray == true) ff_str.StartInfo.Arguments = " -i " + '\u0022' + "bluray:" + lv1_item.Replace("\\", "/") + "/" + '\u0022' + " -hide_banner";
             ff_str.StartInfo.RedirectStandardOutput = true;
             ff_str.StartInfo.RedirectStandardError = true;
             ff_str.StartInfo.UseShellExecute = false;
@@ -220,7 +229,11 @@ namespace FFBatch
                             
                             if (to_add.Substring(0, 2) == ": ") to_add = to_add.Substring(2, to_add.Length - 2);
 
-                            this.InvokeEx(f => dg_streams.Rows.Add(img_streams.Images[1], dg_streams.RowCount + 1, "#0:" + f_streams.ToString(), to_add));
+                            this.Invoke(new MethodInvoker(delegate
+                            {
+                                dg_streams.Rows.Add(img_streams.Images[1], dg_streams.RowCount + 1, "#0:" + f_streams.ToString(), to_add);
+                            }));
+                            
                         }
                         if (stream.Contains("Subtitle"))
                         {
@@ -249,12 +262,14 @@ namespace FFBatch
 
             dg_streams.ClearSelection();
             dg_streams.CurrentCell = null;
-
-
-            if (lv1_item.ToLower().Substring(0, 4).Contains("http"))
+            if (is_Bluray == false)
             {
-                pic_frame.Image = pic_http;
-                return;
+
+                if (lv1_item.ToLower().Substring(0, 4).Contains("http"))
+                {
+                    pic_frame.Image = pic_http;
+                    return;
+                }
             }
 
             String ext_a0 = Path.GetExtension(lv1_item);
@@ -305,7 +320,11 @@ namespace FFBatch
             DateTime time2;
             if (DateTime.TryParse(dur_lv1, out time2))
             {
-                if (lv1_item.ToLower().Substring(0, 4).Contains("http")) return;
+                if (is_Bluray == false)
+                {
+                    if (lv1_item.ToLower().Substring(0, 4).Contains("http")) return;
+                }
+                
                 trim_end = dur_lv1;
                 TimeSpan t1 = TimeSpan.FromMilliseconds((double)current_fr);
                 String tx_1 = string.Format("{0:D2}:{1:D2}:{2:D2}.{3:D3}",
@@ -344,7 +363,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -378,7 +397,11 @@ namespace FFBatch
                          t1.Minutes,
                          t1.Seconds,
                          t1.Milliseconds);
-                this.InvokeEx(f => f.lbl_fr_time.Text = tx_1);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    lbl_fr_time.Text = tx_1;
+                }));
+                
                 get_frame();
             }
             catch
@@ -400,7 +423,10 @@ namespace FFBatch
                          t1.Minutes,
                          t1.Seconds,
                          t1.Milliseconds);
-                this.InvokeEx(f => f.lbl_fr_time.Text = tx_1);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    lbl_fr_time.Text = tx_1;
+                }));                
                 get_frame();
             }
 
@@ -433,7 +459,10 @@ namespace FFBatch
         {
             Double seconds = 0;
             Double seconds2 = 0;
-            if (lv1_item.ToLower().Substring(0, 4).Contains("http")) return;
+            if (is_Bluray == false)
+            {
+                if (lv1_item.ToLower().Substring(0, 4).Contains("http")) return;
+            }
 
             DateTime time2;
             if (DateTime.TryParse(lbl_fr_time.Text, out time2))
@@ -452,6 +481,7 @@ namespace FFBatch
         }
         private void get_frame()
         {
+            if (is_Bluray == true) return;
             //Attempt to extract frame as image
 
             DateTime time2;
@@ -475,7 +505,11 @@ namespace FFBatch
             Process proc_img1 = new System.Diagnostics.Process();
             String ffm_img = Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
 
-            String file_img = Path.GetFullPath(lv1_item);
+            String file_img = null;
+            if (is_Bluray == false)
+            {
+                file_img = Path.GetFullPath(lv1_item);
+            }
             String fullPath_img = file_img;
             String AppParam_img = "";
 
@@ -537,7 +571,10 @@ namespace FFBatch
                              t1.Minutes,
                              t1.Seconds,
                              t1.Milliseconds);
-                this.InvokeEx(f => f.lbl_fr_time.Text = tx_1);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    lbl_fr_time.Text = tx_1;
+                }));                
                 get_frame();
             }
             catch { }
@@ -570,7 +607,11 @@ namespace FFBatch
                              t1.Minutes,
                              t1.Seconds,
                              t1.Milliseconds);
-                this.InvokeEx(f => f.lbl_fr_time.Text = tx_1);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    lbl_fr_time.Text = tx_1;
+                }));
+                
                 get_frame();
             }
             catch { }
@@ -848,7 +889,10 @@ namespace FFBatch
                              t1.Minutes,
                              t1.Seconds,
                              t1.Milliseconds);
-                this.InvokeEx(f => f.lbl_fr_time.Text = tx_1);
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    lbl_fr_time.Text = tx_1;
+                }));
                 get_frame();
             }
         }
@@ -1036,6 +1080,7 @@ namespace FFBatch
 
         private void sort_frames2()
         {
+            if (is_Bluray == true) return;
             pos.Clear();
             file_kf.Clear();
                         
@@ -1107,8 +1152,11 @@ namespace FFBatch
             }
 
             else timer1.Stop();
-            this.InvokeEx(f => f.trackB.Maximum = pos.Count - 1);
-            this.InvokeEx(f => f.trackB.Value = trackB.Minimum);
+            this.Invoke(new MethodInvoker(delegate
+            {
+                trackB.Maximum = pos.Count - 1;
+                trackB.Value = trackB.Minimum;
+            }));
         }
         private void btn_refresh_Click(object sender, EventArgs e)
         {
@@ -1170,8 +1218,8 @@ namespace FFBatch
 
         private void BG_Keyframes_DoWork(object sender, DoWorkEventArgs e)
         {
+            if (is_Bluray == true) return;
             elapsed = 0;
-
             DateTime time2;
             //Double seconds = 0;
             if (!DateTime.TryParse(lbl_fr_time.Text, out time2)) return;

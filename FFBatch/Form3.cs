@@ -24,8 +24,11 @@ namespace FFBatch
             InitializeComponent();
         }
 
+        public Boolean set_prog_color = false;
+        public Color new_prog_color = Settings.Default.prog_col;
         public List<string> ff_ena = new List<string>();
         public String main_out_path = String.Empty;
+        public Boolean keep_more_logs = false;
         public Boolean monitor_folder = false;
         public Boolean no_dest_overwrite = false;
         public Boolean change_ff_ver = false;
@@ -203,7 +206,7 @@ namespace FFBatch
             toolT2z.InitialDelay = 250;
             toolT2z.ReshowDelay = 500;
             toolT2z.ShowAlways = true;
-            toolT2z.SetToolTip(this.chk_visuals, Properties.Strings.improve_start);
+            toolT2z.SetToolTip(this.chk_visuals, Properties.Strings.improve_start);            
 
             if (Settings.Default.to_tray == false) chk_tray.Checked = false;
             else chk_tray.Checked = true;
@@ -262,6 +265,14 @@ namespace FFBatch
             browse_sound.InitialDirectory = Application.StartupPath;
 
             //Read configuration
+
+            if (Settings.Default.cust_prog_col == true) chk_prog_color.Checked = true;            
+            else chk_prog_color.Checked = false;
+            pic_prog_color.BackColor = Settings.Default.prog_col;            
+
+            if (Settings.Default.store_logs == true) chk_keep_logs.Checked = true;
+            else chk_keep_logs.Checked = false;
+
             if (Settings.Default.no_dest_overw == true) chk_no_overw.Checked = true;
             else chk_no_overw.Checked = false;
 
@@ -362,11 +373,11 @@ namespace FFBatch
 
                 if (line == "grid_yes")
                 {
-                    checkBox1.CheckState = CheckState.Checked;
+                    chk_no_logs.CheckState = CheckState.Checked;
                 }
                 if (line == "grid_no")
                 {
-                    checkBox1.CheckState = CheckState.Unchecked;
+                    chk_no_logs.CheckState = CheckState.Unchecked;
                 }
 
                 if (line == "subf_yes")
@@ -663,12 +674,12 @@ namespace FFBatch
 
             if (File.Exists(f_nologs))
             {
-                checkBox1.CheckState = CheckState.Checked;
+                chk_no_logs.CheckState = CheckState.Checked;
                 not_save_logs = true;
             }
             else
             {
-                checkBox1.CheckState = CheckState.Unchecked;
+                chk_no_logs.CheckState = CheckState.Unchecked;
                 not_save_logs = false;
             }
 
@@ -1020,15 +1031,6 @@ namespace FFBatch
             else check_open_c = false;
         }
 
-        private void checkBox1_CheckedChanged_1(object sender, EventArgs e)
-        {
-            if (checkBox1.CheckState == CheckState.Checked)
-            {
-                not_save_logs = true;
-            }
-            else not_save_logs = false;
-        }
-
         private void chk_suffix_CheckedChanged(object sender, EventArgs e)
         {
             if (chk_suffix.CheckState == CheckState.Checked)
@@ -1116,8 +1118,8 @@ namespace FFBatch
         private void btn_defaults_Click(object sender, EventArgs e)
         {
             chk_resize.Checked = false;
-            chk_ext_rep.Checked = false;
-            chk_visuals.Checked = false;
+            chk_ext_rep.Checked = true;
+            chk_visuals.Checked = true;
             Settings.Default.visuals = false;
             Settings.Default.visuals_all = false;
             chk_ignore_enc.Checked = false;
@@ -1127,7 +1129,7 @@ namespace FFBatch
             chk_delete_one.CheckState = CheckState.Checked;
             chk_delete_def.CheckState = CheckState.Unchecked;
             chk_subf.CheckState = CheckState.Checked;
-            checkBox1.CheckState = CheckState.Unchecked;            
+            chk_no_logs.CheckState = CheckState.Unchecked;            
             chk_sort.CheckState = CheckState.Unchecked;
             chk_verbose_log.CheckState = CheckState.Unchecked;
             chk_console_params.CheckState = CheckState.Unchecked;
@@ -1143,7 +1145,7 @@ namespace FFBatch
             chk_cache_dialog.CheckState = CheckState.Unchecked;
             chk_remember_tab.CheckState = CheckState.Unchecked;
             chk_full_info.CheckState = CheckState.Unchecked;
-            checkBox1.CheckState = CheckState.Unchecked;
+            chk_no_logs.CheckState = CheckState.Unchecked;
             chk_play.Checked = false;
             chk_w_position.Checked = false;
             chk_non0.Checked = false;
@@ -1471,7 +1473,8 @@ namespace FFBatch
 
             Settings.Default.Save();
             refresh_lang();
-            this.Text = FFBatch.Properties.Strings.Settings;            
+            this.Text = FFBatch.Properties.Strings.Settings;
+            chk_keep_logs.Text = Properties.Strings.store_log_all1;
         }
 
         private void refresh_lang()
@@ -1486,7 +1489,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -1812,6 +1815,7 @@ namespace FFBatch
             lstv.Columns.Add(Properties.Strings.information, 180);
             lstv.Parent = frmInfo;
             lstv.View = View.Details;
+            lstv.FullRowSelect = false;
             lstv.Top = 30;
             lstv.Left = 30;
             lstv.Height = 378;
@@ -1820,7 +1824,7 @@ namespace FFBatch
 
             foreach (String str in ff_ena)
             {
-                ListViewItem item = new ListViewItem(str);
+                ListViewItem item = new ListViewItem(str.Trim().Replace(" ",""));
                 if (str.Contains("amf")) item.SubItems.Add("AMD Hardware encoder");
                 else if (str.Contains("nvenc")) item.SubItems.Add("NVIDIA Hardware encoder");
                 else if (str.Contains("nvdec")) item.SubItems.Add("NVIDIA Hardware decoder");
@@ -1841,6 +1845,14 @@ namespace FFBatch
 
                 else item.SubItems.Add("-");
                 lstv.Items.Add(item);
+            }
+            foreach (ListViewItem it in lstv.Items)
+            {
+                if (Settings.Default.dark_mode == true)
+                {
+                    it.BackColor = Color.FromArgb(255, 96, 96, 96);
+                    it.ForeColor = Color.FromArgb(255, 229, 229, 229);
+                }
             }
 
             lstv.GridLines = true;
@@ -1897,6 +1909,57 @@ namespace FFBatch
                 ext_rep_app = true;
             }
             else ext_rep_app = false;
+        }
+
+        private void chk_keep_logs_CheckedChanged(object sender, EventArgs e)
+        {
+            keep_more_logs = chk_keep_logs.Checked;
+        }
+
+        private void chk_no_logs_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chk_no_logs.CheckState == CheckState.Checked)
+            {
+                not_save_logs = true;                
+                chk_keep_logs.Enabled = false;
+            }
+            else
+            {
+                not_save_logs = false;
+                chk_keep_logs.Enabled = true;
+            }
+        }
+
+        private void pic_prog_color_Click(object sender, EventArgs e)
+        {
+            if (chk_prog_color.Checked) set_color();
+        }
+
+        private void set_color()
+        {
+            prog_color_pick.ShowDialog();
+            if (prog_color_pick != null)
+            {
+                pic_prog_color.BackColor = prog_color_pick.Color;
+                Settings.Default.prog_col = prog_color_pick.Color;
+                Settings.Default.Save();
+            }
+        }
+        private void chk_prog_color_CheckedChanged(object sender, EventArgs e)
+        {
+            set_prog_color = chk_prog_color.Checked;
+        }
+
+        private void chk_prog_color_Click(object sender, EventArgs e)
+        {
+            if (chk_prog_color.Checked)
+            {                
+                pic_prog_color.BackColor = Settings.Default.prog_col;
+            }
+            else
+            {             
+                pic_prog_color.BackColor = SystemColors.InactiveBorder;
+            }
         }
     }
 }

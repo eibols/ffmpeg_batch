@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.Remoting.Messaging;
+//using System.Runtime.Remoting.Messaging;
+//using System.Security.Cryptography;
 //using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,21 +22,23 @@ namespace FFBatch
     public partial class Form8 : Form
     {
         public String format_ext = String.Empty;
+        public String cookies = String.Empty;
         public String url_dg_item = String.Empty;
         public String thumb_url_streams = String.Empty;
         public String format_ID = "";
         private Boolean working = true;
+        private Boolean abort = false;
+        private Process yt = new Process();
 
         public Form8()
         {
-            InitializeComponent();
+            InitializeComponent();            
         }
 
         private void init_dg()
         {
             dg_streams.Columns[0].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dg_streams.Columns[1].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-
             dg_streams.RowHeadersVisible = false;
             dg_streams.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
             dg_streams.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
@@ -43,18 +48,10 @@ namespace FFBatch
             dg_streams.Rows.Clear();
         }
 
-        private void refresh_lang()
-        {
-            //Thread.CurrentThread.CurrentCulture = new CultureInfo(FFBatch.Properties.Settings.Default.app_lang, true);
-            Thread.CurrentThread.CurrentUICulture = new CultureInfo(FFBatch.Properties.Settings.Default.app_lang, true);
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form8));
-            RefreshResources(this, resources);
-        }
-
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+        res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -80,9 +77,24 @@ namespace FFBatch
             }
         }
 
+        private static void KillProcessTree(int pid)
+        {
+            try
+            {
+                var psi = new ProcessStartInfo("taskkill", $"/PID {pid} /T /F")
+                {
+                    CreateNoWindow = true,
+                    UseShellExecute = false
+                };
+                using (var killer = Process.Start(psi))
+                    killer.WaitForExit();
+            }
+            catch { /* process already gone */ }
+        }
+
         private void Form8_Load(object sender, EventArgs e)
         {
-            init_dg();
+            init_dg();            
             if (Properties.Settings.Default.dark_mode == true)
             {
                 foreach (Control c in this.Controls) UpdateColorDark(c);
@@ -98,7 +110,6 @@ namespace FFBatch
                 dg_streams.RowsDefaultCellStyle.BackColor = Color.White;
             }
             btn_close.Focus();
-
             this.Text = FFBatch.Properties.Strings.yt_str_av2;
             dg_streams.Columns[1].HeaderText = FFBatch.Properties.Strings.Use;
             dg_streams.Columns[2].HeaderText = FFBatch.Properties.Strings.format_id;
@@ -107,186 +118,148 @@ namespace FFBatch
             dg_streams.Columns[5].HeaderText = FFBatch.Properties.Strings.codec;
             dg_streams.Columns[6].HeaderText = FFBatch.Properties.Strings.resolution;
             dg_streams.Columns[7].HeaderText = FFBatch.Properties.Strings.bitrate;
-
             foreach (Control ct in this.Controls) ct.AccessibleDescription = ct.Text;
-
-            Process yt = new Process();
+            DataGridViewColumn c0 = dg_streams.Columns[0];
+            c0.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            c0.MinimumWidth = 28;
+            c0.Width = 28;
+            c0.Resizable = DataGridViewTriState.False;
+            ((DataGridViewImageColumn)c0).ImageLayout = DataGridViewImageCellLayout.Zoom;
+            get_streams();
+        }
+        static string NiceCodec(string c)
+        {
+            if (string.IsNullOrEmpty(c) || c == "none" || c == "unknown") return "-";
+            if (c.StartsWith("avc1")) return "H264";
+            if (c.StartsWith("av01")) return "AV1";
+            if (c.StartsWith("vp09") || c.StartsWith("vp9")) return "VP9";
+            if (c.StartsWith("hvc1") || c.StartsWith("hev1")) return "H265";
+            return c;
+        }
+        private void get_streams()
+        {
             Task t2 = Task.Run(() =>
             {
-                yt.StartInfo.FileName = System.IO.Path.Combine(Application.StartupPath, "yt-dlp.exe");
-                yt.StartInfo.Arguments = "-F " + url_dg_item;
-                yt.StartInfo.RedirectStandardOutput = true;
-                yt.StartInfo.UseShellExecute = false;
-                yt.StartInfo.CreateNoWindow = true;
-                yt.EnableRaisingEvents = true;
-                yt.Start();
-                String result = String.Empty;
-                String stream = "";
-                Boolean start_parse = false;
-
-                while (!yt.StandardOutput.EndOfStream)
+                String json = String.Empty;
+                try
                 {
-                    stream = yt.StandardOutput.ReadLine();
-                    if (stream.Contains("ID") && stream.Contains("EXT") && stream.Contains("RESOLUTION") && stream.Contains("FPS")) start_parse = true;
-                    
-                    result = result + stream;
-                    //if (stream != null && stream != String.Empty && !stream.ToLower().Contains("format code") && !stream.ToLower().Contains("downloading webpage") && !stream.ToLower().Contains("available formats") && !stream.ToLower().Contains("downloading mpd manifest") && !stream.ToLower().Contains("downloading m3u8 information") && !stream.ToLower().Contains("downloading android player api json") && !stream.ToLower().Contains("available formats") && !stream.ToLower().Contains("downloading mpd manifest") && !stream.ToLower().Contains("downloading m3u8 information") && !stream.ToLower().Contains("id  ext  resolution fps") && !stream.ToLower().Contains("--------") && !stream.ToLower().Contains("[youtube]") && !stream.Contains("VCODEC") )
-                    
-                    if (start_parse == true)
-                    {
-                        if (!stream.Contains("ID") && !stream.Contains("EXT") && !stream.Contains("RESOLUTION") && !stream.Contains("FPS") && !stream.Contains("--------"))
-                        {
-                            //if (stream.ToLower().Contains("audio only")) MessageBox.Show("Audio" + Environment.NewLine + stream);
-                            //else if (stream.ToLower().Contains("video only")) MessageBox.Show("Video" + Environment.NewLine + stream);
-                            //else if (stream.ToLower().Contains("images")) MessageBox.Show("Images" + Environment.NewLine + stream);
-                            //else MessageBox.Show("Full Video-Audio" + Environment.NewLine + stream);
+                    yt.StartInfo.FileName = System.IO.Path.Combine(Application.StartupPath, "yt-dlp.exe");
+                    yt.StartInfo.Arguments = cookies + " -J --no-playlist --no-warnings " + url_dg_item;
+                    yt.StartInfo.RedirectStandardOutput = true;
+                    yt.StartInfo.StandardOutputEncoding = Encoding.UTF8;
+                    yt.StartInfo.UseShellExecute = false;
+                    yt.StartInfo.CreateNoWindow = true;
+                    yt.Start();
 
-                        Boolean audio_only = false;
-                        Boolean video_only = false;
-                        Boolean images_only = false;
-                        Boolean full_video = false;
-                        try
-                        {
-                            if (stream.ToLower().Contains("audio only")) audio_only = true;
-                            else if (stream.ToLower().Contains("video only")) video_only = true;
-                            else if (stream.ToLower().Contains("images")) images_only = true;
-                            else full_video = true;
-
-                            dg_streams.Invoke(new MethodInvoker(delegate
-                            {
-                                String[] split = stream.Split(' ');
-                                String Bitrate = "";
-                                String resol = "";
-                                foreach (String str in split)
-                                {
-                                    if (str.Length > 0)
-                                    {
-                                        if (str.Contains("x")) resol = str;
-                                        if (str.Substring(str.Length - 1, 1).ToLower() == "k")
-                                        {
-                                            Bitrate = str;
-                                            stream = stream.Replace(str, "");
-                                            break;
-                                        }
-                                    }
-                                }
-
-                                int start_c = stream.LastIndexOf("|") + 1;
-                                int str_l = stream.Length;
-                                int length = str_l - start_c;
-                                String codec = Regex.Replace(stream.Substring(start_c, length), " {2,}", " ").Replace("mp4_dash", "").Replace("webm_dash", "").Replace("m4a_dash", "").TrimEnd();
-                                if (codec.Substring(codec.Length - 1, 1) == ",")
-                                {
-                                    codec = codec.Substring(0, codec.Length - 1);
-                                }
-
-                                String[] split2 = codec.Split(' ');
-
-                                foreach (String str in split2)
-                                {
-                                    if (str.Length > 0)
-                                    {
-                                        if (str.Substring(str.Length - 1, 1).ToLower() == "p")
-                                        {
-                                            codec = codec.Replace(str, "");
-                                            break;
-                                        }
-                                        if (str.Substring(str.Length - 3, 1).ToLower() == "p")
-                                        {
-                                            //resol = str;
-                                            codec = codec.Replace(str, "");
-                                            break;
-                                        }
-                                    }
-                                }
-                                if (codec.Contains("avc1")) codec = "H264";
-                                if (codec.Contains("av01")) codec = "AV1";
-                                if (codec.Contains("vp09")) codec = "VP9";
-
-                                if (audio_only == true)
-                                {
-                                    dg_streams.Rows.Add(image_streams.Images[1], false, stream.Substring(0, 3).TrimEnd(), stream.Substring(4, 4).TrimEnd(), "Audio", codec.Replace("audio only", "").TrimStart(' '), "-", Bitrate, "-");
-                                }
-                                else
-                                {
-                                    if (video_only == true || images_only == true) dg_streams.Rows.Add(img_full.Images[0], false, stream.Substring(0, 3).TrimEnd(), stream.Substring(4, 4).TrimEnd(), resol.ToString(), codec.Replace("video only", "").TrimStart(' '), resol.Substring(resol.LastIndexOf("x") + 1, resol.Length - resol.LastIndexOf("x") - 1) + "p", Bitrate, "-");
-                                    if (full_video == true)
-                                    {
-                                        String audio_str = "-";
-                                        if (stream.Contains("mp4a"))
-                                        {
-                                            String[] splitf = stream.Split(' ');
-                                            foreach (string s in split)
-                                            {
-                                                if (s.Contains("mp4a"))
-                                                {
-                                                    audio_str = s;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                        dg_streams.Rows.Add(image_streams.Images[0], false, stream.Substring(0, 3).TrimEnd(), stream.Substring(4, 4).TrimEnd(), resol.ToString(), codec.Replace("video only", "").TrimStart(' '), resol.Substring(resol.LastIndexOf("x") + 1, resol.Length - resol.LastIndexOf("x") - 1) + "p", Bitrate, audio_str);
-                                    }
-                                }
-                            }));
-                        }
-                        catch
-                        {
-                            dg_streams.Rows.Add(image_streams.Images[1], false, Properties.Strings.error, "-", "-");
-                        }
-                    }
+                    json = yt.StandardOutput.ReadToEnd();   // retorna cuando muere el proceso (cancelación)
+                    yt.WaitForExit();
                 }
-                }
+                catch { json = String.Empty; }
 
-                yt.WaitForExit();
                 working = false;
-                pic_wait_1.Invoke(new MethodInvoker(delegate
-                { pic_wait_1.Visible = false; }));
-
-                pic_yout.Invoke(new MethodInvoker(delegate
-                { pic_yout.Visible = true; }));
-
-                dg_streams.Invoke(new MethodInvoker(delegate
-                { dg_streams.Visible = true; }));
-
-                txt_file.Invoke(new MethodInvoker(delegate
-                {
-                    txt_file.Text = url_dg_item;
-                    txt_name.Enabled = true;
-                }));
-                txt_name.Invoke(new MethodInvoker(delegate
-                {
-                    txt_name.Text = FFBatch.Properties.Strings.yt_str_av;
-                }));
-
-                yt.StartInfo.Arguments = String.Empty;
-                if (result == String.Empty || result == null)
+                try
                 {
                     this.Invoke(new MethodInvoker(delegate
                     {
-                        btn_select.Enabled = false;
-                        label1.Visible = true;
+                        int count = 0;
+                        if (!abort && json.Length > 0)
+                        {
+                            try
+                            {
+                                using (JsonDocument doc = JsonDocument.Parse(json))
+                                {
+                                    if (doc.RootElement.TryGetProperty("formats", out JsonElement formats)
+                                        && formats.ValueKind == JsonValueKind.Array)
+                                    {
+                                        foreach (JsonElement f in formats.EnumerateArray())
+                                        {
+                                            dg_streams.Rows.Add(BuildRow(f));
+                                            count++;
+                                        }
+                                    }
+                                }
+                            }
+                            catch (JsonException) { /* salida no válida */ }
+                        }
+
+                        yt.StartInfo.Arguments = String.Empty;
+                        pic_wait_1.Visible = false;
+                        pic_yout.Visible = true;
+                        dg_streams.Visible = true;
+                        txt_file.Text = url_dg_item;
+                        txt_name.Enabled = true;
+                        txt_name.Text = FFBatch.Properties.Strings.yt_str_av;
+
+                        if (count == 0)
+                        {
+                            btn_select.Enabled = false;
+                            label1.Visible = true;
+                            if (abort) label1.Text = Properties.Strings.task_abort;
+                            label1.Left = dg_streams.Width / 2 - label1.Width / 2;
+                            btn_close.Text = Properties.Strings.close_win;
+                        }
+                        else btn_close.Enabled = true;
+
+                        dg_streams.Sort(dg_streams.Columns[4], ListSortDirection.Descending);
+                        dg_streams.Refresh();
                     }));
                 }
-                else
-                {
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        btn_close.Enabled = true;
-                    }));
-                }
-                dg_streams.Invoke(new MethodInvoker(delegate
-                {
-                    dg_streams.Refresh();
-                }));
+                catch (ObjectDisposedException) { }
+                catch (InvalidOperationException) { }
             });
-            dg_streams.Sort(dg_streams.Columns[4], ListSortDirection.Descending);
-                        
+            btn_close.Text = Properties.Strings.close_win;
+        }
+
+        static string Str(JsonElement e, string name)
+        {
+            return e.TryGetProperty(name, out JsonElement v) && v.ValueKind == JsonValueKind.String
+                ? v.GetString() : null;
+        }
+
+        static double? Num(JsonElement e, string name)
+        {
+            return e.TryGetProperty(name, out JsonElement v) && v.ValueKind == JsonValueKind.Number
+                ? v.GetDouble() : (double?)null;
+        }
+
+        object[] BuildRow(JsonElement f)
+        {
+            string id = Str(f, "format_id") ?? "-";
+            string ext = Str(f, "ext") ?? "-";
+            string vc = Str(f, "vcodec") ?? "none";
+            string ac = Str(f, "acodec") ?? "none";
+            int? w = (int?)Num(f, "width");
+            int? h = (int?)Num(f, "height");
+            double? br = Num(f, "tbr") ?? Num(f, "vbr") ?? Num(f, "abr");
+
+            string bitrate = br.HasValue ? Math.Round(br.Value).ToString(CultureInfo.InvariantCulture) + "k" : "-";
+
+            double? size = Num(f, "filesize");
+            bool approx = false;
+            if (!size.HasValue) { size = Num(f, "filesize_approx"); approx = size.HasValue; }
+            string sizeStr = size.HasValue
+                ? (approx ? "~" : "") + (size.Value / 1048576.0).ToString("0.00", CultureInfo.InvariantCulture) + "MiB"
+                : "-";
+
+            string resol = (w.HasValue && h.HasValue) ? w + "x" + h : "-";
+            string p = h.HasValue ? h + "p" : "-";
+
+            bool images = ext == "mhtml" || Str(f, "format_note") == "storyboard";
+            bool audioOnly = !images && vc == "none";
+            bool videoOnly = !images && !audioOnly && (ac == "none");
+
+            // Tamaño añadido AL FINAL: necesitas una columna nueva en dg_streams en esa posición
+            if (audioOnly) return new object[] { image_streams.Images[1], false, id, ext, "Audio", NiceCodec(ac), "-", bitrate, "-", sizeStr };
+            if (images) return new object[] { img_full.Images[0], false, id, ext, resol, "-", p, "-", "-", sizeStr };
+            if (videoOnly) return new object[] { img_full.Images[0], false, id, ext, resol, NiceCodec(vc), p, bitrate, "-", sizeStr };
+            return new object[] { image_streams.Images[0], false, id, ext, resol, NiceCodec(vc), p, bitrate,
+                          (ac == "unknown") ? "-" : ac, sizeStr };
         }
 
         private void btn_close_Click(object sender, EventArgs e)
         {
-            this.Close();
+            abort = true;
+            try { if (!yt.HasExited) KillProcessTree(yt.Id); } catch { }
         }
 
         private void btn_select_Click(object sender, EventArgs e)
@@ -365,7 +338,11 @@ namespace FFBatch
 
         private void Form8_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (working == true) e.Cancel = true;
+            if (working == true)
+            {
+                abort = true;
+                try { if (!yt.HasExited) KillProcessTree(yt.Id); } catch { }                
+            }
         }
 
         private void dg_streams_CellContentClick(object sender, DataGridViewCellEventArgs e)
