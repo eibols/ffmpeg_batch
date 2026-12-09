@@ -3742,4 +3742,10 @@
   <data name="$this.Text" xml:space="preserve">
     <value>Impostazioni</value>
   </data>
+  <data name="chk_keep_logs.Text" xml:space="preserve">
+    <value>Salva tutti i registri</value>
+  </data>
+  <data name="chk_prog_color.Text" xml:space="preserve">
+    <value>Colore progresso</value>
+  </data>
 </root>

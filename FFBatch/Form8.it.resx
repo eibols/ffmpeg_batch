@@ -2186,4 +2186,7 @@
   <data name="col_vaudio.HeaderText" xml:space="preserve">
     <value>Stream audio</value>
   </data>
+  <data name="colsize.HeaderText" xml:space="preserve">
+    <value>Dimensione</value>
+  </data>
 </root>

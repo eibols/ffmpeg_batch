@@ -1988,4 +1988,7 @@
   <data name="$this.Text" xml:space="preserve">
     <value>Selezione manuale percorso</value>
   </data>
+  <data name="chk_blu.Text" xml:space="preserve">
+    <value>Percorso Blu-ray</value>
+  </data>
 </root>

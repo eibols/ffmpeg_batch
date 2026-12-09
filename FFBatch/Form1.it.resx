@@ -16474,4 +16474,16 @@
   <data name="btn_cust_path.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>BottomCenter</value>
   </data>
+  <data name="ct1_search_logs.Text" xml:space="preserve">
+    <value>Cerca file nei registri</value>
+  </data>
+  <data name="ct_abort_task.Text" xml:space="preserve">
+    <value>Stop attività</value>
+  </data>
+  <data name="Combo_def_sub_mux.Items" xml:space="preserve">
+    <value>Sì</value>
+  </data>
+  <data name="ct_main_bluray.Text" xml:space="preserve">
+    <value>Aggiungi percorso Blu-ray</value>
+  </data>
 </root>
