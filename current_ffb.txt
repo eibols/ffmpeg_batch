@@ -1,15 +1,7 @@
-3.4.0
-• 1 million downloads from all sites, thanks all!.
-• Latest ffmpeg tested versión: 9.1.
-• Switched to .net 4.8.
-• New settings to store all sessions logs, with file context menu to search for selected file inside stored logs.
-• Code improvements in sequential and multi-file encoding code, avoiding some race conditions and logs excess memory usage.
-• Lighter and more reliable progress information, also for zero/unknown duration files.
-• Improved YouTube downloads code (requirements like PO Tokens, or cookies from browser, etc. require yt-dlp to be always up to date, but still).
-• Stream mapping button, streams tab, new 'next file list' button.
-• Fixed runtime error checking YouTube available streams, that can be aborted too.
-• Fixed settings not saved on certain new installations (unable to create %localappdata%/Eibolsoft). Now it uses %appdata% as backup path.
-• Fixed bug preventing application startup on systems with computer names containing spaces or certain special characters.
-• Fixed some issues with Multiple Presets Wizard causing application to close unexpectedly, or trying preset despite being instructed not to.
-• Fixed mux Jobs dialog freezing main UI after jobs finished.
-• Some other minor cosmetic bugfixes.
+3.4.1
+• New setting to select progress bars colors. Successful items display as 100%.
+• Code and UI images refactorization, much smaller footprint, faster startup, less ram usage (Quick startup no longer necessary).
+• Fixed multi-file encoding skipping selected files, displaying all as skipped afterwards.
+• Fixed multi-file encoding log, aborted or skipped encodings incorrectly logged as 100% OK.
+• Fixed paused queue not resumed when adding files (Sequential encoding).
+• Other optimizations and bugfixes.
