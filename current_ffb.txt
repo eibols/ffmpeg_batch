@@ -1,4 +1,7 @@
 ﻿3.4.1
-• Latest ffmpeg tested versión: 9.1.
-• New settings to change item progress bar color.
-• Some other minor cosmetic bugfixes.
+• New setting to select progress bars colors. Successful items display as 100%.
+• Code and UI images refactorization, much smaller footprint, faster startup, less ram usage (Quick startup no longer necessary).
+• Fixed multi-file encoding skipping selected files, displaying all as skipped afterwards.
+• Fixed multi-file encoding log, aborted or skipped encodings incorrectly logged as 100% OK.
+• Fixed paused queue not resumed when adding files (Sequential encoding).
+• Other optimizations and bugfixes. 
