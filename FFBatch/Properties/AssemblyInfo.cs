@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Resources;
 using System.Runtime.InteropServices;
 
 // La información general de un ensamblado se controla mediante el siguiente
@@ -12,6 +13,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCopyright("GNU Lesser General Public License (LGPL) version 3.1 or later")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
+//[assembly: NeutralResourcesLanguage("en", UltimateResourceFallbackLocation.MainAssembly)]
 
 // Si establece ComVisible en false, los tipos de este ensamblado no estarán visibles
 // para los componentes COM.  Si es necesario obtener acceso a un tipo en este ensamblado desde
@@ -33,3 +35,4 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("3.4.1")]
 [assembly: AssemblyFileVersion("3.4.1")]
+[assembly: NeutralResourcesLanguage("en")]

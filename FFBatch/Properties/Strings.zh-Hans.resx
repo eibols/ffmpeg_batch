@@ -3007,7 +3007,7 @@
     <value>设置字幕语言</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>成功</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>日落不能晚于日出。</value>
@@ -3664,5 +3664,14 @@
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>删除日志</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>点击打开颜色对话框，右键点击以拾取屏幕颜色</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>辅助服务器</value>
   </data>
 </root>

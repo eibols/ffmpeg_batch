@@ -3007,7 +3007,7 @@
     <value>Definir o idioma da legenda</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>Sucesso</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>O pôr do sol não pode ser posterior ao nascer do sol.</value>
@@ -3663,5 +3663,14 @@
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>Excluir logs</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>Sucesso</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>Clique para abrir a janela de seleção de cores; clique com o botão direito para capturar uma cor da tela</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>Servidor secundário</value>
   </data>
 </root>

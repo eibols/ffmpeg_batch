@@ -2629,10 +2629,10 @@
     <value>so they may be overwritten. Reset items to Queue status to avoid this warning.</value>
   </data>
   <data name="Reset_item_status_to_queue" xml:space="preserve">
-    <value>Reset item status to Queued</value>
+    <value>Reset item status</value>
   </data>
   <data name="Reset_list_items_to_queued" xml:space="preserve">
-    <value>Reset list items to Queued</value>
+    <value>Reset list status</value>
   </data>
   <data name="reset_m_jobs" xml:space="preserve">
     <value>Reset tasks status</value>
@@ -3007,7 +3007,7 @@
     <value>Set subtitle language</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>Success</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>Sunset time cannot be later than sunrise.</value>
@@ -3662,5 +3662,14 @@
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>Delete logs</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>Click to open color dialog, right-click to pick screen color</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>Secondary server</value>
   </data>
 </root>

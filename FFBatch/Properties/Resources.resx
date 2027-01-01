@@ -117,4 +117,281 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Splash_image_2026_ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\bin\Release\splash_ffbatch.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_drag" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\bin\Release\drag.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Check_URLs_v2_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Check_URLs_v2.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="clean_urls_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\clean_urls.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="clear_list_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\clear_list.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="load_file_v2_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\load_file_v2.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="minus___Red_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\minus - Red.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_error" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_error.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_noimg" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_noimg.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_reading" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_reading.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="save_pending_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\save_pending.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Save_settings_39_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Save_settings_39.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Screen_capture_39_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Screen_capture_39.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="redo_20_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\redo_20.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="undo_20_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\undo_20.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Abort_20_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Abort_20.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="audio_icon_20_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\audio-icon_20.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_auto_dis" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_auto_dis.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_auto_en" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_auto_en.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Shutdown_26_off_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Shutdown-26_off.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Shutdown_26_on_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Shutdown_26_on.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="arrow_down16_3_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\arrow_down16_3.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FFbatch_logo_oct_2019_ico" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FFbatch_logo_oct-2019.ico.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_5" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams5" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_6" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams6" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_7" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_7.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mux_icon_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\mux_icon.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="subs_icon_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\subs_icon.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="try_40_3_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\try_40_3.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="try_fail_40_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\try_fail_40.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="try_ok_40_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\try_ok_40.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="yout_16_2__png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\yout_16_2_.png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Delete_18" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Delete_18.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="folder_network" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\folder_network.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_status_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_status_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_status_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_status_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_status_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_status_2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_wz_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_wz_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_wz_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_wz_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_wz_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_wz_2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_wz_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_wz_3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_wz_4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_wz_4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_wz_5" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_wz_5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="images_wz_6" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\images_wz_6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_rotate0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_rotate0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_rotate1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_rotate1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_rotate2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_rotate2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_rotate3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_rotate3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_rotate4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_rotate4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="img_imgs0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img_imgs0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="img_imgs1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img_imgs1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="img_imgs2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img_imgs2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_play0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_play0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_play1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_play1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams_icons0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams_icons0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams_icons1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams_icons1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams_icons2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams_icons2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams_icons3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams_icons3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_multi_m" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_multi_m.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_seq" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_seq.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams_full_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams_full_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams_yt_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams_yt_0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="image_streams_yt_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\image_streams_yt_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FFbatch_logo_oct_2019" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\FFbatch_logo_oct-2019.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_abort" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_abort.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_exit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_exit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_close_mini" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_close_mini.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_wait_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_wait_1.gif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_log" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_log.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_update" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_update.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="down_ch" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\down_ch.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_no_errors" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_no_errors.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_warnings" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_warnings.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn_tips_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn_tips_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_img_v" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_img_v.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_world" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_world.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_add_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_add_small.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_info2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_info2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="pic_minus_big" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pic_minus_big.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

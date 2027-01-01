@@ -2629,10 +2629,10 @@
     <value>y podrían ser sobreescritos. Reinicie el estado de los elementos a En cola para evitar este mensaje de advertencia.</value>
   </data>
   <data name="Reset_item_status_to_queue" xml:space="preserve">
-    <value>Reiniciar estado a En cola</value>
+    <value>Reiniciar estado</value>
   </data>
   <data name="Reset_list_items_to_queued" xml:space="preserve">
-    <value>Reiniciar estado de la lista a En cola</value>
+    <value>Reiniciar estado de la lista</value>
   </data>
   <data name="reset_m_jobs" xml:space="preserve">
     <value>Reinicializar estado de las tareas</value>
@@ -3007,7 +3007,7 @@
     <value>Establecer idioma de subtítulo</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>Codificado</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>El atardecer no puede ser posterior al amanecer.</value>
@@ -3663,5 +3663,14 @@
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>Borrar registros</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>Codificado</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>Click para abrir cuadro de colores, click derecho para elegir color en la pantalla</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>Servidor secundario</value>
   </data>
 </root>

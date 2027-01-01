@@ -3009,7 +3009,7 @@ Nicht‑englische Zeichen im Dateinamen können in ANSI Fehlwerte verursachen</v
     <value>Untertitelsprache festlegen</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>Erfolg</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>Sonnenuntergangszeit darf nicht nach Sonnenaufgang liegen</value>
@@ -3664,5 +3664,14 @@ Nicht‑englische Zeichen im Dateinamen können in ANSI Fehlwerte verursachen</v
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>Protokolle löschen</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>Erfolg</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>Klicken, um den Farbdialog zu öffnen; mit der rechten Maustaste klicken, um eine Farbe vom Bildschirm aufzunehmen</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>Sekundärserver</value>
   </data>
 </root>

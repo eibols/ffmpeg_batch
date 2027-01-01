@@ -3008,7 +3008,7 @@ Non è possibile visualizzare l'anteprima del ritaglio.</value>
     <value>Imposta lingua sottotitoli</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>Completato</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>Il tramonto non può essere successivo all'alba.</value>
@@ -3656,7 +3656,7 @@ Puoi annullare l'aggiunta di file in qualsiasi momento.</value>
     <value>Archivia tutti i log</value>
   </data>
   <data name="search_f_logs" xml:space="preserve">
-    <value>Cerca file nei log</value>
+    <value>Cerca file nei registri</value>
   </data>
   <data name="all_logs_not_ena" xml:space="preserve">
     <value>NOTA: L'impostazione per archiviare tutti i log è disabilitata.</value>
@@ -3666,5 +3666,14 @@ Puoi annullare l'aggiunta di file in qualsiasi momento.</value>
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>Elimina log</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>Completato</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>Fai clic per aprire la finestra di selezione colore, fai clic con il tasto destro per prelevare un colore dallo schermo</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>Server secondario</value>
   </data>
 </root>

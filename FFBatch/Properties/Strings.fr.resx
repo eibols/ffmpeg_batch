@@ -3007,7 +3007,7 @@
     <value>Définir la langue des sous-titres</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>Succès</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>L’heure du coucher du soleil doit être postérieure à celle du lever du soleil.</value>
@@ -3662,5 +3662,14 @@
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>Supprimer les journaux</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>Succès</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>Cliquez pour ouvrir la boîte de dialogue des couleurs ; faites un clic droit pour prélever une couleur à l’écran.</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>Serveur secondaire</value>
   </data>
 </root>

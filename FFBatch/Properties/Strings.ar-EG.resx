@@ -3007,7 +3007,7 @@
     <value>ضبط لغة الترجمة</value>
   </data>
   <data name="success" xml:space="preserve">
-    <value>نجاح</value>
+    <value>100%</value>
   </data>
   <data name="sunset1" xml:space="preserve">
     <value>لا يمكن أن يكون وقت الغروب بعد شروق الشمس.</value>
@@ -3663,5 +3663,14 @@
   </data>
   <data name="clear_logs" xml:space="preserve">
     <value>حذف السجلات</value>
+  </data>
+  <data name="success1" xml:space="preserve">
+    <value>نجاح</value>
+  </data>
+  <data name="tip_pic_col" xml:space="preserve">
+    <value>انقر لفتح مربع حوار الألوان، وانقر بزر الماوس الأيمن لاختيار لون من الشاشة</value>
+  </data>
+  <data name="secondary_srv" xml:space="preserve">
+    <value>خادم ثانوي</value>
   </data>
 </root>

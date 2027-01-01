@@ -496,30 +496,6 @@ namespace FFBatch.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool visuals {
-            get {
-                return ((bool)(this["visuals"]));
-            }
-            set {
-                this["visuals"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool visuals_all {
-            get {
-                return ((bool)(this["visuals_all"]));
-            }
-            set {
-                this["visuals_all"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool quick_down {
             get {
                 return ((bool)(this["quick_down"]));
@@ -622,6 +598,30 @@ namespace FFBatch.Properties {
             }
             set {
                 this["cust_prog_col"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Green")]
+        public global::System.Drawing.Color pg1_back_col {
+            get {
+                return ((global::System.Drawing.Color)(this["pg1_back_col"]));
+            }
+            set {
+                this["pg1_back_col"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string yt_cookies {
+            get {
+                return ((string)(this["yt_cookies"]));
+            }
+            set {
+                this["yt_cookies"] = value;
             }
         }
     }

@@ -7873,7 +7873,7 @@ namespace FFBatch.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Reset item status to Queued.
+        ///   Busca una cadena traducida similar a Reset item status.
         /// </summary>
         internal static string Reset_item_status_to_queue {
             get {
@@ -7891,7 +7891,7 @@ namespace FFBatch.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Reset list items to Queued.
+        ///   Busca una cadena traducida similar a Reset list status.
         /// </summary>
         internal static string Reset_list_items_to_queued {
             get {
@@ -8229,6 +8229,15 @@ namespace FFBatch.Properties {
         internal static string second_p {
             get {
                 return ResourceManager.GetString("second_p", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Secondary server.
+        /// </summary>
+        internal static string secondary_srv {
+            get {
+                return ResourceManager.GetString("secondary_srv", resourceCulture);
             }
         }
         
@@ -9043,11 +9052,20 @@ namespace FFBatch.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Success.
+        ///   Busca una cadena traducida similar a 100%.
         /// </summary>
         internal static string success {
             get {
                 return ResourceManager.GetString("success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Success.
+        /// </summary>
+        internal static string success1 {
+            get {
+                return ResourceManager.GetString("success1", resourceCulture);
             }
         }
         
@@ -9237,6 +9255,15 @@ namespace FFBatch.Properties {
         internal static string time_wrong {
             get {
                 return ResourceManager.GetString("time_wrong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Click to open color dialog, right-click to pick screen color.
+        /// </summary>
+        internal static string tip_pic_col {
+            get {
+                return ResourceManager.GetString("tip_pic_col", resourceCulture);
             }
         }
         
