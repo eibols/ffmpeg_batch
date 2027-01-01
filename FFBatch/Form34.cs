@@ -97,7 +97,8 @@ namespace FFBatch
         }
 
         private void Form34_Load(object sender, EventArgs e)
-        {  
+        {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             if (Properties.Settings.Default.dark_mode == true)
             {
                 foreach (Control c in this.Controls) UpdateColorDark(c);

@@ -1,6 +1,7 @@
 ﻿using Bluegrams.Application;
 using Microsoft.VisualBasic.ApplicationServices;
 using System;
+using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using System.IO;
 using System.Linq;
@@ -18,10 +19,10 @@ namespace FFBatch
         /// Punto de entrada principal para la aplicación.
         /// </summary>
         ///
-
+                
         [STAThread]
         private static void Main()
-        {
+        {        
             using (Mutex mutex = new Mutex(false, "Global\\" + appGuid))
             {
                 if (!mutex.WaitOne(0, false))
@@ -64,10 +65,10 @@ namespace FFBatch
                     }
                 }
                 
-                ProfileOptimization.StartProfile("FFBatch.Startup.Profile");
-                if (Properties.Settings.Default.visuals == true && Properties.Settings.Default.visuals_all == false) Application.EnableVisualStyles();
-                Application.SetCompatibleTextRenderingDefault(false);                
-                Application.Run(new Form1());                
+                ProfileOptimization.StartProfile("FFBatch.Startup.Profile");                
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.Run(new Form1());
             }
         }
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -88,7 +89,9 @@ namespace FFBatch
         }
 
             private void Form32_Load(object sender, EventArgs e)
-        {
+        {        
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            btn_close.Image = Resources.btn_close_mini;
             Create_Tooltips();
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";            
             if (File.Exists(portable_flag)) is_portable = true;
@@ -143,12 +146,12 @@ namespace FFBatch
             {
                 e.Paint(e.CellBounds, DataGridViewPaintParts.All);
 
-                var w = pic.Image.Width;
-                var h = pic.Image.Height;
+                var w = Properties.Resources.Delete_18.Width;
+                var h = Properties.Resources.Delete_18.Height;
                 var x = e.CellBounds.Left + (e.CellBounds.Width - w) / 2;
                 var y = e.CellBounds.Top + (e.CellBounds.Height - h) / 2;
 
-                e.Graphics.DrawImage(pic.Image, new Rectangle(x, y, w, h));
+                e.Graphics.DrawImage(Properties.Resources.Delete_18, new Rectangle(x, y, w, h));
                 e.Handled = true;
             }
         }

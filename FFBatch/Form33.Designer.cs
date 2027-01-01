@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form33));
             this.chk_all = new System.Windows.Forms.CheckBox();
             this.tab_s = new System.Windows.Forms.TabControl();
@@ -62,7 +61,6 @@
             this.pic_f = new System.Windows.Forms.PictureBox();
             this.lbl_f = new System.Windows.Forms.Label();
             this.rad_def_sub10 = new System.Windows.Forms.RadioButton();
-            this.img_icons = new System.Windows.Forms.ImageList(this.components);
             this.rad_def_sub8 = new System.Windows.Forms.RadioButton();
             this.rad_def_sub9 = new System.Windows.Forms.RadioButton();
             this.rad_def_sub7 = new System.Windows.Forms.RadioButton();
@@ -352,23 +350,13 @@
             // rad_def_sub10
             // 
             resources.ApplyResources(this.rad_def_sub10, "rad_def_sub10");
-            this.rad_def_sub10.ImageList = this.img_icons;
             this.rad_def_sub10.Name = "rad_def_sub10";
             this.rad_def_sub10.TabStop = true;
             this.rad_def_sub10.UseVisualStyleBackColor = true;
             // 
-            // img_icons
-            // 
-            this.img_icons.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("img_icons.ImageStream")));
-            this.img_icons.TransparentColor = System.Drawing.Color.Transparent;
-            this.img_icons.Images.SetKeyName(0, "check_default_16.png");
-            this.img_icons.Images.SetKeyName(1, "Open-file.16.png");
-            this.img_icons.Images.SetKeyName(2, "Next_16px.png");
-            // 
             // rad_def_sub8
             // 
             resources.ApplyResources(this.rad_def_sub8, "rad_def_sub8");
-            this.rad_def_sub8.ImageList = this.img_icons;
             this.rad_def_sub8.Name = "rad_def_sub8";
             this.rad_def_sub8.TabStop = true;
             this.rad_def_sub8.UseVisualStyleBackColor = true;
@@ -376,7 +364,6 @@
             // rad_def_sub9
             // 
             resources.ApplyResources(this.rad_def_sub9, "rad_def_sub9");
-            this.rad_def_sub9.ImageList = this.img_icons;
             this.rad_def_sub9.Name = "rad_def_sub9";
             this.rad_def_sub9.TabStop = true;
             this.rad_def_sub9.UseVisualStyleBackColor = true;
@@ -384,7 +371,6 @@
             // rad_def_sub7
             // 
             resources.ApplyResources(this.rad_def_sub7, "rad_def_sub7");
-            this.rad_def_sub7.ImageList = this.img_icons;
             this.rad_def_sub7.Name = "rad_def_sub7";
             this.rad_def_sub7.TabStop = true;
             this.rad_def_sub7.UseVisualStyleBackColor = true;
@@ -392,7 +378,6 @@
             // rad_def_sub6
             // 
             resources.ApplyResources(this.rad_def_sub6, "rad_def_sub6");
-            this.rad_def_sub6.ImageList = this.img_icons;
             this.rad_def_sub6.Name = "rad_def_sub6";
             this.rad_def_sub6.TabStop = true;
             this.rad_def_sub6.UseVisualStyleBackColor = true;
@@ -400,7 +385,6 @@
             // rad_def_sub5
             // 
             resources.ApplyResources(this.rad_def_sub5, "rad_def_sub5");
-            this.rad_def_sub5.ImageList = this.img_icons;
             this.rad_def_sub5.Name = "rad_def_sub5";
             this.rad_def_sub5.TabStop = true;
             this.rad_def_sub5.UseVisualStyleBackColor = true;
@@ -408,7 +392,6 @@
             // rad_def_sub4
             // 
             resources.ApplyResources(this.rad_def_sub4, "rad_def_sub4");
-            this.rad_def_sub4.ImageList = this.img_icons;
             this.rad_def_sub4.Name = "rad_def_sub4";
             this.rad_def_sub4.TabStop = true;
             this.rad_def_sub4.UseVisualStyleBackColor = true;
@@ -416,7 +399,6 @@
             // rad_def_sub3
             // 
             resources.ApplyResources(this.rad_def_sub3, "rad_def_sub3");
-            this.rad_def_sub3.ImageList = this.img_icons;
             this.rad_def_sub3.Name = "rad_def_sub3";
             this.rad_def_sub3.TabStop = true;
             this.rad_def_sub3.UseVisualStyleBackColor = true;
@@ -424,7 +406,6 @@
             // rad_def_sub2
             // 
             resources.ApplyResources(this.rad_def_sub2, "rad_def_sub2");
-            this.rad_def_sub2.ImageList = this.img_icons;
             this.rad_def_sub2.Name = "rad_def_sub2";
             this.rad_def_sub2.TabStop = true;
             this.rad_def_sub2.UseVisualStyleBackColor = true;
@@ -432,7 +413,6 @@
             // rad_def_sub1
             // 
             resources.ApplyResources(this.rad_def_sub1, "rad_def_sub1");
-            this.rad_def_sub1.ImageList = this.img_icons;
             this.rad_def_sub1.Name = "rad_def_sub1";
             this.rad_def_sub1.TabStop = true;
             this.rad_def_sub1.UseVisualStyleBackColor = true;
@@ -650,7 +630,6 @@
         private System.Windows.Forms.RadioButton rad_def_aud2;
         private System.Windows.Forms.RadioButton rad_def_aud1;
         private System.Windows.Forms.RadioButton rad_def_sub1;
-        private System.Windows.Forms.ImageList img_icons;
         private System.Windows.Forms.RadioButton rad_def_sub10;
         private System.Windows.Forms.RadioButton rad_def_sub8;
         private System.Windows.Forms.RadioButton rad_def_sub9;

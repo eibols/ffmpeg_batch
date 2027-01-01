@@ -23,6 +23,7 @@ namespace FFBatch
             InitializeComponent();            
         }
 
+        private ImageList img_icons = new ImageList();
         public Boolean bluR = false;
         public String mapp = String.Empty;
         public Image browse_icon = null;
@@ -34,6 +35,7 @@ namespace FFBatch
         private Label lbl_lv = new Label();
         private Button browse_f = new Button();
         private Button browse_next = new Button();
+        private Button browse_prev = new Button();
 
 
         private void btn_cancel_Click(object sender, EventArgs e)
@@ -453,7 +455,14 @@ namespace FFBatch
             }
         }
         private void Form33_Load(object sender, EventArgs e)
-        {   
+        {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            img_icons.ColorDepth = ColorDepth.Depth24Bit;
+            img_icons.Images.Add(Resources.image_streams_icons0);
+            img_icons.Images.Add(Resources.image_streams_icons1);
+            img_icons.Images.Add(Resources.image_streams_icons2);
+            img_icons.Images.Add(Resources.image_streams_icons3);
+
             this.MinimumSize = new Size(445, 369);
             pic_f.Image = img_icons.Images[0];
             pic_vid.Image = img_streams.Images[0];
@@ -498,6 +507,7 @@ namespace FFBatch
             dg_streams.CellValueChanged += new DataGridViewCellEventHandler(dg_streams_CellValueChanged_Click);
             browse_f.Click += new EventHandler(browse_f_Click);
             browse_next.Click += new EventHandler(browse_next_Click);
+            browse_prev.Click += new EventHandler(browse_prev_Click);
 
             ToolTip br_file = new ToolTip();
             ToolTip next_file = new ToolTip();
@@ -519,16 +529,17 @@ namespace FFBatch
             lbl_lv.Visible = false;
             browse_f.Visible = false;
             browse_next.Visible = false;
+            browse_prev.Visible = false;
             //if (lv1_item != String.Empty)
             //{                
-                if (tab_s.TabPages.Count == 4)
+            if (tab_s.TabPages.Count == 4)
                 {
                     tab_s.TabPages.Add(Strings.streams);
                     dg_streams.Parent = tab_s.TabPages[4];
                     lbl_lv.Parent = this;
                     lbl_lv.Width = tab_s.Width - 4;
                     String show_path = Path.GetFileName(lv1_item);
-                    if (show_path.Length > 64) { show_path = show_path.Substring(0, 64) + "..." + Path.GetExtension(lv1_item) ; }
+                    if (show_path.Length > 60) { show_path = show_path.Substring(0, 60) + "..." + Path.GetExtension(lv1_item) ; }
                     if (lv1_item == String.Empty) lbl_lv.Text = Strings.no_file;
                     else lbl_lv.Text = show_path;
                     lbl_lv.Top = 5;
@@ -554,17 +565,29 @@ namespace FFBatch
                     browse_next.FlatAppearance.BorderSize = 0;
                     browse_next.ImageAlign = ContentAlignment.MiddleCenter;
                     browse_next.BringToFront();
-                    if (lvs.Count < 2) browse_next.Enabled = false;
-                    file_streams();
-                }
+                    
+                    browse_prev.Parent = this;
+                    browse_prev.Left = tab_s.Width - 37;
+                    browse_prev.Top = tab_s.Top - 19;
+                    browse_prev.Width = 24;
+                    browse_prev.Height = 20;
+                    browse_prev.Image = img_icons.Images[3];
+                    browse_prev.FlatStyle = FlatStyle.Flat;
+                    browse_prev.FlatAppearance.BorderSize = 0;
+                    browse_prev.ImageAlign = ContentAlignment.MiddleCenter;
+                    browse_prev.BringToFront();
+                    if (lvs.Count < 2)
+                    {
+                        browse_next.Enabled = false;
+                        browse_prev.Enabled = false;
+                    }
+                        file_streams();
+                    }
             //}
             
             init_lang();
             foreach (Control ct in this.Controls) ct.AccessibleDescription = ct.Text;
-            if (Settings.Default.visuals == false && Settings.Default.visuals_all == false)
-            {
-                foreach (TabPage t in tab_s.TabPages) t.BackColor = SystemColors.Window;
-            }
+            
             if (Properties.Settings.Default.dark_mode == true)
             {
                 foreach (Control c in this.Controls) UpdateColorDark(c);
@@ -574,15 +597,26 @@ namespace FFBatch
             }
         }
 
+        private void browse_prev_Click(object sender, EventArgs e)
+        {
+            if (lvs.Count == 0) return;
+            if (item_sel > 0) item_sel--;
+            else item_sel = lvs.Count - 1;
+            lv1_item = lvs[item_sel];
+            String show_path = Path.GetFileName(lv1_item);
+            if (show_path.Length > 60) { show_path = show_path.Substring(0, 60) + "..." + Path.GetExtension(lv1_item); }
+            lbl_lv.Text = show_path;            
+            file_streams();
+        }
+
         private void browse_next_Click(object sender, EventArgs e)
         {
             if (lvs.Count == 0) return;
             if (item_sel < lvs.Count - 1) item_sel++;
-            else item_sel = 0;
-            
+            else item_sel = 0;            
             lv1_item = lvs[item_sel];
             String show_path = Path.GetFileName(lv1_item);
-            //if (show_path.Length > 64) { show_path = show_path.Substring(0, 64) + "..." + Path.GetExtension(lv1_item); }
+            if (show_path.Length > 60) { show_path = show_path.Substring(0, 60) + "..." + Path.GetExtension(lv1_item); }
             lbl_lv.Text = show_path;
             file_streams();
         }
@@ -598,7 +632,7 @@ namespace FFBatch
             {
                 lv1_item = openf.FileName;
                 String show_path = Path.GetFileName(lv1_item);
-                if (show_path.Length > 64) { show_path = show_path.Substring(0, 64) + "..." + Path.GetExtension(lv1_item); }
+                if (show_path.Length > 60) { show_path = show_path.Substring(0, 60) + "..." + Path.GetExtension(lv1_item); }
                 lbl_lv.Text = show_path;                          
                 file_streams();
             }
@@ -825,6 +859,7 @@ namespace FFBatch
                 lbl_lv.Visible = true;
                 browse_f.Visible = true;
                 browse_next.Visible = true;
+                browse_prev.Visible = true;
                 dg_streams.ClearSelection();
                 dg_streams.CurrentCell = null;
             }
@@ -833,6 +868,7 @@ namespace FFBatch
                 lbl_lv.Visible = false;
                 browse_f.Visible = false;
                 browse_next.Visible = false;
+                browse_prev.Visible = false;
             }
         }
 
@@ -846,6 +882,7 @@ namespace FFBatch
             dg_streams.Height = tab_s.Height - 17;
             browse_f.Left = tab_s.Width - 17;
             browse_next.Left = tab_s.Width - 17;
+            browse_prev.Left = tab_s.Width - 37;
             lbl_lv.Text = Path.GetFileName(lv1_item);
             lbl_lv.Width = tab_s.Width - 36;
 

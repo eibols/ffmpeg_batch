@@ -28,31 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form32));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dg_pr = new System.Windows.Forms.DataGridView();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column5 = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.pic = new System.Windows.Forms.PictureBox();
             this.btn_add = new System.Windows.Forms.Button();
             this.btn_clear = new System.Windows.Forms.Button();
             this.btn_close = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dg_pr)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic)).BeginInit();
             this.SuspendLayout();
             // 
             // dg_pr
             // 
-            resources.ApplyResources(this.dg_pr, "dg_pr");
             this.dg_pr.AllowDrop = true;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.AliceBlue;
-            this.dg_pr.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.AliceBlue;
+            this.dg_pr.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dg_pr.BackgroundColor = System.Drawing.SystemColors.InactiveBorder;
             this.dg_pr.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dg_pr.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column1,
             this.Column5});
             this.dg_pr.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
+            resources.ApplyResources(this.dg_pr, "dg_pr");
             this.dg_pr.Name = "dg_pr";
             this.dg_pr.RowHeadersVisible = false;
             this.dg_pr.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dg_pr_CellClick);
@@ -72,33 +70,27 @@
             this.Column5.Name = "Column5";
             this.Column5.Text = "";
             // 
-            // pic
-            // 
-            resources.ApplyResources(this.pic, "pic");
-            this.pic.Name = "pic";
-            this.pic.TabStop = false;
-            // 
             // btn_add
             // 
-            resources.ApplyResources(this.btn_add, "btn_add");
             this.btn_add.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_add, "btn_add");
             this.btn_add.Name = "btn_add";
             this.btn_add.UseVisualStyleBackColor = true;
             this.btn_add.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // btn_clear
             // 
-            resources.ApplyResources(this.btn_clear, "btn_clear");
             this.btn_clear.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_clear, "btn_clear");
             this.btn_clear.Name = "btn_clear";
             this.btn_clear.UseVisualStyleBackColor = true;
             this.btn_clear.Click += new System.EventHandler(this.btn_clear_Click);
             // 
             // btn_close
             // 
-            resources.ApplyResources(this.btn_close, "btn_close");
             this.btn_close.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btn_close.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_close, "btn_close");
             this.btn_close.Name = "btn_close";
             this.btn_close.UseVisualStyleBackColor = true;
             this.btn_close.Click += new System.EventHandler(this.btn_close_Click);
@@ -112,7 +104,6 @@
             this.Controls.Add(this.btn_close);
             this.Controls.Add(this.btn_clear);
             this.Controls.Add(this.btn_add);
-            this.Controls.Add(this.pic);
             this.Controls.Add(this.dg_pr);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -120,18 +111,16 @@
             this.Name = "Form32";
             this.Load += new System.EventHandler(this.Form32_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dg_pr)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.PictureBox pic;
         public System.Windows.Forms.DataGridView dg_pr;
-        private System.Windows.Forms.Button btn_add;
         private System.Windows.Forms.Button btn_clear;
         private System.Windows.Forms.Button btn_close;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewButtonColumn Column5;
+        public System.Windows.Forms.Button btn_add;
     }
 }
