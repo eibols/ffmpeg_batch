@@ -6361,8 +6361,10 @@ namespace FFBatch
             {
                 int v;
                 if (int.TryParse(File.ReadAllText(IniPath("ff_downs")), out v))
-                    n_downs.Value = v <= Environment.ProcessorCount ? Math.Max(v, n_downs.Minimum) : 2;
+                    n_downs.Value = v <= Environment.ProcessorCount ? Math.Max(v, n_downs.Minimum) : 2;                
             }
+            if (n_threads.Value < 2) n_threads.Value = 2;
+            if (n_downs.Value < 2) n_downs.Value = 2;
         }
 
         private Boolean get_ingnorenc()
@@ -10398,6 +10400,23 @@ namespace FFBatch
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             list_cols();
+
+            //Save selected theads
+
+            String path = String.Empty;
+            if (is_portable == false)
+            {
+                path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_nthreads.ini";
+            }
+            else
+            {
+                path = port_path + "ff_nthreads_portable.ini";
+            }
+
+            String txt_threads = String.Empty;
+            txt_threads = n_threads.Value.ToString();
+            File.WriteAllText(path, txt_threads);
+            //End save selected threads
 
             String config_path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch");
             if (is_portable == true) config_path = port_path;
@@ -22706,23 +22725,6 @@ namespace FFBatch
             }
 
             //END try preset
-
-            //Save selected theads
-
-            String path = String.Empty;
-            if (is_portable == false)
-            {
-                path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_nthreads.ini";
-            }
-            else
-            {
-                path = port_path + "ff_nthreads_portable.ini";
-            }
-
-            String txt_threads = String.Empty;
-            txt_threads = n_threads.Value.ToString();
-            File.WriteAllText(path, txt_threads);
-            //End save selected threads
 
             if (to_overwrite() == false) return;
 
