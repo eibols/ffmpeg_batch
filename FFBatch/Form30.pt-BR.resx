@@ -121,25 +121,6 @@
     <value>Cancelar</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btn_clear.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABsAAAAZCAYAAADAHFVeAAAAIGNIUk0AAHolAACAgwAA+f8AAIDoAABS
-        CAABFVgAADqXAAAXb9daH5AAAAAJcEhZcwAACxEAAAsRAX9kX5EAAAMASURBVEhLvZbbS2JRFMZ76GEi
-        gspKE7WyHqKhl3k6vWlEEQoR2YC+zMMwLzN/Rf9MEBhBgQhRUMjQW8OAXXYqZpSmXcxudrE969vjFstz
-        7FjQBx8ujpz9O2vttfY5dZzzkjs6OgyRSOQvxfzy8jL3mq+urnKPj4+F29vb7ODgoL1OQ3L9Z7D+/v6h
-        +/t7CmtXKpXK9/T02IrrPxP9XQnr6+sbur6+ppDzQqFQ1U9PT+KXsuKZTEbcE4vF0iaTyVJklER/VcJ6
-        e3sVKg2F+mBUQp7P5/nR0RGXDxkOhxMGg8FU5AjR5UqY3W5XaC8o1A+7u7vj+/v7PJvNivsgyjDT2dlp
-        LrLeD4MBfHh44MlkklNjiXKenp6K+zc3N1NNTU0GTRhtsJLL5SjUD0N2KCFlw7e3t1FGYWh+fv630+n8
-        SqE67OLigkJ9MFhmh73DvScnJ/z4+Fissb6+vufz+X5RWAnr7u4uwfDEei2B6Exsg9yKlZUV5vF4flKo
-        Djs/P6ewNhgsM5UxFAqF2PT0tDqsq6tLOTs7o7B2GCzLWg7TzKwchrK81dg/iPaMTU1NacOwwRDm5y2+
-        ubkpDfja2po+GJ6uVgOEE0ieQqurq2xyclIdZrPZFHnOobP0WmYjQRK2vLzMJiYmtGHpdJpCLhZ4zRIg
-        273cUDAYZG63Wx1mtVoVelVQKN5nVY15rGYoEAgwl8tVHYbWxby9x9Di4iIbHx/XhuFQxcxgBHCovjSu
-        6zG0sLDARkdHtWGHh4ccb2t05XsM+f1+NjIy8jGwubk5Njw8rA6zWCzKwcGBaGec3OjMtxqanZ1lDodD
-        HUZDPYR9gdDWL13e9i9nrXy4cZJAS0tLe2NjY+qwhoaGLxsbG+IUxXDjCZEhvjFQXmSdSCR4PB4Xjkaj
-        4g3NGOO7u7t8Z2eHb21tCaOUMzMzfwYGBr7J9Z/BoMbGRgdl+N1sNnth+pYQpq8mr9FoFG5vbxdua2sT
-        pg8cb2trq3BLS4u3ubnZR/GP+vr6z7Tkp//r87p/BK+FcxkL/oYAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="txt_f.Location" type="System.Drawing.Point, System.Drawing">
     <value>410, 74</value>
   </data>
