@@ -36,10 +36,10 @@
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.lab_count = new System.Windows.Forms.Label();
             this.lab_err = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.pic_w = new System.Windows.Forms.PictureBox();
+            this.pic_wait = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_w)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_wait)).BeginInit();
             this.SuspendLayout();
             // 
             // progressBar1
@@ -77,24 +77,24 @@
             resources.ApplyResources(this.lab_err, "lab_err");
             this.lab_err.Name = "lab_err";
             // 
-            // pictureBox1
+            // pic_w
             // 
-            resources.ApplyResources(this.pictureBox1, "pictureBox1");
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.TabStop = false;
+            resources.ApplyResources(this.pic_w, "pic_w");
+            this.pic_w.Name = "pic_w";
+            this.pic_w.TabStop = false;
             // 
-            // pictureBox2
+            // pic_wait
             // 
-            resources.ApplyResources(this.pictureBox2, "pictureBox2");
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.TabStop = false;
+            resources.ApplyResources(this.pic_wait, "pic_wait");
+            this.pic_wait.Name = "pic_wait";
+            this.pic_wait.TabStop = false;
             // 
             // Form9
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.pictureBox2);
-            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.pic_wait);
+            this.Controls.Add(this.pic_w);
             this.Controls.Add(this.lab_err);
             this.Controls.Add(this.lab_count);
             this.Controls.Add(this.btn_abort_pls);
@@ -106,8 +106,8 @@
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form9_FormClosing);
             this.Load += new System.EventHandler(this.Form9_Load);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.Form9_Paint);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_w)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_wait)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -120,7 +120,7 @@
         public System.Windows.Forms.Button btn_abort_pls;
         public System.Windows.Forms.Label lab_count;
         public System.Windows.Forms.Label lab_err;
-        public System.Windows.Forms.PictureBox pictureBox1;
-        public System.Windows.Forms.PictureBox pictureBox2;
+        public System.Windows.Forms.PictureBox pic_w;
+        public System.Windows.Forms.PictureBox pic_wait;
     }
 }

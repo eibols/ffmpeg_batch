@@ -1,6 +1,8 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -13,8 +15,8 @@ namespace FFBatch
     public partial class Form4 : Form
     {
         public Form4()
-        {
-            InitializeComponent();
+        {            
+            InitializeComponent();            
         }
 
         public String lv1_item = String.Empty;
@@ -337,6 +339,23 @@ namespace FFBatch
 
         private void Form4_Load(object sender, EventArgs e)
         {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            if (cb_filterby.Items.Count == 0)
+            {
+                cb_filterby.Items.Add(Strings.status);
+                cb_filterby.Items.Add(Strings.file_ext);
+                cb_filterby.Items.Add(Strings.f_size);
+                cb_filterby.Items.Add(Strings.f_bitr);
+                cb_filterby.Items.Add(Strings.Video_codec);
+                cb_filterby.Items.Add(Strings.v_bitr);
+                cb_filterby.Items.Add(Strings.Audio_codec);
+                cb_filterby.Items.Add(Strings.fr_rate);
+                cb_filterby.Items.Add(Strings.frame_size);
+                cb_filterby.Items.Add(Strings.c_str + " (FF)");
+                cb_filterby.Items.Add(Strings.c_str + " (MI)");
+                cb_filterby.Items.Add(Strings.Metadata);
+            }
+
             txt_app.Clear();
             
             cb_action.Items.Clear();
@@ -357,6 +376,7 @@ namespace FFBatch
             toolTipa7.ReshowDelay = 500;
             toolTipa7.ShowAlways = true;
             toolTipa7.SetToolTip(this.btn_mediainfo, FFBatch.Properties.Strings.Display_multimedia_file_info);
+            
             refresh_lang();
             this.Text = FFBatch.Properties.Strings.file_filtering;
 
@@ -365,12 +385,12 @@ namespace FFBatch
                 foreach (Control c in this.Controls) UpdateColorDark(c);
                 this.BackColor = Color.FromArgb(255, 64, 64, 64);
             }
-            else
-            {
-                foreach (Control c in this.Controls) UpdateColorDefault(c);
-                this.BackColor = SystemColors.InactiveBorder;
-            }
-            foreach (Control ct in this.Controls) ct.AccessibleDescription = ct.Text;
+            //else
+            //{
+            //    foreach (Control c in this.Controls) UpdateColorDefault(c);
+            //    this.BackColor = SystemColors.InactiveBorder;
+            //}
+            foreach (Control ct in this.Controls) ct.AccessibleDescription = ct.Text;            
         }
 
         public void UpdateColorDark(Control myControl)
@@ -652,10 +672,6 @@ namespace FFBatch
             else remove_not_video = false;
         }
 
-        private void btn_streams_Click(object sender, EventArgs e)
-        {
-        }
-
         private void CopyAction(object sender, EventArgs e)
         {
             if (LB1.SelectedIndices.Count == 1) Clipboard.SetText(LB1.SelectedItems[0].SubItems[1].Text);
@@ -720,18 +736,14 @@ namespace FFBatch
                 frmInfo.MinimizeBox = false;
                 frmInfo.BackColor = this.BackColor;
 
-                var fuente_list = new System.Drawing.Font("Microsoft Sans Serif", 9, FontStyle.Regular);
-
                 LB1.Clear();
                 LB1.Parent = frmInfo;
                 LB1.ShowItemToolTips = true;
                 LB1.Left = 14;
                 LB1.Top = 56;
                 LB1.Height = 591;
-                LB1.Width = 447;
-                //LB1.Font = fuente_list;
-                LB1.View = View.Details;
-                LB1.SmallImageList = img_streams;
+                LB1.Width = 447;                
+                LB1.View = View.Details;                
                 LB1.FullRowSelect = true;
                 LB1.GridLines = true;
                 LB1.Columns.Add("", 130);

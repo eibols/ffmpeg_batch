@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form8));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -50,12 +49,10 @@
             this.col_bitrate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.col_vaudio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colsize = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.image_streams = new System.Windows.Forms.ImageList(this.components);
             this.btn_select = new System.Windows.Forms.Button();
             this.pic_yout = new System.Windows.Forms.PictureBox();
             this.pic_wait_1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.img_full = new System.Windows.Forms.ImageList(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dg_streams)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pic_yout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pic_wait_1)).BeginInit();
@@ -177,13 +174,6 @@
             resources.ApplyResources(this.colsize, "colsize");
             this.colsize.Name = "colsize";
             // 
-            // image_streams
-            // 
-            this.image_streams.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("image_streams.ImageStream")));
-            this.image_streams.TransparentColor = System.Drawing.Color.Transparent;
-            this.image_streams.Images.SetKeyName(0, "youtube_menu.jpg");
-            this.image_streams.Images.SetKeyName(1, "audio_icon_22.png");
-            // 
             // btn_select
             // 
             resources.ApplyResources(this.btn_select, "btn_select");
@@ -208,12 +198,6 @@
             // 
             resources.ApplyResources(this.label1, "label1");
             this.label1.Name = "label1";
-            // 
-            // img_full
-            // 
-            this.img_full.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("img_full.ImageStream")));
-            this.img_full.TransparentColor = System.Drawing.Color.Transparent;
-            this.img_full.Images.SetKeyName(0, "video_icon_24.png");
             // 
             // Form8
             // 
@@ -247,12 +231,10 @@
         private System.Windows.Forms.Button btn_close;
         private System.Windows.Forms.TextBox txt_file;
         private System.Windows.Forms.DataGridView dg_streams;
-        private System.Windows.Forms.ImageList image_streams;
         private System.Windows.Forms.Button btn_select;
         public System.Windows.Forms.PictureBox pic_yout;
         private System.Windows.Forms.PictureBox pic_wait_1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ImageList img_full;
         private System.Windows.Forms.DataGridViewImageColumn Column3;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Column6;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;

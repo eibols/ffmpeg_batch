@@ -109,8 +109,8 @@ namespace FFBatch
         #endregion
         private System.Windows.Forms.Button button1;
         public System.Windows.Forms.ComboBox combo_lang;
-        private System.Windows.Forms.PictureBox pic_earth;
         private System.Windows.Forms.TextBox label1;
         public System.Windows.Forms.CheckBox chk_dark;
+        public System.Windows.Forms.PictureBox pic_earth;
     }
 }

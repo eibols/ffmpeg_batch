@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -94,6 +95,7 @@ namespace FFBatch
         private void Form19_Load(object sender, EventArgs e)
         {
             refresh_lang();
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = FFBatch.Properties.Strings.man_path;
             chk_blu.Text = Properties.Strings.blu_p1;
             textBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;

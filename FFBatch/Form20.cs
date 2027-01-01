@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,8 +23,9 @@ namespace FFBatch
         public Boolean canceled = true;
 
         private void Form20_Load(object sender, EventArgs e)
-        {
+        {            
             refresh_lang();
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = FFBatch.Properties.Strings.out_files_naming;
             if (Properties.Settings.Default.dark_mode == true)
             {
@@ -55,7 +57,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);

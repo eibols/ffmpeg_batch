@@ -28,11 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AeroWizard1));
             this.wizardControl1 = new AeroWizard.WizardControl();
             this.wz0_0 = new AeroWizard.WizardPage();
-            this.pic_img_v = new System.Windows.Forms.PictureBox();
             this.btn_skip_files = new System.Windows.Forms.Button();
             this.chk_start_0 = new System.Windows.Forms.CheckBox();
             this.label35 = new System.Windows.Forms.Label();
@@ -180,7 +178,7 @@
             this.track_bits_audio = new System.Windows.Forms.TrackBar();
             this.label13 = new System.Windows.Forms.Label();
             this.wz_0_1 = new AeroWizard.WizardPage();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btn_online_pr = new System.Windows.Forms.Button();
             this.label41 = new System.Windows.Forms.Label();
             this.txt_ext_format = new System.Windows.Forms.TextBox();
             this.label42 = new System.Windows.Forms.Label();
@@ -205,10 +203,7 @@
             this.chk_save_pres = new System.Windows.Forms.CheckBox();
             this.cb_container = new System.Windows.Forms.ComboBox();
             this.label24 = new System.Windows.Forms.Label();
-            this.img_rotate = new System.Windows.Forms.ImageList(this.components);
-            this.img_status = new System.Windows.Forms.ImageList(this.components);
             this.BG1 = new System.ComponentModel.BackgroundWorker();
-            this.images = new System.Windows.Forms.ImageList(this.components);
             this.label39 = new System.Windows.Forms.Label();
             this.cb_w_presets = new System.Windows.Forms.ComboBox();
             this.txt_pr_1 = new System.Windows.Forms.TextBox();
@@ -219,7 +214,6 @@
             this.label36 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.wizardControl1)).BeginInit();
             this.wz0_0.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_img_v)).BeginInit();
             this.wz0.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_warn_img_v)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pic_1)).BeginInit();
@@ -273,7 +267,6 @@
             // 
             // wz0_0
             // 
-            this.wz0_0.Controls.Add(this.pic_img_v);
             this.wz0_0.Controls.Add(this.btn_skip_files);
             this.wz0_0.Controls.Add(this.chk_start_0);
             this.wz0_0.Controls.Add(this.label35);
@@ -285,12 +278,6 @@
             this.wz0_0.NextPage = this.wz0;
             resources.ApplyResources(this.wz0_0, "wz0_0");
             this.wz0_0.Initialize += new System.EventHandler<AeroWizard.WizardPageInitEventArgs>(this.wz0_0_Initialize);
-            // 
-            // pic_img_v
-            // 
-            resources.ApplyResources(this.pic_img_v, "pic_img_v");
-            this.pic_img_v.Name = "pic_img_v";
-            this.pic_img_v.TabStop = false;
             // 
             // btn_skip_files
             // 
@@ -1591,7 +1578,7 @@
             // 
             // wz_0_1
             // 
-            this.wz_0_1.Controls.Add(this.button1);
+            this.wz_0_1.Controls.Add(this.btn_online_pr);
             this.wz_0_1.Controls.Add(this.label41);
             this.wz_0_1.Controls.Add(this.txt_ext_format);
             this.wz_0_1.Controls.Add(this.label42);
@@ -1604,14 +1591,14 @@
             this.wz_0_1.Commit += new System.EventHandler<AeroWizard.WizardPageConfirmEventArgs>(this.wz_0_1_Commit);
             this.wz_0_1.Initialize += new System.EventHandler<AeroWizard.WizardPageInitEventArgs>(this.wz_0_1_Initialize);
             // 
-            // button1
+            // btn_online_pr
             // 
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            resources.ApplyResources(this.button1, "button1");
-            this.button1.Name = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.btn_online_pr.FlatAppearance.BorderSize = 0;
+            this.btn_online_pr.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_online_pr, "btn_online_pr");
+            this.btn_online_pr.Name = "btn_online_pr";
+            this.btn_online_pr.UseVisualStyleBackColor = true;
+            this.btn_online_pr.Click += new System.EventHandler(this.button1_Click);
             // 
             // label41
             // 
@@ -1789,40 +1776,10 @@
             resources.ApplyResources(this.label24, "label24");
             this.label24.Name = "label24";
             // 
-            // img_rotate
-            // 
-            this.img_rotate.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("img_rotate.ImageStream")));
-            this.img_rotate.TransparentColor = System.Drawing.Color.Transparent;
-            this.img_rotate.Images.SetKeyName(0, "no_rotated.png");
-            this.img_rotate.Images.SetKeyName(1, "rotated_90_clock.png");
-            this.img_rotate.Images.SetKeyName(2, "rotated_90_counterclock.png");
-            this.img_rotate.Images.SetKeyName(3, "rotated_180.png");
-            this.img_rotate.Images.SetKeyName(4, "flip_horizontal.png");
-            // 
-            // img_status
-            // 
-            this.img_status.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("img_status.ImageStream")));
-            this.img_status.TransparentColor = System.Drawing.Color.Transparent;
-            this.img_status.Images.SetKeyName(0, "question_24_3.png");
-            this.img_status.Images.SetKeyName(1, "check_24.png");
-            this.img_status.Images.SetKeyName(2, "warning_24.png");
-            // 
             // BG1
             // 
             this.BG1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.BG1_DoWork);
             this.BG1.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.BG1_RunWorkerCompleted);
-            // 
-            // images
-            // 
-            this.images.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("images.ImageStream")));
-            this.images.TransparentColor = System.Drawing.Color.Transparent;
-            this.images.Images.SetKeyName(0, "av_64px.jpg");
-            this.images.Images.SetKeyName(1, "Music_Note_64.jpg");
-            this.images.Images.SetKeyName(2, "Video_2_pass_64.jpg");
-            this.images.Images.SetKeyName(3, "silence_64.jpg");
-            this.images.Images.SetKeyName(4, "Extract_images_64.jpg");
-            this.images.Images.SetKeyName(5, "split_files_64.jpg");
-            this.images.Images.SetKeyName(6, "stored_preset_64.jpg");
             // 
             // label39
             // 
@@ -1885,7 +1842,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.wizardControl1)).EndInit();
             this.wz0_0.ResumeLayout(false);
             this.wz0_0.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_img_v)).EndInit();
             this.wz0.ResumeLayout(false);
             this.wz0.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_warn_img_v)).EndInit();
@@ -1995,7 +1951,6 @@
         private System.Windows.Forms.ComboBox cb_container;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.PictureBox pic_rotate;
-        private System.Windows.Forms.ImageList img_rotate;
         private System.Windows.Forms.ComboBox cb_bits_prores;
         private System.Windows.Forms.Label label28;
         private System.Windows.Forms.ComboBox cb_vendor_prores;
@@ -2024,7 +1979,6 @@
         private System.Windows.Forms.RadioButton radio_2pass;
         private System.Windows.Forms.Label lbl_two;
         private System.Windows.Forms.PictureBox pic_warn_two;
-        private System.Windows.Forms.ImageList img_status;
         private System.Windows.Forms.PictureBox pic_status;
         private System.Windows.Forms.Button btn_status;
         private System.ComponentModel.BackgroundWorker BG1;
@@ -2049,7 +2003,6 @@
         private System.Windows.Forms.Button btn_add_folders;
         public System.Windows.Forms.CheckBox chk_start_0;
         private System.Windows.Forms.PictureBox pic_1;
-        private System.Windows.Forms.ImageList images;
         private System.Windows.Forms.RadioButton radio_existing;
         private System.Windows.Forms.Label label39;
         private System.Windows.Forms.ComboBox cb_w_presets;
@@ -2072,7 +2025,6 @@
         private System.Windows.Forms.PictureBox pic_warn_img_v;
         private System.Windows.Forms.RadioButton radio_img_v;
         private System.Windows.Forms.Label lbl_img_v;
-        private System.Windows.Forms.PictureBox pic_img_v;
         private System.Windows.Forms.Button btn_tips_1;
         private System.Windows.Forms.Label lbl_vcard;
         private System.Windows.Forms.PictureBox pic_warn2;
@@ -2085,7 +2037,7 @@
         private System.Windows.Forms.Label label44;
         private System.Windows.Forms.ComboBox cb_de_mode;
         private System.Windows.Forms.Button btn_reset;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_online_pr;
         private System.Windows.Forms.Label lbl_a_ratio;
         private System.Windows.Forms.Label label47;
         private System.Windows.Forms.CheckBox chk_normalize;

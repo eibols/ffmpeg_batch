@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,8 +22,12 @@ namespace FFBatch
         public AeroWizard1()
         {
             InitializeComponent();
+            load_imgs();
         }
 
+        private ImageList img_rotate = new ImageList();
+        private ImageList images = new ImageList();
+        private ImageList img_status = new ImageList();
         private String fdur_txt = String.Empty;
         private String trailer_filters = String.Empty;
         private String temp_dur = String.Empty;
@@ -5074,9 +5079,53 @@ namespace FFBatch
             wizardControl1.NextPage();
         }
 
+        private void load_imgs()
+        {
+            wizardControl1.TitleIcon = Properties.Resources.FFbatch_logo_oct_2019;
+            images.ImageSize = new Size(64, 64);
+            images.ColorDepth = ColorDepth.Depth32Bit;
+            images.Images.Add(Resources.images_wz_0);
+            images.Images.Add(Resources.images_wz_1);
+            images.Images.Add(Resources.images_wz_2);
+            images.Images.Add(Resources.images_wz_3);
+            images.Images.Add(Resources.images_wz_4);
+            images.Images.Add(Resources.images_wz_5);
+            images.Images.Add(Resources.images_wz_6);
+
+            img_status.ColorDepth = ColorDepth.Depth32Bit;
+            img_status.ImageSize = new Size(24, 24);
+            img_status.Images.Add(Resources.images_status_0);
+            img_status.Images.Add(Resources.images_status_1);
+            img_status.Images.Add(Resources.images_status_2);
+
+            img_rotate.ColorDepth = ColorDepth.Depth16Bit;
+            img_rotate.ImageSize = new Size(221, 124);
+            img_rotate.Images.Add(Resources.image_rotate0);
+            img_rotate.Images.Add(Resources.image_rotate1);
+            img_rotate.Images.Add(Resources.image_rotate2);
+            img_rotate.Images.Add(Resources.image_rotate3);
+            img_rotate.Images.Add(Resources.image_rotate4);
+            pic_warning.Image = Resources.pic_warnings;
+            pic_warn2.Image = pic_warning.Image;
+            pic_warn_img_v.Image = pic_warning.Image;
+            pic_warn_two.Image = pic_warning.Image;
+            pic_warn_silence.Image = pic_warning.Image;
+            btn_online_pr.Image = Resources.pic_world;
+            btn_ref.Image = Resources.pic_info2;
+            btn_tips_1.Image = Resources.btn_tips_1;
+        }
+
         private void AeroWizard1_Load(object sender, EventArgs e)
         {
-            refresh_lang();
+            //for (int i = 0; i < img_rotate.Images.Count; i++)
+            //{
+            //    string file = Path.Combine(@"C:\Datos\img_rotate", $"image_rotate{i}.png");
+
+            //    img_rotate.Images[i].Save(file, System.Drawing.Imaging.ImageFormat.Png);
+            //}
+
+            refresh_lang();            
+
             if (Properties.Settings.Default.app_lang == "zh-Hans") this.Height = this.Height + 35;
             if (Properties.Settings.Default.app_lang != "en" && Properties.Settings.Default.app_lang != "es")
             {
@@ -5107,8 +5156,10 @@ namespace FFBatch
         }
 
         private void radio_img_v_CheckedChanged(object sender, EventArgs e)
-        {
-            pic_1.Image = pic_img_v.Image;
+        {            
+            btn_tips_1.Image = Resources.btn_tips_1;
+
+            pic_1.Image = Resources.pic_img_v;
             if (lv1_item == String.Empty)
             {
                 lbl_img_v.Text = FFBatch.Properties.Strings.list_empty;

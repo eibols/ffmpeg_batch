@@ -53,7 +53,6 @@
             // 
             // wz1
             // 
-            resources.ApplyResources(this.wz1, "wz1");
             this.wz1.Controls.Add(this.label5);
             this.wz1.Controls.Add(this.label4);
             this.wz1.Controls.Add(this.n_seconds);
@@ -62,6 +61,7 @@
             this.wz1.Controls.Add(this.label2);
             this.wz1.Controls.Add(this.label1);
             this.wz1.Name = "wz1";
+            resources.ApplyResources(this.wz1, "wz1");
             this.wz1.Commit += new System.EventHandler<AeroWizard.WizardPageConfirmEventArgs>(this.wz1_Commit);
             // 
             // label5

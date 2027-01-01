@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,6 +23,7 @@ namespace FFBatch
         String restart = String.Empty;
         private void Form24_Load(object sender, EventArgs e)
         {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "es") combo_lang.SelectedIndex = 1;
             else if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de") combo_lang.SelectedIndex = 2;
             else if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr") combo_lang.SelectedIndex = 3;

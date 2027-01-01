@@ -1,4 +1,6 @@
-﻿using System;
+﻿using AeroWizard;
+using FFBatch.Properties;
+using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
@@ -13,6 +15,10 @@ namespace FFBatch
         public AeroWizard2()
         {
             InitializeComponent();
+            wz_mpresets.TitleIcon = Properties.Resources.FFbatch_logo_oct_2019;
+            btn_start_multi.Image = Properties.Resources.btn_seq;
+            btn_abort.Image = Resources.btn_abort;
+            pic_tip.Image = Resources.btn_tips_1;
         }
         
         private Boolean is_portable = false;
@@ -225,14 +231,14 @@ namespace FFBatch
             if ((txt_ext_1.Text == txt_ext_2.Text && txt_ext_2.Text != String.Empty) || (txt_ext_1.Text == txt_ext_3.Text && txt_ext_3.Text != String.Empty) || (txt_ext_2.Text == txt_ext_3.Text && txt_ext_3.Text != String.Empty))
             {
                 lbl_ovw.Visible = true;
-                pic_warning.Visible = true;
+                pic_tip.Visible = true;
                 rename = true;
             }
             else
             {
                 rename = false;
                 lbl_ovw.Visible = false;
-                pic_warning.Visible = false;
+                pic_tip.Visible = false;
             }
 
             if (txt_ext_2.Text != String.Empty && txt_ext_3.Text == String.Empty)

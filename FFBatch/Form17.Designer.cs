@@ -186,8 +186,8 @@ namespace FFBatch
         private System.Windows.Forms.Label label5;
         public System.Windows.Forms.ComboBox cb_custom_med;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button btn_add_col;
         public System.Windows.Forms.Button btn_all;
         public System.Windows.Forms.Button btn_del_col;
+        public System.Windows.Forms.Button btn_add_col;
     }
 }

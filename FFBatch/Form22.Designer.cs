@@ -35,7 +35,7 @@ namespace FFBatch
             this.chk_copy = new System.Windows.Forms.CheckBox();
             this.chk_filter = new System.Windows.Forms.CheckBox();
             this.textBox1 = new System.Windows.Forms.TextBox();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btn_start = new System.Windows.Forms.Button();
             this.btn_cancel = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.txt_params = new System.Windows.Forms.TextBox();
@@ -91,33 +91,33 @@ namespace FFBatch
             // 
             // textBox1
             // 
-            resources.ApplyResources(this.textBox1, "textBox1");
             this.textBox1.BackColor = System.Drawing.Color.White;
+            resources.ApplyResources(this.textBox1, "textBox1");
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
             // 
-            // button1
+            // btn_start
             // 
-            resources.ApplyResources(this.button1, "button1");
-            this.button1.Name = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            resources.ApplyResources(this.btn_start, "btn_start");
+            this.btn_start.Name = "btn_start";
+            this.btn_start.UseVisualStyleBackColor = true;
+            this.btn_start.Click += new System.EventHandler(this.button1_Click);
             // 
             // btn_cancel
             // 
-            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.Name = "btn_cancel";
             this.btn_cancel.UseVisualStyleBackColor = true;
             this.btn_cancel.Click += new System.EventHandler(this.btn_cancel_Click);
             // 
             // panel1
             // 
-            resources.ApplyResources(this.panel1, "panel1");
             this.panel1.BackColor = System.Drawing.SystemColors.InactiveBorder;
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel1.Controls.Add(this.btn_cancel);
-            this.panel1.Controls.Add(this.button1);
+            this.panel1.Controls.Add(this.btn_start);
+            resources.ApplyResources(this.panel1, "panel1");
             this.panel1.Name = "panel1";
             // 
             // txt_params
@@ -149,14 +149,13 @@ namespace FFBatch
             // 
             // txt_batch_concat
             // 
-            resources.ApplyResources(this.txt_batch_concat, "txt_batch_concat");
             this.txt_batch_concat.BackColor = System.Drawing.Color.White;
+            resources.ApplyResources(this.txt_batch_concat, "txt_batch_concat");
             this.txt_batch_concat.Name = "txt_batch_concat";
             this.txt_batch_concat.ReadOnly = true;
             // 
             // panel_batch
             // 
-            resources.ApplyResources(this.panel_batch, "panel_batch");
             this.panel_batch.Controls.Add(this.btn_end);
             this.panel_batch.Controls.Add(this.btn_intro);
             this.panel_batch.Controls.Add(this.label3);
@@ -164,6 +163,7 @@ namespace FFBatch
             this.panel_batch.Controls.Add(this.txt_intro);
             this.panel_batch.Controls.Add(this.txt_batch_concat);
             this.panel_batch.Controls.Add(this.txt_end);
+            resources.ApplyResources(this.panel_batch, "panel_batch");
             this.panel_batch.Name = "panel_batch";
             // 
             // btn_end
@@ -234,7 +234,7 @@ namespace FFBatch
         private System.Windows.Forms.CheckBox chk_copy;
         private System.Windows.Forms.CheckBox chk_filter;
         private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_start;
         private System.Windows.Forms.Button btn_cancel;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;

@@ -29,13 +29,10 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AeroWizard5));
-            this.fd1 = new System.Windows.Forms.FolderBrowserDialog();
             this.chk_save_pres = new System.Windows.Forms.CheckBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.btn_start_multi = new System.Windows.Forms.Button();
-            this.btn_abort = new System.Windows.Forms.Button();
             this.lbl_warn = new System.Windows.Forms.Label();
             this.pic_warn_two = new System.Windows.Forms.PictureBox();
             this.check_name = new System.Windows.Forms.CheckBox();
@@ -77,7 +74,6 @@
             this.chk_save_preset = new System.Windows.Forms.CheckBox();
             this.btn_cancel = new System.Windows.Forms.Button();
             this.btn_Start = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pic_warn_two)).BeginInit();
             this.wz_final.SuspendLayout();
             this.wz1.SuspendLayout();
@@ -86,7 +82,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.n_scene)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wiz_img)).BeginInit();
             this.wz_end.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // chk_save_pres
@@ -108,22 +103,6 @@
             // 
             resources.ApplyResources(this.label6, "label6");
             this.label6.Name = "label6";
-            // 
-            // btn_start_multi
-            // 
-            this.btn_start_multi.FlatAppearance.BorderSize = 0;
-            this.btn_start_multi.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            resources.ApplyResources(this.btn_start_multi, "btn_start_multi");
-            this.btn_start_multi.Name = "btn_start_multi";
-            this.btn_start_multi.UseVisualStyleBackColor = true;
-            // 
-            // btn_abort
-            // 
-            this.btn_abort.FlatAppearance.BorderSize = 0;
-            this.btn_abort.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            resources.ApplyResources(this.btn_abort, "btn_abort");
-            this.btn_abort.Name = "btn_abort";
-            this.btn_abort.UseVisualStyleBackColor = true;
             // 
             // lbl_warn
             // 
@@ -155,8 +134,6 @@
             this.wz_final.Controls.Add(this.check_name);
             this.wz_final.Controls.Add(this.pic_warn_two);
             this.wz_final.Controls.Add(this.lbl_warn);
-            this.wz_final.Controls.Add(this.btn_abort);
-            this.wz_final.Controls.Add(this.btn_start_multi);
             this.wz_final.Controls.Add(this.label6);
             this.wz_final.Controls.Add(this.label5);
             this.wz_final.Controls.Add(this.label4);
@@ -297,7 +274,6 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.pictureBox1);
             this.groupBox1.Controls.Add(this.label16);
             this.groupBox1.Controls.Add(this.n_scene);
             this.groupBox1.Controls.Add(this.rad_scenes);
@@ -482,12 +458,6 @@
             this.btn_Start.UseVisualStyleBackColor = true;
             this.btn_Start.Click += new System.EventHandler(this.btn_Start_Click);
             // 
-            // pictureBox1
-            // 
-            resources.ApplyResources(this.pictureBox1, "pictureBox1");
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.TabStop = false;
-            // 
             // AeroWizard5
             // 
             resources.ApplyResources(this, "$this");
@@ -509,18 +479,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.wiz_img)).EndInit();
             this.wz_end.ResumeLayout(false);
             this.wz_end.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.FolderBrowserDialog fd1;
         private System.Windows.Forms.CheckBox chk_save_pres;        
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button btn_start_multi;
+        private System.Windows.Forms.Label label6;        
         private System.Windows.Forms.Button btn_abort;
         private System.Windows.Forms.Label lbl_warn;
         private System.Windows.Forms.PictureBox pic_warn_two;
@@ -563,6 +530,5 @@
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.NumericUpDown n_scene;
         private System.Windows.Forms.RadioButton rad_scenes;
-        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

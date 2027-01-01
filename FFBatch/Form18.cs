@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,6 +21,7 @@ namespace FFBatch
         }
 
         public Boolean canceled = true;
+        private FileDialog openf = new OpenFileDialog();
 
         private void button2_Click(object sender, EventArgs e)
         {
@@ -69,8 +71,10 @@ namespace FFBatch
         }
 
         private void Form18_Load(object sender, EventArgs e)
-        {
+        {            
+            openf.FileOk += openf_FileOk;
             refresh_lang();
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = FFBatch.Properties.Strings.create_vid_img;
             if (Properties.Settings.Default.dark_mode == true)
             {

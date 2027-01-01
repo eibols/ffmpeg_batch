@@ -12,7 +12,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace FFBatch
 {
@@ -37,6 +36,8 @@ namespace FFBatch
 
         private void Form26_Load(object sender, EventArgs e)
         {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            btn_info.Image = Resources.pic_info2;
             if (!File.Exists(out_file))
             {
                 this.Close();
@@ -104,7 +105,7 @@ namespace FFBatch
 
                 if (!File.Exists(lv1_item)) return;
                 lbl_name.Text = Path.GetFileName(out_file);
-                lbl_succ.Text = Properties.Strings.success;
+                lbl_succ.Text = Properties.Strings.success1;
                 //pic_success.Left = lbl_succ.Left + lbl_succ.Width + 5;
                 if (tot_bit != null && tot_bit.Length > 3) lbl_gb_th.Text = tot_bit.Substring(tot_bit.LastIndexOf(":") + 2, tot_bit.Length - tot_bit.LastIndexOf(":") - 2);
             if (out_size.Length > 3) lbl_size.Text = out_size.Substring(out_size.LastIndexOf(":") + 2, out_size.Length - out_size.LastIndexOf(":") - 2);
@@ -380,6 +381,7 @@ namespace FFBatch
                 open_processed.StartInfo.Arguments = '\u0022' + Path.GetDirectoryName(out_file) + '\u0022';
                 open_processed.Start();
             }
+            else MessageBox.Show(Properties.Strings.file_not_f);
         }
 
         private void chk_no_popp_CheckedChanged(object sender, EventArgs e)
@@ -424,9 +426,9 @@ namespace FFBatch
                 {
                     var new_out = (from f in dirInfo.GetFiles(pattern) orderby f.CreationTime descending select f).First();
                     String cur_out = new_out.FullName;
+                    if (File.Exists(cur_out)) Process.Start(cur_out);
+                    else MessageBox.Show(Properties.Strings.file_not_f);
                 }
-
-                if (File.Exists(out_file)) Process.Start(out_file);
                 else MessageBox.Show(Properties.Strings.file_not_f);
             }
         }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,7 +24,7 @@ namespace FFBatch
         }
 
         public Boolean check_ff = false;
-        private Boolean pre_vis = Properties.Settings.Default.visuals;
+        //private Boolean pre_vis = Properties.Settings.Default.visuals;
         private Boolean is_portable = false;
         private String port_path = System.IO.Path.Combine(Application.StartupPath, "settings") + "\\";        
         private String cpu = "";
@@ -43,7 +44,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -71,14 +72,15 @@ namespace FFBatch
 
         private void Form25_Load(object sender, EventArgs e)
         {
-            chk_visuals.Checked = Properties.Settings.Default.visuals_all;
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            //chk_visuals.Checked = Properties.Settings.Default.visuals_all;
 
-            System.Windows.Forms.ToolTip toolT2z = new ToolTip();
-            toolT2z.AutoPopDelay = 9000;
-            toolT2z.InitialDelay = 750;
-            toolT2z.ReshowDelay = 500;
-            toolT2z.ShowAlways = true;
-            toolT2z.SetToolTip(this.chk_visuals, Properties.Strings.improve_start);
+            //System.Windows.Forms.ToolTip toolT2z = new ToolTip();
+            //toolT2z.AutoPopDelay = 9000;
+            //toolT2z.InitialDelay = 750;
+            //toolT2z.ReshowDelay = 500;
+            //toolT2z.ShowAlways = true;
+            //toolT2z.SetToolTip(this.chk_visuals, Properties.Strings.improve_start);
 
             this.Cursor = Cursors.Default;
             if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
@@ -150,11 +152,11 @@ namespace FFBatch
                 if (product.ToLower().Contains("windows defender"))
                 {
                     btn_add_ex.Enabled = true;
-                    txt_tip.Text = Properties.Strings.tip1 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip2 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip3 + " " + Properties.Strings.tip_win_sec + " " + Properties.Strings.tip4 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip5;
+                    txt_tip.Text = Properties.Strings.tip1 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip2 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip3 + " " + Properties.Strings.tip_win_sec + " " + Properties.Strings.tip4;
                 }
                 else
                 {
-                    txt_tip.Text = Properties.Strings.tip1 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip2 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip3 + " " + Properties.Strings.tip_your_av + " " + Properties.Strings.tip4 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip5;
+                    txt_tip.Text = Properties.Strings.tip1 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip2 + Environment.NewLine + Environment.NewLine + Properties.Strings.tip3 + " " + Properties.Strings.tip_your_av + " " + Properties.Strings.tip4;
                 }
 
                 //Antivirus
@@ -266,23 +268,6 @@ namespace FFBatch
         private void btn_close_Click(object sender, EventArgs e)
         {            
             this.Close();
-        }
-
-        private void chk_visuals_Click(object sender, EventArgs e)
-        {
-            if (chk_visuals.Checked == true)
-            {
-                Properties.Settings.Default.visuals_all = true;
-                Application.VisualStyleState = System.Windows.Forms.VisualStyles.VisualStyleState.NoneEnabled;
-                Properties.Settings.Default.visuals = false;
-            }
-            else
-            {
-                Properties.Settings.Default.visuals_all = false;
-                Properties.Settings.Default.visuals = pre_vis;
-                Application.VisualStyleState = System.Windows.Forms.VisualStyles.VisualStyleState.ClientAndNonClientAreasEnabled;
-            }
-            Properties.Settings.Default.Save();
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -6,6 +7,7 @@ using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 //using System.Runtime.Remoting.Messaging;
 //using System.Security.Cryptography;
@@ -21,6 +23,8 @@ namespace FFBatch
 {
     public partial class Form8 : Form
     {
+        private ImageList img_full = new ImageList();
+        private ImageList image_streams = new ImageList();
         public String format_ext = String.Empty;
         public String cookies = String.Empty;
         public String url_dg_item = String.Empty;
@@ -32,7 +36,8 @@ namespace FFBatch
 
         public Form8()
         {
-            InitializeComponent();            
+            InitializeComponent();
+            pic_wait_1.Image = Resources.pic_wait_1;
         }
 
         private void init_dg()
@@ -93,8 +98,17 @@ namespace FFBatch
         }
 
         private void Form8_Load(object sender, EventArgs e)
-        {
-            init_dg();            
+        {   
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            img_full.ImageSize = new Size(20, 20);
+            img_full.ColorDepth = ColorDepth.Depth32Bit;
+            image_streams.ImageSize = new Size(20, 20);
+            image_streams.ColorDepth = ColorDepth.Depth32Bit;
+            img_full.Images.Add(Properties.Resources.image_streams_full_0);
+            image_streams.Images.Add(Properties.Resources.image_streams_yt_0);
+            image_streams.Images.Add(Properties.Resources.image_streams_yt_1);
+
+            init_dg();
             if (Properties.Settings.Default.dark_mode == true)
             {
                 foreach (Control c in this.Controls) UpdateColorDark(c);
@@ -141,17 +155,20 @@ namespace FFBatch
             Task t2 = Task.Run(() =>
             {
                 String json = String.Empty;
+                string errs = string.Empty;
                 try
                 {
                     yt.StartInfo.FileName = System.IO.Path.Combine(Application.StartupPath, "yt-dlp.exe");
                     yt.StartInfo.Arguments = cookies + " -J --no-playlist --no-warnings " + url_dg_item;
                     yt.StartInfo.RedirectStandardOutput = true;
                     yt.StartInfo.StandardOutputEncoding = Encoding.UTF8;
+                    yt.StartInfo.RedirectStandardError = true;
+                    yt.StartInfo.StandardErrorEncoding = Encoding.UTF8;
                     yt.StartInfo.UseShellExecute = false;
                     yt.StartInfo.CreateNoWindow = true;
                     yt.Start();
-
                     json = yt.StandardOutput.ReadToEnd();   // retorna cuando muere el proceso (cancelación)
+                    errs = yt.StandardError.ReadToEnd();
                     yt.WaitForExit();
                 }
                 catch { json = String.Empty; }
@@ -202,6 +219,7 @@ namespace FFBatch
 
                         dg_streams.Sort(dg_streams.Columns[4], ListSortDirection.Descending);
                         dg_streams.Refresh();
+                        if (errs.Length > 0) MessageBox.Show(errs);
                     }));
                 }
                 catch (ObjectDisposedException) { }

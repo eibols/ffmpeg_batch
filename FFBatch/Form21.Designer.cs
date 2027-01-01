@@ -36,10 +36,9 @@ namespace FFBatch
             this.label4 = new System.Windows.Forms.Label();
             this.lbl_ver = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pic_update = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.btn_trans = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_update)).BeginInit();
             this.SuspendLayout();
             // 
             // btn_down
@@ -81,34 +80,24 @@ namespace FFBatch
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
             // 
-            // pictureBox1
+            // pic_update
             // 
-            resources.ApplyResources(this.pictureBox1, "pictureBox1");
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.TabStop = false;
+            resources.ApplyResources(this.pic_update, "pic_update");
+            this.pic_update.Name = "pic_update";
+            this.pic_update.TabStop = false;
             // 
             // label1
             // 
             resources.ApplyResources(this.label1, "label1");
             this.label1.Name = "label1";
             // 
-            // btn_trans
-            // 
-            this.btn_trans.FlatAppearance.BorderSize = 0;
-            this.btn_trans.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            resources.ApplyResources(this.btn_trans, "btn_trans");
-            this.btn_trans.Name = "btn_trans";
-            this.btn_trans.UseVisualStyleBackColor = true;
-            this.btn_trans.Click += new System.EventHandler(this.btn_trans_Click);
-            // 
             // Form21
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Controls.Add(this.btn_trans);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.pic_update);
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.lbl_ver);
             this.Controls.Add(this.label4);
@@ -121,7 +110,7 @@ namespace FFBatch
             this.Name = "Form21";
             this.Load += new System.EventHandler(this.Form21_Load);
             this.Resize += new System.EventHandler(this.Form21_Resize);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_update)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -133,10 +122,9 @@ namespace FFBatch
         private System.Windows.Forms.Button btn_cancel;
         private System.Windows.Forms.Button button1;
         public System.Windows.Forms.Label label4;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pic_update;
         public System.Windows.Forms.Label lbl_ver;
         public System.Windows.Forms.TextBox textBox1;
         protected System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btn_trans;
     }
 }

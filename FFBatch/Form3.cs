@@ -9,6 +9,8 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Runtime.InteropServices;
+
 //using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
@@ -24,6 +26,75 @@ namespace FFBatch
             InitializeComponent();
         }
 
+        public class ScreenColorPicker
+        {
+            [DllImport("user32.dll")]
+            private static extern bool GetCursorPos(out POINT lpPoint);
+
+            [StructLayout(LayoutKind.Sequential)]
+            private struct POINT
+            {
+                public int X;
+                public int Y;
+            }
+
+            public Color PickColor()
+            {
+                Color selectedColor = Color.Empty;
+
+                using (Form overlay = new Form())
+                {
+                    overlay.FormBorderStyle = FormBorderStyle.None;
+                    overlay.WindowState = FormWindowState.Maximized;
+                    overlay.TopMost = true;
+                    overlay.ShowInTaskbar = false;
+                    overlay.Opacity = 0.01;
+                    overlay.Cursor = Cursors.Cross;
+                    overlay.KeyPreview = true;
+
+                    overlay.MouseDown += (s, e) =>
+                    {
+                        if (GetCursorPos(out POINT point))
+                        {
+                            using (Bitmap bmp = new Bitmap(1, 1))
+                            {
+                                using (Graphics g = Graphics.FromImage(bmp))
+                                {
+                                    g.CopyFromScreen(
+                                        point.X, point.Y,
+                                        0, 0,
+                                        new Size(1, 1));
+                                }
+
+                                selectedColor = bmp.GetPixel(0, 0);
+                            }
+                        }
+
+                        overlay.DialogResult = DialogResult.OK;
+                        overlay.Close();
+                    };
+
+                    overlay.KeyDown += (s, e) =>
+                    {
+                        if (e.KeyCode == Keys.Escape)
+                        {
+                            overlay.DialogResult = DialogResult.Cancel;
+                            overlay.Close();
+                        }
+                    };
+
+                    overlay.ShowDialog();
+                }
+
+                return selectedColor;
+            }
+        }
+
+        private ImageList img_play = new ImageList();
+        private ColorDialog prog_color_pick = new ColorDialog();
+        private OpenFileDialog browse_sound = new OpenFileDialog();
+        private Label lbl_new = new Label();
+        private Label lbl_new2 = new Label();
         public Boolean set_prog_color = false;
         public Color new_prog_color = Settings.Default.prog_col;
         public List<string> ff_ena = new List<string>();
@@ -83,6 +154,20 @@ namespace FFBatch
 
         private void toolTips()
         {
+            ToolTip toolpicprog = new ToolTip();
+            toolpicprog.AutoPopDelay = 9000;
+            toolpicprog.InitialDelay = 500;
+            toolpicprog.ReshowDelay = 500;
+            toolpicprog.ShowAlways = true;
+            toolpicprog.SetToolTip(this.pic_prog_color, FFBatch.Properties.Strings.tip_pic_col);
+
+            ToolTip toolpicpg1 = new ToolTip();
+            toolpicpg1.AutoPopDelay = 9000;
+            toolpicpg1.InitialDelay = 500;
+            toolpicpg1.ReshowDelay = 500;
+            toolpicpg1.ShowAlways = true;
+            toolpicpg1.SetToolTip(this.pic_pg1_col, FFBatch.Properties.Strings.tip_pic_col);
+
             ToolTip toolT4z = new ToolTip();
             toolT4z.AutoPopDelay = 9000;
             toolT4z.InitialDelay = 750;
@@ -178,35 +263,42 @@ namespace FFBatch
             return (winLogonKey.GetValueNames().Contains("FFBatch"));
         }
 
+        private void label_new()
+        {            
+            lbl_new.Font = new Font(lbl_new.Font, FontStyle.Bold);
+            lbl_new2.Font = new Font(lbl_new2.Font, FontStyle.Bold);
+            lbl_new.Text = Strings.New;
+            lbl_new2.Text = Strings.New;
+            lbl_new.Top = chk_keep_logs.Top + 2;
+            lbl_new2.Top = pic_pg1_col.Top;
+            lbl_new.Left = chk_keep_logs.Left + chk_keep_logs.Width + 1;
+            lbl_new2.Left = pic_pg1_col.Left + pic_pg1_col.Width + 9;
+            groupBox2.Controls.Add(lbl_new);
+            panel2.Controls.Add(lbl_new2);
+        }
+
         private void Form3_Load(object sender, EventArgs e)
         {
-            Settings.Default.Reload();
-            if (Settings.Default.visuals == false && Settings.Default.dark_mode == false)
-            {
-                foreach (var groupbox in this.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-                    foreach (var chk in groupbox.Controls.OfType<CheckBox>())
-                    {
-                        chk.FlatStyle = FlatStyle.System;
-                    }
-                }
-            }
-            
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            btn_cancel.Image = Resources.btn_exit;
+            pic_info2.Image = Resources.pic_info2;
+
+            img_play.ImageSize = new Size(20, 20);
+            img_play.Images.Add(Resources.image_play0);
+            img_play.Images.Add(Resources.image_play1);
+            btn_online_pr.Image = Resources.pic_world;
+            pic_ff_ok.Image = Resources.image_2;
+            Form24 frm24 = new Form24();
+            pic_earth.Image = frm24.pic_earth.Image;
+            frm24.Dispose();
+
+            Settings.Default.Reload();            
             edit_presets = false;
             presets_online = false;
             String app_location = Application.StartupPath;
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;
             else is_portable = false;
-
-            chk_visuals.Checked = !Settings.Default.visuals;
-            ToolTip toolT2z = new ToolTip();
-            toolT2z.AutoPopDelay = 9000;
-            toolT2z.InitialDelay = 250;
-            toolT2z.ReshowDelay = 500;
-            toolT2z.ShowAlways = true;
-            toolT2z.SetToolTip(this.chk_visuals, Properties.Strings.improve_start);            
 
             if (Settings.Default.to_tray == false) chk_tray.Checked = false;
             else chk_tray.Checked = true;
@@ -246,16 +338,16 @@ namespace FFBatch
                 btn_dark.Image = pic_night.Image;
                 btn_dark.Text = Properties.Strings.en_day;
             }
-            else
-            {
-                foreach (Control c in this.Controls) UpdateColorDefault(c);
-                this.BackColor = SystemColors.InactiveBorder;
-                Settings.Default.dark_mode = false;
-                btn_dark.Image = pic_night.InitialImage;
-                btn_dark.Text = Properties.Strings.en_night;
-                textBox1.BackColor = SystemColors.Window;
-                txt_format.BackColor = SystemColors.Window;
-            }
+            //else
+            //{
+            //    foreach (Control c in this.Controls) UpdateColorDefault(c);
+            //    this.BackColor = SystemColors.InactiveBorder;
+            //    Settings.Default.dark_mode = false;
+            //    btn_dark.Image = pic_night.InitialImage;
+            //    btn_dark.Text = Properties.Strings.en_night;
+            //    textBox1.BackColor = SystemColors.Window;
+            //    txt_format.BackColor = SystemColors.Window;
+            //}
 
             toolTips();
             reload_config = false;
@@ -264,11 +356,21 @@ namespace FFBatch
             edit_presets = false;
             browse_sound.InitialDirectory = Application.StartupPath;
 
+            //New settings
+            label_new();
+
             //Read configuration
 
-            if (Settings.Default.cust_prog_col == true) chk_prog_color.Checked = true;            
-            else chk_prog_color.Checked = false;
-            pic_prog_color.BackColor = Settings.Default.prog_col;            
+            pic_prog_color.BackColor = Settings.Default.prog_col;
+            pic_pg1_col.BackColor = Settings.Default.pg1_back_col;
+            if (Settings.Default.cust_prog_col == true) chk_prog_color.Checked = true;
+            else
+            {
+                chk_prog_color.Checked = false;
+                pic_prog_color.BackColor = this.BackColor;
+                pic_pg1_col.BackColor = this.BackColor;
+            }
+            
 
             if (Settings.Default.store_logs == true) chk_keep_logs.Checked = true;
             else chk_keep_logs.Checked = false;
@@ -963,8 +1065,8 @@ namespace FFBatch
 
             //End autorun settings
 
-            if (chk_auto_start.Checked) chk_autor.Image = pic_auto_en.Image;
-            else chk_autor.Image = pic_auto_dis.Image;
+            if (chk_auto_start.Checked) chk_autor.Image = Resources.pic_auto_en;
+            else chk_autor.Image = Resources.pic_auto_dis;
 
             if (Settings.Default.large_th == true) chk_thumb_big.Checked = true;
             else chk_thumb_big.Checked = false;
@@ -1117,11 +1219,9 @@ namespace FFBatch
 
         private void btn_defaults_Click(object sender, EventArgs e)
         {
+            chk_prog_color.Checked = false;
             chk_resize.Checked = false;
-            chk_ext_rep.Checked = true;
-            chk_visuals.Checked = true;
-            Settings.Default.visuals = false;
-            Settings.Default.visuals_all = false;
+            chk_ext_rep.Checked = true;            
             chk_ignore_enc.Checked = false;
             chk_monitor.Checked = false;
             chk_w_subs.Checked = false;
@@ -1420,9 +1520,7 @@ namespace FFBatch
             }
 
             if (combo_lang.SelectedIndex == 2)
-            {
-                //MessageBox.Show("Translation is not available yet.");
-                //combo_lang.SelectedIndex = 0;
+            {                
                 lang_set = "de";
                 Settings.Default.app_lang = "de";
                 hide_pics();
@@ -1474,7 +1572,7 @@ namespace FFBatch
             Settings.Default.Save();
             refresh_lang();
             this.Text = FFBatch.Properties.Strings.Settings;
-            chk_keep_logs.Text = Properties.Strings.store_log_all1;
+            chk_keep_logs.Text = Properties.Strings.store_log_all1;            
         }
 
         private void refresh_lang()
@@ -1484,6 +1582,7 @@ namespace FFBatch
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form3));
             RefreshResources(this, resources);
             changed_lang = true;
+            label_new();
         }
 
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
@@ -1492,7 +1591,7 @@ namespace FFBatch
             res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
-            ctrl.ResumeLayout(false);
+            ctrl.ResumeLayout(false);            
         }
 
         private void chk_auto_start_CheckedChanged(object sender, EventArgs e)
@@ -1507,8 +1606,8 @@ namespace FFBatch
                 autorun = false;
                 chk_auto_multi.Enabled = false;
             }
-            if (chk_auto_start.Checked) chk_autor.Image = pic_auto_en.Image;
-            else chk_autor.Image = pic_auto_dis.Image;
+            if (chk_auto_start.Checked) chk_autor.Image = Resources.pic_auto_en;
+            else chk_autor.Image = Resources.pic_auto_dis;
         }
 
         private void chk_auto_multi_CheckedChanged(object sender, EventArgs e)
@@ -1526,8 +1625,8 @@ namespace FFBatch
         private void chk_autor_Click(object sender, EventArgs e)
         {
             chk_auto_start.Checked = !chk_auto_start.Checked;
-            if (chk_auto_start.Checked) chk_autor.Image = pic_auto_en.Image;
-            else chk_autor.Image = pic_auto_dis.Image;
+            if (chk_auto_start.Checked) chk_autor.Image = Resources.pic_auto_en;
+            else chk_autor.Image = Resources.pic_auto_dis;
         }
 
         private void pic_earth_Click(object sender, EventArgs e)
@@ -1886,22 +1985,6 @@ namespace FFBatch
             }
         }
 
-        private void chk_visuals_Click(object sender, EventArgs e)
-        {
-            Settings.Default.visuals_all = false;
-            
-            if (chk_visuals.Checked == true)
-            {
-                Settings.Default.visuals = false;                
-
-            }
-            else
-            {
-                Settings.Default.visuals = true;                
-            }            
-            Settings.Default.Save();
-        }
-
         private void chk_ext_rep_CheckedChanged(object sender, EventArgs e)
         {
             if (chk_ext_rep.CheckState == CheckState.Checked)
@@ -1930,19 +2013,31 @@ namespace FFBatch
             }
         }
 
-        private void pic_prog_color_Click(object sender, EventArgs e)
+        private void set_color_pg1()
         {
-            if (chk_prog_color.Checked) set_color();
+            prog_color_pick.AnyColor = true;
+            prog_color_pick.AllowFullOpen = true;
+            prog_color_pick.Color = Settings.Default.pg1_back_col;
+            if (prog_color_pick.ShowDialog() == DialogResult.OK)
+            {
+                if (prog_color_pick != null)
+                {
+                    pic_pg1_col.BackColor = prog_color_pick.Color;                    
+                }
+            }
         }
 
         private void set_color()
         {
-            prog_color_pick.ShowDialog();
-            if (prog_color_pick != null)
+            prog_color_pick.AnyColor = true;
+            prog_color_pick.AllowFullOpen = true;
+            prog_color_pick.Color = Settings.Default.prog_col;
+            if (prog_color_pick.ShowDialog() == DialogResult.OK)
             {
-                pic_prog_color.BackColor = prog_color_pick.Color;
-                Settings.Default.prog_col = prog_color_pick.Color;
-                Settings.Default.Save();
+                if (prog_color_pick != null)
+                {
+                    pic_prog_color.BackColor = prog_color_pick.Color;
+                }
             }
         }
         private void chk_prog_color_CheckedChanged(object sender, EventArgs e)
@@ -1955,11 +2050,47 @@ namespace FFBatch
             if (chk_prog_color.Checked)
             {                
                 pic_prog_color.BackColor = Settings.Default.prog_col;
+                pic_pg1_col.BackColor = Settings.Default.pg1_back_col;
             }
             else
             {             
                 pic_prog_color.BackColor = SystemColors.InactiveBorder;
+                pic_pg1_col.BackColor = SystemColors.InactiveBorder;
             }
+        }
+
+        private void pic_prog_color_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                if (chk_prog_color.Checked)
+                {
+                    ScreenColorPicker picker = new ScreenColorPicker();
+                    Color color = picker.PickColor();
+                    if (color != Color.Empty)
+                    {
+                        pic_prog_color.BackColor = color;
+                    }
+                }
+            }
+            else if (chk_prog_color.Checked) set_color();
+        }
+
+        private void pic_pg1_col_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                if (chk_prog_color.Checked)
+                {
+                    ScreenColorPicker picker = new ScreenColorPicker();
+                    Color color = picker.PickColor();
+                    if (color != Color.Empty)
+                    {
+                        pic_pg1_col.BackColor = color;
+                    }
+                }
+            }
+            else if (chk_prog_color.Checked) set_color_pg1();
         }
     }
 }

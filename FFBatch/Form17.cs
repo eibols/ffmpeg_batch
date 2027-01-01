@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -53,7 +54,11 @@ namespace FFBatch
             else btn_add_col.Enabled = false;
 
             refresh_lang();
-            this.Text = FFBatch.Properties.Strings.add_col_l;
+            
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            this.Text = FFBatch.Properties.Strings.add_col_l;            
+            btn_del_col.Image = Resources.pic_minus_big;
+
             if (Properties.Settings.Default.dark_mode == true)
             {
                 foreach (Control c in this.Controls) UpdateColorDark(c);

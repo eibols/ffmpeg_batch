@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,6 +21,8 @@ namespace FFBatch
         public Form9()
         {
             InitializeComponent();
+            pic_wait.Image = Resources.pic_wait_1;
+            pic_w.Image = Resources.pic_warnings;
         }
 
         public Boolean abort_validate = false;
@@ -31,7 +34,7 @@ namespace FFBatch
             {
                 TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
             }));
-            pictureBox1.Visible = false;
+            pic_w.Visible = false;
             lab_err.Visible = false;
             Thread.Sleep(50);
             abort_validate = true;

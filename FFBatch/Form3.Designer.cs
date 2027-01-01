@@ -32,13 +32,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form3));
             this.panel2 = new System.Windows.Forms.GroupBox();
             this.pic_prog_color = new System.Windows.Forms.PictureBox();
-            this.chk_prog_color = new System.Windows.Forms.CheckBox();
-            this.chk_ext_rep = new System.Windows.Forms.CheckBox();
             this.chk_no_overw = new System.Windows.Forms.CheckBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.n_bat_l = new System.Windows.Forms.NumericUpDown();
-            this.chk_bat_level = new System.Windows.Forms.CheckBox();
-            this.chk_battery = new System.Windows.Forms.CheckBox();
+            this.pic_pg1_col = new System.Windows.Forms.PictureBox();
+            this.chk_prog_color = new System.Windows.Forms.CheckBox();
             this.chk_filter_zero = new System.Windows.Forms.CheckBox();
             this.chk_dates = new System.Windows.Forms.CheckBox();
             this.chk_ignore_enc = new System.Windows.Forms.CheckBox();
@@ -47,7 +43,6 @@
             this.btn_browse_play = new System.Windows.Forms.Button();
             this.btn_play_sound = new System.Windows.Forms.Button();
             this.chk_play = new System.Windows.Forms.CheckBox();
-            this.chk_full_info = new System.Windows.Forms.CheckBox();
             this.chk_warn_successful = new System.Windows.Forms.CheckBox();
             this.chk_sleep = new System.Windows.Forms.CheckBox();
             this.txt_suffix = new System.Windows.Forms.TextBox();
@@ -55,27 +50,28 @@
             this.check_open_output = new System.Windows.Forms.CheckBox();
             this.check_recreate = new System.Windows.Forms.CheckBox();
             this.chk_suffix = new System.Windows.Forms.CheckBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.n_bat_l = new System.Windows.Forms.NumericUpDown();
+            this.chk_bat_level = new System.Windows.Forms.CheckBox();
+            this.chk_battery = new System.Windows.Forms.CheckBox();
+            this.chk_ext_rep = new System.Windows.Forms.CheckBox();
+            this.chk_full_info = new System.Windows.Forms.CheckBox();
             this.chk_keep_logs = new System.Windows.Forms.CheckBox();
             this.chk_no_logs = new System.Windows.Forms.CheckBox();
-            this.btn_save = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.chk_autor = new System.Windows.Forms.Button();
             this.label5 = new System.Windows.Forms.Label();
             this.n_delay = new System.Windows.Forms.NumericUpDown();
             this.chk_run_st = new System.Windows.Forms.CheckBox();
-            this.pic_auto_en = new System.Windows.Forms.PictureBox();
-            this.pic_auto_dis = new System.Windows.Forms.PictureBox();
             this.chk_auto_multi = new System.Windows.Forms.CheckBox();
             this.chk_auto_start = new System.Windows.Forms.CheckBox();
             this.txt_format = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
-            this.btn_cancel = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.n_sunrise = new System.Windows.Forms.DateTimePicker();
             this.chk_resize = new System.Windows.Forms.CheckBox();
-            this.chk_visuals = new System.Windows.Forms.CheckBox();
             this.chk_thumb_big = new System.Windows.Forms.CheckBox();
             this.chk_dark_win = new System.Windows.Forms.CheckBox();
             this.n_sunset = new System.Windows.Forms.DateTimePicker();
@@ -95,34 +91,24 @@
             this.chk_subf = new System.Windows.Forms.CheckBox();
             this.chk_sort = new System.Windows.Forms.CheckBox();
             this.chk_auto_updates = new System.Windows.Forms.CheckBox();
-            this.img_edit = new System.Windows.Forms.ImageList(this.components);
-            this.btn_defaults = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.chk_cache_dialog = new System.Windows.Forms.CheckBox();
             this.chk_never_cache = new System.Windows.Forms.CheckBox();
             this.pic_net_set = new System.Windows.Forms.PictureBox();
-            this.btn_reset = new System.Windows.Forms.Button();
-            this.btn_edit_presets_n = new System.Windows.Forms.Button();
-            this.browse_sound = new System.Windows.Forms.OpenFileDialog();
-            this.img_play = new System.Windows.Forms.ImageList(this.components);
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.btn_add_ex = new System.Windows.Forms.Button();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.chk_delete_one = new System.Windows.Forms.CheckBox();
             this.chk_delete_def = new System.Windows.Forms.CheckBox();
             this.pic_trash_set = new System.Windows.Forms.PictureBox();
-            this.pic_night = new System.Windows.Forms.PictureBox();
-            this.btn_dark = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
             this.lbl_ff_ver = new System.Windows.Forms.Label();
-            this.btn_update = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.lbl_ff_latest = new System.Windows.Forms.Label();
-            this.pic_ver = new System.Windows.Forms.PictureBox();
-            this.pic_ff_ok = new System.Windows.Forms.PictureBox();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.pic_ff_ok = new System.Windows.Forms.PictureBox();
+            this.pic_ver = new System.Windows.Forms.PictureBox();
             this.pic_info2 = new System.Windows.Forms.PictureBox();
             this.button2 = new System.Windows.Forms.Button();
+            this.btn_update = new System.Windows.Forms.Button();
             this.groupBox6 = new System.Windows.Forms.GroupBox();
             this.btn_excl = new System.Windows.Forms.Button();
             this.chk_w_subs = new System.Windows.Forms.CheckBox();
@@ -133,41 +119,43 @@
             this.txt_monitor = new System.Windows.Forms.TextBox();
             this.btn_br_mon = new System.Windows.Forms.Button();
             this.chk_monitor = new System.Windows.Forms.CheckBox();
-            this.prog_color_pick = new System.Windows.Forms.ColorDialog();
+            this.btn_cancel = new System.Windows.Forms.Button();
+            this.btn_online_pr = new System.Windows.Forms.Button();
+            this.btn_dark = new System.Windows.Forms.Button();
+            this.pic_night = new System.Windows.Forms.PictureBox();
+            this.btn_add_ex = new System.Windows.Forms.Button();
+            this.btn_edit_presets_n = new System.Windows.Forms.Button();
+            this.btn_reset = new System.Windows.Forms.Button();
+            this.btn_defaults = new System.Windows.Forms.Button();
+            this.btn_save = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_prog_color)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_pg1_col)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.n_bat_l)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.n_delay)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_auto_en)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_auto_dis)).BeginInit();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_earth)).BeginInit();
             this.groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_net_set)).BeginInit();
             this.groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_trash_set)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_night)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_ver)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_ff_ok)).BeginInit();
             this.groupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_ff_ok)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_ver)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pic_info2)).BeginInit();
             this.groupBox6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_mon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.n_monitor)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_night)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
             // 
-            resources.ApplyResources(this.panel2, "panel2");
             this.panel2.Controls.Add(this.pic_prog_color);
-            this.panel2.Controls.Add(this.chk_prog_color);
-            this.panel2.Controls.Add(this.chk_ext_rep);
             this.panel2.Controls.Add(this.chk_no_overw);
-            this.panel2.Controls.Add(this.label8);
-            this.panel2.Controls.Add(this.n_bat_l);
-            this.panel2.Controls.Add(this.chk_bat_level);
-            this.panel2.Controls.Add(this.chk_battery);
+            this.panel2.Controls.Add(this.pic_pg1_col);
+            this.panel2.Controls.Add(this.chk_prog_color);
             this.panel2.Controls.Add(this.chk_filter_zero);
             this.panel2.Controls.Add(this.chk_dates);
             this.panel2.Controls.Add(this.chk_ignore_enc);
@@ -176,7 +164,6 @@
             this.panel2.Controls.Add(this.btn_browse_play);
             this.panel2.Controls.Add(this.btn_play_sound);
             this.panel2.Controls.Add(this.chk_play);
-            this.panel2.Controls.Add(this.chk_full_info);
             this.panel2.Controls.Add(this.chk_warn_successful);
             this.panel2.Controls.Add(this.chk_sleep);
             this.panel2.Controls.Add(this.txt_suffix);
@@ -184,17 +171,34 @@
             this.panel2.Controls.Add(this.check_open_output);
             this.panel2.Controls.Add(this.check_recreate);
             this.panel2.Controls.Add(this.chk_suffix);
+            resources.ApplyResources(this.panel2, "panel2");
             this.panel2.Name = "panel2";
             this.panel2.TabStop = false;
             // 
             // pic_prog_color
             // 
-            resources.ApplyResources(this.pic_prog_color, "pic_prog_color");
             this.pic_prog_color.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pic_prog_color.Cursor = System.Windows.Forms.Cursors.Arrow;
+            resources.ApplyResources(this.pic_prog_color, "pic_prog_color");
             this.pic_prog_color.Name = "pic_prog_color";
             this.pic_prog_color.TabStop = false;
-            this.pic_prog_color.Click += new System.EventHandler(this.pic_prog_color_Click);
+            this.pic_prog_color.MouseClick += new System.Windows.Forms.MouseEventHandler(this.pic_prog_color_MouseClick);
+            // 
+            // chk_no_overw
+            // 
+            resources.ApplyResources(this.chk_no_overw, "chk_no_overw");
+            this.chk_no_overw.Name = "chk_no_overw";
+            this.chk_no_overw.UseVisualStyleBackColor = true;
+            this.chk_no_overw.CheckedChanged += new System.EventHandler(this.chk_no_overw_CheckedChanged);
+            // 
+            // pic_pg1_col
+            // 
+            this.pic_pg1_col.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pic_pg1_col.Cursor = System.Windows.Forms.Cursors.Arrow;
+            resources.ApplyResources(this.pic_pg1_col, "pic_pg1_col");
+            this.pic_pg1_col.Name = "pic_pg1_col";
+            this.pic_pg1_col.TabStop = false;
+            this.pic_pg1_col.MouseClick += new System.Windows.Forms.MouseEventHandler(this.pic_pg1_col_MouseClick);
             // 
             // chk_prog_color
             // 
@@ -204,21 +208,115 @@
             this.chk_prog_color.CheckedChanged += new System.EventHandler(this.chk_prog_color_CheckedChanged);
             this.chk_prog_color.Click += new System.EventHandler(this.chk_prog_color_Click);
             // 
-            // chk_ext_rep
+            // chk_filter_zero
             // 
-            resources.ApplyResources(this.chk_ext_rep, "chk_ext_rep");
-            this.chk_ext_rep.Checked = true;
-            this.chk_ext_rep.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_ext_rep.Name = "chk_ext_rep";
-            this.chk_ext_rep.UseVisualStyleBackColor = true;
-            this.chk_ext_rep.CheckedChanged += new System.EventHandler(this.chk_ext_rep_CheckedChanged);
+            resources.ApplyResources(this.chk_filter_zero, "chk_filter_zero");
+            this.chk_filter_zero.Name = "chk_filter_zero";
+            this.chk_filter_zero.UseVisualStyleBackColor = true;
             // 
-            // chk_no_overw
+            // chk_dates
             // 
-            resources.ApplyResources(this.chk_no_overw, "chk_no_overw");
-            this.chk_no_overw.Name = "chk_no_overw";
-            this.chk_no_overw.UseVisualStyleBackColor = true;
-            this.chk_no_overw.CheckedChanged += new System.EventHandler(this.chk_no_overw_CheckedChanged);
+            resources.ApplyResources(this.chk_dates, "chk_dates");
+            this.chk_dates.Name = "chk_dates";
+            this.chk_dates.UseVisualStyleBackColor = true;
+            this.chk_dates.CheckedChanged += new System.EventHandler(this.ckk_dates_CheckedChanged);
+            // 
+            // chk_ignore_enc
+            // 
+            resources.ApplyResources(this.chk_ignore_enc, "chk_ignore_enc");
+            this.chk_ignore_enc.Name = "chk_ignore_enc";
+            this.chk_ignore_enc.UseVisualStyleBackColor = true;
+            this.chk_ignore_enc.CheckedChanged += new System.EventHandler(this.chk_ignore_enc_CheckedChanged);
+            // 
+            // chk_non0
+            // 
+            resources.ApplyResources(this.chk_non0, "chk_non0");
+            this.chk_non0.Name = "chk_non0";
+            this.chk_non0.UseVisualStyleBackColor = true;
+            this.chk_non0.CheckedChanged += new System.EventHandler(this.chk_non0_CheckedChanged);
+            // 
+            // btn_stop_play
+            // 
+            this.btn_stop_play.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
+            this.btn_stop_play.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_stop_play, "btn_stop_play");
+            this.btn_stop_play.Name = "btn_stop_play";
+            this.btn_stop_play.UseVisualStyleBackColor = true;
+            this.btn_stop_play.Click += new System.EventHandler(this.btn_stop_play_Click);
+            // 
+            // btn_browse_play
+            // 
+            resources.ApplyResources(this.btn_browse_play, "btn_browse_play");
+            this.btn_browse_play.FlatAppearance.BorderSize = 0;
+            this.btn_browse_play.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btn_browse_play.Name = "btn_browse_play";
+            this.btn_browse_play.UseVisualStyleBackColor = true;
+            this.btn_browse_play.Click += new System.EventHandler(this.btn_browse_play_Click);
+            // 
+            // btn_play_sound
+            // 
+            resources.ApplyResources(this.btn_play_sound, "btn_play_sound");
+            this.btn_play_sound.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
+            this.btn_play_sound.FlatAppearance.BorderSize = 0;
+            this.btn_play_sound.Name = "btn_play_sound";
+            this.btn_play_sound.UseVisualStyleBackColor = true;
+            this.btn_play_sound.Click += new System.EventHandler(this.btn_play_sound_Click);
+            // 
+            // chk_play
+            // 
+            resources.ApplyResources(this.chk_play, "chk_play");
+            this.chk_play.Name = "chk_play";
+            this.chk_play.UseVisualStyleBackColor = true;
+            this.chk_play.CheckedChanged += new System.EventHandler(this.chk_play_CheckedChanged);
+            // 
+            // chk_warn_successful
+            // 
+            resources.ApplyResources(this.chk_warn_successful, "chk_warn_successful");
+            this.chk_warn_successful.Name = "chk_warn_successful";
+            this.chk_warn_successful.UseVisualStyleBackColor = true;
+            this.chk_warn_successful.CheckedChanged += new System.EventHandler(this.chk_warn_successful_CheckedChanged);
+            // 
+            // chk_sleep
+            // 
+            resources.ApplyResources(this.chk_sleep, "chk_sleep");
+            this.chk_sleep.Name = "chk_sleep";
+            this.chk_sleep.UseVisualStyleBackColor = true;
+            this.chk_sleep.CheckedChanged += new System.EventHandler(this.chk_sleep_CheckedChanged);
+            // 
+            // txt_suffix
+            // 
+            this.txt_suffix.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            resources.ApplyResources(this.txt_suffix, "txt_suffix");
+            this.txt_suffix.Name = "txt_suffix";
+            this.txt_suffix.TextChanged += new System.EventHandler(this.txt_suffix_TextChanged);
+            // 
+            // chk_try
+            // 
+            resources.ApplyResources(this.chk_try, "chk_try");
+            this.chk_try.Name = "chk_try";
+            this.chk_try.UseVisualStyleBackColor = true;
+            this.chk_try.CheckedChanged += new System.EventHandler(this.chk_try_CheckedChanged);
+            // 
+            // check_open_output
+            // 
+            resources.ApplyResources(this.check_open_output, "check_open_output");
+            this.check_open_output.Name = "check_open_output";
+            this.check_open_output.UseVisualStyleBackColor = true;
+            this.check_open_output.CheckedChanged += new System.EventHandler(this.check_open_output_CheckedChanged);
+            // 
+            // check_recreate
+            // 
+            resources.ApplyResources(this.check_recreate, "check_recreate");
+            this.check_recreate.Name = "check_recreate";
+            this.check_recreate.UseVisualStyleBackColor = true;
+            this.check_recreate.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
+            // 
+            // chk_suffix
+            // 
+            resources.ApplyResources(this.chk_suffix, "chk_suffix");
+            this.chk_suffix.Name = "chk_suffix";
+            this.chk_suffix.UseVisualStyleBackColor = true;
+            this.chk_suffix.CheckedChanged += new System.EventHandler(this.chk_suffix_CheckedChanged);
             // 
             // label8
             // 
@@ -259,66 +357,14 @@
             this.chk_battery.UseVisualStyleBackColor = true;
             this.chk_battery.CheckedChanged += new System.EventHandler(this.chk_battery_CheckedChanged);
             // 
-            // chk_filter_zero
+            // chk_ext_rep
             // 
-            resources.ApplyResources(this.chk_filter_zero, "chk_filter_zero");
-            this.chk_filter_zero.Name = "chk_filter_zero";
-            this.chk_filter_zero.UseVisualStyleBackColor = true;
-            // 
-            // chk_dates
-            // 
-            resources.ApplyResources(this.chk_dates, "chk_dates");
-            this.chk_dates.Name = "chk_dates";
-            this.chk_dates.UseVisualStyleBackColor = true;
-            this.chk_dates.CheckedChanged += new System.EventHandler(this.ckk_dates_CheckedChanged);
-            // 
-            // chk_ignore_enc
-            // 
-            resources.ApplyResources(this.chk_ignore_enc, "chk_ignore_enc");
-            this.chk_ignore_enc.Name = "chk_ignore_enc";
-            this.chk_ignore_enc.UseVisualStyleBackColor = true;
-            this.chk_ignore_enc.CheckedChanged += new System.EventHandler(this.chk_ignore_enc_CheckedChanged);
-            // 
-            // chk_non0
-            // 
-            resources.ApplyResources(this.chk_non0, "chk_non0");
-            this.chk_non0.Name = "chk_non0";
-            this.chk_non0.UseVisualStyleBackColor = true;
-            this.chk_non0.CheckedChanged += new System.EventHandler(this.chk_non0_CheckedChanged);
-            // 
-            // btn_stop_play
-            // 
-            resources.ApplyResources(this.btn_stop_play, "btn_stop_play");
-            this.btn_stop_play.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
-            this.btn_stop_play.FlatAppearance.BorderSize = 0;
-            this.btn_stop_play.Name = "btn_stop_play";
-            this.btn_stop_play.UseVisualStyleBackColor = true;
-            this.btn_stop_play.Click += new System.EventHandler(this.btn_stop_play_Click);
-            // 
-            // btn_browse_play
-            // 
-            resources.ApplyResources(this.btn_browse_play, "btn_browse_play");
-            this.btn_browse_play.FlatAppearance.BorderSize = 0;
-            this.btn_browse_play.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btn_browse_play.Name = "btn_browse_play";
-            this.btn_browse_play.UseVisualStyleBackColor = true;
-            this.btn_browse_play.Click += new System.EventHandler(this.btn_browse_play_Click);
-            // 
-            // btn_play_sound
-            // 
-            resources.ApplyResources(this.btn_play_sound, "btn_play_sound");
-            this.btn_play_sound.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
-            this.btn_play_sound.FlatAppearance.BorderSize = 0;
-            this.btn_play_sound.Name = "btn_play_sound";
-            this.btn_play_sound.UseVisualStyleBackColor = true;
-            this.btn_play_sound.Click += new System.EventHandler(this.btn_play_sound_Click);
-            // 
-            // chk_play
-            // 
-            resources.ApplyResources(this.chk_play, "chk_play");
-            this.chk_play.Name = "chk_play";
-            this.chk_play.UseVisualStyleBackColor = true;
-            this.chk_play.CheckedChanged += new System.EventHandler(this.chk_play_CheckedChanged);
+            resources.ApplyResources(this.chk_ext_rep, "chk_ext_rep");
+            this.chk_ext_rep.Checked = true;
+            this.chk_ext_rep.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_ext_rep.Name = "chk_ext_rep";
+            this.chk_ext_rep.UseVisualStyleBackColor = true;
+            this.chk_ext_rep.CheckedChanged += new System.EventHandler(this.chk_ext_rep_CheckedChanged);
             // 
             // chk_full_info
             // 
@@ -326,55 +372,6 @@
             this.chk_full_info.Name = "chk_full_info";
             this.chk_full_info.UseVisualStyleBackColor = true;
             this.chk_full_info.CheckedChanged += new System.EventHandler(this.chk_full_info_CheckedChanged);
-            // 
-            // chk_warn_successful
-            // 
-            resources.ApplyResources(this.chk_warn_successful, "chk_warn_successful");
-            this.chk_warn_successful.Name = "chk_warn_successful";
-            this.chk_warn_successful.UseVisualStyleBackColor = true;
-            this.chk_warn_successful.CheckedChanged += new System.EventHandler(this.chk_warn_successful_CheckedChanged);
-            // 
-            // chk_sleep
-            // 
-            resources.ApplyResources(this.chk_sleep, "chk_sleep");
-            this.chk_sleep.Name = "chk_sleep";
-            this.chk_sleep.UseVisualStyleBackColor = true;
-            this.chk_sleep.CheckedChanged += new System.EventHandler(this.chk_sleep_CheckedChanged);
-            // 
-            // txt_suffix
-            // 
-            resources.ApplyResources(this.txt_suffix, "txt_suffix");
-            this.txt_suffix.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.txt_suffix.Name = "txt_suffix";
-            this.txt_suffix.TextChanged += new System.EventHandler(this.txt_suffix_TextChanged);
-            // 
-            // chk_try
-            // 
-            resources.ApplyResources(this.chk_try, "chk_try");
-            this.chk_try.Name = "chk_try";
-            this.chk_try.UseVisualStyleBackColor = true;
-            this.chk_try.CheckedChanged += new System.EventHandler(this.chk_try_CheckedChanged);
-            // 
-            // check_open_output
-            // 
-            resources.ApplyResources(this.check_open_output, "check_open_output");
-            this.check_open_output.Name = "check_open_output";
-            this.check_open_output.UseVisualStyleBackColor = true;
-            this.check_open_output.CheckedChanged += new System.EventHandler(this.check_open_output_CheckedChanged);
-            // 
-            // check_recreate
-            // 
-            resources.ApplyResources(this.check_recreate, "check_recreate");
-            this.check_recreate.Name = "check_recreate";
-            this.check_recreate.UseVisualStyleBackColor = true;
-            this.check_recreate.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
-            // 
-            // chk_suffix
-            // 
-            resources.ApplyResources(this.chk_suffix, "chk_suffix");
-            this.chk_suffix.Name = "chk_suffix";
-            this.chk_suffix.UseVisualStyleBackColor = true;
-            this.chk_suffix.CheckedChanged += new System.EventHandler(this.chk_suffix_CheckedChanged);
             // 
             // chk_keep_logs
             // 
@@ -391,38 +388,28 @@
             this.chk_no_logs.UseVisualStyleBackColor = true;
             this.chk_no_logs.CheckedChanged += new System.EventHandler(this.chk_no_logs_CheckedChanged);
             // 
-            // btn_save
-            // 
-            resources.ApplyResources(this.btn_save, "btn_save");
-            this.btn_save.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.btn_save.FlatAppearance.BorderSize = 0;
-            this.btn_save.Name = "btn_save";
-            this.btn_save.UseVisualStyleBackColor = false;
-            this.btn_save.Click += new System.EventHandler(this.btn_save_Click);
-            // 
             // groupBox1
             // 
-            resources.ApplyResources(this.groupBox1, "groupBox1");
             this.groupBox1.Controls.Add(this.chk_autor);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.n_delay);
             this.groupBox1.Controls.Add(this.chk_run_st);
-            this.groupBox1.Controls.Add(this.pic_auto_en);
-            this.groupBox1.Controls.Add(this.pic_auto_dis);
             this.groupBox1.Controls.Add(this.chk_auto_multi);
             this.groupBox1.Controls.Add(this.chk_auto_start);
             this.groupBox1.Controls.Add(this.txt_format);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.textBox1);
+            resources.ApplyResources(this.groupBox1, "groupBox1");
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.TabStop = false;
             // 
             // chk_autor
             // 
-            resources.ApplyResources(this.chk_autor, "chk_autor");
             this.chk_autor.FlatAppearance.BorderSize = 0;
             this.chk_autor.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.chk_autor, "chk_autor");
+            this.chk_autor.Image = global::FFBatch.Properties.Resources.pic_auto_dis;
             this.chk_autor.Name = "chk_autor";
             this.chk_autor.UseVisualStyleBackColor = true;
             this.chk_autor.Click += new System.EventHandler(this.chk_autor_Click);
@@ -450,18 +437,6 @@
             this.chk_run_st.UseVisualStyleBackColor = true;
             this.chk_run_st.CheckedChanged += new System.EventHandler(this.chk_run_st_CheckedChanged);
             this.chk_run_st.Click += new System.EventHandler(this.chk_run_st_Click);
-            // 
-            // pic_auto_en
-            // 
-            resources.ApplyResources(this.pic_auto_en, "pic_auto_en");
-            this.pic_auto_en.Name = "pic_auto_en";
-            this.pic_auto_en.TabStop = false;
-            // 
-            // pic_auto_dis
-            // 
-            resources.ApplyResources(this.pic_auto_dis, "pic_auto_dis");
-            this.pic_auto_dis.Name = "pic_auto_dis";
-            this.pic_auto_dis.TabStop = false;
             // 
             // chk_auto_multi
             // 
@@ -499,28 +474,19 @@
             this.textBox1.Name = "textBox1";
             this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // btn_cancel
-            // 
-            resources.ApplyResources(this.btn_cancel, "btn_cancel");
-            this.btn_cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btn_cancel.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
-            this.btn_cancel.FlatAppearance.BorderSize = 0;
-            this.btn_cancel.Name = "btn_cancel";
-            this.btn_cancel.UseVisualStyleBackColor = true;
-            this.btn_cancel.Click += new System.EventHandler(this.btn_cancel_Click);
-            // 
             // groupBox2
             // 
-            resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.Controls.Add(this.chk_keep_logs);
             this.groupBox2.Controls.Add(this.n_sunrise);
+            this.groupBox2.Controls.Add(this.label8);
             this.groupBox2.Controls.Add(this.chk_resize);
-            this.groupBox2.Controls.Add(this.chk_visuals);
+            this.groupBox2.Controls.Add(this.chk_ext_rep);
             this.groupBox2.Controls.Add(this.chk_thumb_big);
             this.groupBox2.Controls.Add(this.chk_dark_win);
             this.groupBox2.Controls.Add(this.n_sunset);
             this.groupBox2.Controls.Add(this.label7);
             this.groupBox2.Controls.Add(this.label6);
+            this.groupBox2.Controls.Add(this.n_bat_l);
             this.groupBox2.Controls.Add(this.chk_dark);
             this.groupBox2.Controls.Add(this.chk_quick_q);
             this.groupBox2.Controls.Add(this.chk_ctrl_p);
@@ -528,14 +494,18 @@
             this.groupBox2.Controls.Add(this.pic_earth);
             this.groupBox2.Controls.Add(this.combo_lang);
             this.groupBox2.Controls.Add(this.label3);
+            this.groupBox2.Controls.Add(this.chk_bat_level);
             this.groupBox2.Controls.Add(this.chk_w_position);
+            this.groupBox2.Controls.Add(this.chk_full_info);
             this.groupBox2.Controls.Add(this.chk_remember_tab);
             this.groupBox2.Controls.Add(this.chk_verbose_log);
             this.groupBox2.Controls.Add(this.chk_console_params);
+            this.groupBox2.Controls.Add(this.chk_battery);
             this.groupBox2.Controls.Add(this.chk_subf);
             this.groupBox2.Controls.Add(this.chk_no_logs);
             this.groupBox2.Controls.Add(this.chk_sort);
             this.groupBox2.Controls.Add(this.chk_auto_updates);
+            resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.TabStop = false;
             // 
@@ -551,15 +521,6 @@
             resources.ApplyResources(this.chk_resize, "chk_resize");
             this.chk_resize.Name = "chk_resize";
             this.chk_resize.UseVisualStyleBackColor = true;
-            // 
-            // chk_visuals
-            // 
-            resources.ApplyResources(this.chk_visuals, "chk_visuals");
-            this.chk_visuals.Checked = true;
-            this.chk_visuals.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_visuals.Name = "chk_visuals";
-            this.chk_visuals.UseVisualStyleBackColor = true;
-            this.chk_visuals.Click += new System.EventHandler(this.chk_visuals_Click);
             // 
             // chk_thumb_big
             // 
@@ -629,7 +590,6 @@
             // 
             // combo_lang
             // 
-            resources.ApplyResources(this.combo_lang, "combo_lang");
             this.combo_lang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.combo_lang.FormattingEnabled = true;
             this.combo_lang.Items.AddRange(new object[] {
@@ -642,6 +602,7 @@
             resources.GetString("combo_lang.Items6"),
             resources.GetString("combo_lang.Items7"),
             resources.GetString("combo_lang.Items8")});
+            resources.ApplyResources(this.combo_lang, "combo_lang");
             this.combo_lang.Name = "combo_lang";
             this.combo_lang.SelectedIndexChanged += new System.EventHandler(this.combo_lang_SelectedIndexChanged);
             // 
@@ -704,29 +665,12 @@
             this.chk_auto_updates.UseVisualStyleBackColor = true;
             this.chk_auto_updates.CheckedChanged += new System.EventHandler(this.chk_auto_updates_CheckedChanged);
             // 
-            // img_edit
-            // 
-            this.img_edit.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("img_edit.ImageStream")));
-            this.img_edit.TransparentColor = System.Drawing.Color.Transparent;
-            this.img_edit.Images.SetKeyName(0, "Save-icon_39.png");
-            this.img_edit.Images.SetKeyName(1, "backup.png");
-            this.img_edit.Images.SetKeyName(2, "exit_32.png");
-            // 
-            // btn_defaults
-            // 
-            resources.ApplyResources(this.btn_defaults, "btn_defaults");
-            this.btn_defaults.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
-            this.btn_defaults.FlatAppearance.BorderSize = 0;
-            this.btn_defaults.Name = "btn_defaults";
-            this.btn_defaults.UseVisualStyleBackColor = true;
-            this.btn_defaults.Click += new System.EventHandler(this.btn_defaults_Click);
-            // 
             // groupBox3
             // 
-            resources.ApplyResources(this.groupBox3, "groupBox3");
             this.groupBox3.Controls.Add(this.chk_cache_dialog);
             this.groupBox3.Controls.Add(this.chk_never_cache);
             this.groupBox3.Controls.Add(this.pic_net_set);
+            resources.ApplyResources(this.groupBox3, "groupBox3");
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.TabStop = false;
             // 
@@ -751,55 +695,17 @@
             this.pic_net_set.Name = "pic_net_set";
             this.pic_net_set.TabStop = false;
             // 
-            // btn_reset
-            // 
-            resources.ApplyResources(this.btn_reset, "btn_reset");
-            this.btn_reset.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
-            this.btn_reset.FlatAppearance.BorderSize = 0;
-            this.btn_reset.Name = "btn_reset";
-            this.btn_reset.UseVisualStyleBackColor = true;
-            this.btn_reset.Click += new System.EventHandler(this.btn_reset_Click);
-            // 
-            // btn_edit_presets_n
-            // 
-            resources.ApplyResources(this.btn_edit_presets_n, "btn_edit_presets_n");
-            this.btn_edit_presets_n.FlatAppearance.BorderSize = 0;
-            this.btn_edit_presets_n.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btn_edit_presets_n.Name = "btn_edit_presets_n";
-            this.btn_edit_presets_n.UseVisualStyleBackColor = true;
-            this.btn_edit_presets_n.Click += new System.EventHandler(this.btn_edit_presets_n_Click);
-            // 
-            // browse_sound
-            // 
-            resources.ApplyResources(this.browse_sound, "browse_sound");
-            // 
-            // img_play
-            // 
-            this.img_play.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("img_play.ImageStream")));
-            this.img_play.TransparentColor = System.Drawing.Color.Transparent;
-            this.img_play.Images.SetKeyName(0, "play_green_20.png");
-            this.img_play.Images.SetKeyName(1, "Stop_20.png");
-            // 
             // timer1
             // 
             this.timer1.Interval = 8000;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
-            // btn_add_ex
-            // 
-            resources.ApplyResources(this.btn_add_ex, "btn_add_ex");
-            this.btn_add_ex.FlatAppearance.BorderSize = 0;
-            this.btn_add_ex.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btn_add_ex.Name = "btn_add_ex";
-            this.btn_add_ex.UseVisualStyleBackColor = true;
-            this.btn_add_ex.Click += new System.EventHandler(this.btn_add_ex_Click);
-            // 
             // groupBox5
             // 
-            resources.ApplyResources(this.groupBox5, "groupBox5");
             this.groupBox5.Controls.Add(this.chk_delete_one);
             this.groupBox5.Controls.Add(this.chk_delete_def);
             this.groupBox5.Controls.Add(this.pic_trash_set);
+            resources.ApplyResources(this.groupBox5, "groupBox5");
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.TabStop = false;
             // 
@@ -825,45 +731,12 @@
             this.pic_trash_set.Name = "pic_trash_set";
             this.pic_trash_set.TabStop = false;
             // 
-            // pic_night
-            // 
-            resources.ApplyResources(this.pic_night, "pic_night");
-            this.pic_night.Name = "pic_night";
-            this.pic_night.TabStop = false;
-            // 
-            // btn_dark
-            // 
-            resources.ApplyResources(this.btn_dark, "btn_dark");
-            this.btn_dark.FlatAppearance.BorderSize = 0;
-            this.btn_dark.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btn_dark.Name = "btn_dark";
-            this.btn_dark.UseVisualStyleBackColor = true;
-            this.btn_dark.Click += new System.EventHandler(this.btn_dark_Click);
-            // 
-            // button1
-            // 
-            resources.ApplyResources(this.button1, "button1");
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.button1.Name = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
             // lbl_ff_ver
             // 
-            resources.ApplyResources(this.lbl_ff_ver, "lbl_ff_ver");
             this.lbl_ff_ver.Cursor = System.Windows.Forms.Cursors.Hand;
+            resources.ApplyResources(this.lbl_ff_ver, "lbl_ff_ver");
             this.lbl_ff_ver.Name = "lbl_ff_ver";
             this.lbl_ff_ver.Click += new System.EventHandler(this.lbl_ff_ver_Click);
-            // 
-            // btn_update
-            // 
-            resources.ApplyResources(this.btn_update, "btn_update");
-            this.btn_update.FlatAppearance.BorderSize = 0;
-            this.btn_update.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btn_update.Name = "btn_update";
-            this.btn_update.UseVisualStyleBackColor = true;
-            this.btn_update.Click += new System.EventHandler(this.btn_update_Click);
             // 
             // label4
             // 
@@ -875,23 +748,8 @@
             resources.ApplyResources(this.lbl_ff_latest, "lbl_ff_latest");
             this.lbl_ff_latest.Name = "lbl_ff_latest";
             // 
-            // pic_ver
-            // 
-            resources.ApplyResources(this.pic_ver, "pic_ver");
-            this.pic_ver.Name = "pic_ver";
-            this.pic_ver.TabStop = false;
-            this.pic_ver.Click += new System.EventHandler(this.pic_ver_Click);
-            // 
-            // pic_ff_ok
-            // 
-            resources.ApplyResources(this.pic_ff_ok, "pic_ff_ok");
-            this.pic_ff_ok.Name = "pic_ff_ok";
-            this.pic_ff_ok.TabStop = false;
-            this.pic_ff_ok.Click += new System.EventHandler(this.pic_ff_ok_Click);
-            // 
             // groupBox4
             // 
-            resources.ApplyResources(this.groupBox4, "groupBox4");
             this.groupBox4.Controls.Add(this.pic_ff_ok);
             this.groupBox4.Controls.Add(this.pic_ver);
             this.groupBox4.Controls.Add(this.pic_info2);
@@ -900,29 +758,52 @@
             this.groupBox4.Controls.Add(this.label4);
             this.groupBox4.Controls.Add(this.btn_update);
             this.groupBox4.Controls.Add(this.lbl_ff_ver);
+            resources.ApplyResources(this.groupBox4, "groupBox4");
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.TabStop = false;
             // 
+            // pic_ff_ok
+            // 
+            resources.ApplyResources(this.pic_ff_ok, "pic_ff_ok");
+            this.pic_ff_ok.Name = "pic_ff_ok";
+            this.pic_ff_ok.TabStop = false;
+            this.pic_ff_ok.Click += new System.EventHandler(this.pic_ff_ok_Click);
+            // 
+            // pic_ver
+            // 
+            resources.ApplyResources(this.pic_ver, "pic_ver");
+            this.pic_ver.Name = "pic_ver";
+            this.pic_ver.TabStop = false;
+            this.pic_ver.Click += new System.EventHandler(this.pic_ver_Click);
+            // 
             // pic_info2
             // 
-            resources.ApplyResources(this.pic_info2, "pic_info2");
             this.pic_info2.Cursor = System.Windows.Forms.Cursors.Hand;
+            resources.ApplyResources(this.pic_info2, "pic_info2");
             this.pic_info2.Name = "pic_info2";
             this.pic_info2.TabStop = false;
             this.pic_info2.Click += new System.EventHandler(this.pic_info2_Click);
             // 
             // button2
             // 
-            resources.ApplyResources(this.button2, "button2");
             this.button2.FlatAppearance.BorderSize = 0;
             this.button2.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.button2, "button2");
             this.button2.Name = "button2";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
+            // btn_update
+            // 
+            this.btn_update.FlatAppearance.BorderSize = 0;
+            this.btn_update.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_update, "btn_update");
+            this.btn_update.Name = "btn_update";
+            this.btn_update.UseVisualStyleBackColor = true;
+            this.btn_update.Click += new System.EventHandler(this.btn_update_Click);
+            // 
             // groupBox6
             // 
-            resources.ApplyResources(this.groupBox6, "groupBox6");
             this.groupBox6.Controls.Add(this.btn_excl);
             this.groupBox6.Controls.Add(this.chk_w_subs);
             this.groupBox6.Controls.Add(this.pic_mon);
@@ -932,14 +813,15 @@
             this.groupBox6.Controls.Add(this.txt_monitor);
             this.groupBox6.Controls.Add(this.btn_br_mon);
             this.groupBox6.Controls.Add(this.chk_monitor);
+            resources.ApplyResources(this.groupBox6, "groupBox6");
             this.groupBox6.Name = "groupBox6";
             this.groupBox6.TabStop = false;
             // 
             // btn_excl
             // 
-            resources.ApplyResources(this.btn_excl, "btn_excl");
             this.btn_excl.FlatAppearance.BorderSize = 0;
             this.btn_excl.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_excl, "btn_excl");
             this.btn_excl.Name = "btn_excl";
             this.btn_excl.UseVisualStyleBackColor = true;
             this.btn_excl.Click += new System.EventHandler(this.btn_excl_Click);
@@ -988,8 +870,8 @@
             // 
             // txt_monitor
             // 
-            resources.ApplyResources(this.txt_monitor, "txt_monitor");
             this.txt_monitor.BackColor = System.Drawing.SystemColors.Window;
+            resources.ApplyResources(this.txt_monitor, "txt_monitor");
             this.txt_monitor.Name = "txt_monitor";
             // 
             // btn_br_mon
@@ -1008,14 +890,93 @@
             this.chk_monitor.UseVisualStyleBackColor = true;
             this.chk_monitor.CheckedChanged += new System.EventHandler(this.checkBox3_CheckedChanged);
             // 
+            // btn_cancel
+            // 
+            this.btn_cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btn_cancel.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
+            this.btn_cancel.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_cancel, "btn_cancel");
+            this.btn_cancel.Name = "btn_cancel";
+            this.btn_cancel.UseVisualStyleBackColor = true;
+            this.btn_cancel.Click += new System.EventHandler(this.btn_cancel_Click);
+            // 
+            // btn_online_pr
+            // 
+            this.btn_online_pr.FlatAppearance.BorderSize = 0;
+            this.btn_online_pr.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_online_pr, "btn_online_pr");
+            this.btn_online_pr.Name = "btn_online_pr";
+            this.btn_online_pr.UseVisualStyleBackColor = true;
+            this.btn_online_pr.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // btn_dark
+            // 
+            this.btn_dark.FlatAppearance.BorderSize = 0;
+            this.btn_dark.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_dark, "btn_dark");
+            this.btn_dark.Name = "btn_dark";
+            this.btn_dark.UseVisualStyleBackColor = true;
+            this.btn_dark.Click += new System.EventHandler(this.btn_dark_Click);
+            // 
+            // pic_night
+            // 
+            resources.ApplyResources(this.pic_night, "pic_night");
+            this.pic_night.Name = "pic_night";
+            this.pic_night.TabStop = false;
+            // 
+            // btn_add_ex
+            // 
+            this.btn_add_ex.FlatAppearance.BorderSize = 0;
+            this.btn_add_ex.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_add_ex, "btn_add_ex");
+            this.btn_add_ex.Name = "btn_add_ex";
+            this.btn_add_ex.UseVisualStyleBackColor = true;
+            this.btn_add_ex.Click += new System.EventHandler(this.btn_add_ex_Click);
+            // 
+            // btn_edit_presets_n
+            // 
+            this.btn_edit_presets_n.FlatAppearance.BorderSize = 0;
+            this.btn_edit_presets_n.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_edit_presets_n, "btn_edit_presets_n");
+            this.btn_edit_presets_n.Name = "btn_edit_presets_n";
+            this.btn_edit_presets_n.UseVisualStyleBackColor = true;
+            this.btn_edit_presets_n.Click += new System.EventHandler(this.btn_edit_presets_n_Click);
+            // 
+            // btn_reset
+            // 
+            this.btn_reset.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
+            this.btn_reset.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_reset, "btn_reset");
+            this.btn_reset.Name = "btn_reset";
+            this.btn_reset.UseVisualStyleBackColor = true;
+            this.btn_reset.Click += new System.EventHandler(this.btn_reset_Click);
+            // 
+            // btn_defaults
+            // 
+            this.btn_defaults.FlatAppearance.BorderColor = System.Drawing.SystemColors.InactiveBorder;
+            this.btn_defaults.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_defaults, "btn_defaults");
+            this.btn_defaults.Name = "btn_defaults";
+            this.btn_defaults.UseVisualStyleBackColor = true;
+            this.btn_defaults.Click += new System.EventHandler(this.btn_defaults_Click);
+            // 
+            // btn_save
+            // 
+            this.btn_save.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.btn_save.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_save, "btn_save");
+            this.btn_save.Name = "btn_save";
+            this.btn_save.UseVisualStyleBackColor = false;
+            this.btn_save.Click += new System.EventHandler(this.btn_save_Click);
+            // 
             // Form3
             // 
-            resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.SystemColors.InactiveBorder;
             this.CancelButton = this.btn_cancel;
+            resources.ApplyResources(this, "$this");
             this.Controls.Add(this.groupBox6);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btn_online_pr);
             this.Controls.Add(this.btn_dark);
             this.Controls.Add(this.pic_night);
             this.Controls.Add(this.btn_add_ex);
@@ -1040,12 +1001,11 @@
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_prog_color)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_pg1_col)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.n_bat_l)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.n_delay)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_auto_en)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_auto_dis)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_earth)).EndInit();
@@ -1055,16 +1015,16 @@
             this.groupBox5.ResumeLayout(false);
             this.groupBox5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_trash_set)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_night)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_ver)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_ff_ok)).EndInit();
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_ff_ok)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_ver)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pic_info2)).EndInit();
             this.groupBox6.ResumeLayout(false);
             this.groupBox6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_mon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.n_monitor)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_night)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1086,7 +1046,6 @@
         private System.Windows.Forms.CheckBox chk_auto_updates;
         private System.Windows.Forms.CheckBox chk_try;
         private System.Windows.Forms.CheckBox chk_sort;
-        private System.Windows.Forms.ImageList img_edit;
         private System.Windows.Forms.CheckBox chk_sleep;
         private System.Windows.Forms.CheckBox chk_subf;
         private System.Windows.Forms.CheckBox chk_warn_successful;
@@ -1101,8 +1060,6 @@
         private System.Windows.Forms.CheckBox chk_play;
         private System.Windows.Forms.Button btn_browse_play;
         private System.Windows.Forms.Button btn_play_sound;
-        private System.Windows.Forms.OpenFileDialog browse_sound;
-        private System.Windows.Forms.ImageList img_play;
         private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Button btn_stop_play;
         private System.Windows.Forms.CheckBox chk_w_position;
@@ -1117,14 +1074,12 @@
         private System.Windows.Forms.CheckBox chk_auto_multi;
         private System.Windows.Forms.CheckBox chk_auto_start;
         private System.Windows.Forms.Button chk_autor;
-        private System.Windows.Forms.PictureBox pic_auto_en;
-        private System.Windows.Forms.PictureBox pic_auto_dis;
         public System.Windows.Forms.CheckBox chk_remember_tab;
         public System.Windows.Forms.CheckBox check_open_output;
         private System.Windows.Forms.Button btn_add_ex;
         private System.Windows.Forms.PictureBox pic_night;
         private System.Windows.Forms.Button btn_dark;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_online_pr;
         private System.Windows.Forms.CheckBox chk_run_st;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.NumericUpDown n_delay;
@@ -1168,12 +1123,11 @@
         public System.Windows.Forms.Button btn_cancel;
         private System.Windows.Forms.PictureBox pic_net_set;
         private System.Windows.Forms.PictureBox pic_trash_set;
-        private System.Windows.Forms.CheckBox chk_visuals;
         public System.Windows.Forms.CheckBox chk_ext_rep;
         public System.Windows.Forms.CheckBox chk_resize;
         private System.Windows.Forms.CheckBox chk_keep_logs;
         public System.Windows.Forms.CheckBox chk_prog_color;
-        private System.Windows.Forms.ColorDialog prog_color_pick;
         public System.Windows.Forms.PictureBox pic_prog_color;
+        public System.Windows.Forms.PictureBox pic_pg1_col;
     }
 }

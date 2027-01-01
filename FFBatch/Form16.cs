@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -133,7 +134,8 @@ namespace FFBatch
             view_logs = false;
             tooltips();
             btn_jobs.Enabled = true;
-            refresh_lang();
+            refresh_lang();            
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = FFBatch.Properties.Strings.mux_jobs;
             dg_pr.Columns[1].HeaderText = FFBatch.Properties.Strings.filename;
             dg_pr.Columns[2].HeaderText = FFBatch.Properties.Strings.ff_params;
@@ -316,6 +318,9 @@ namespace FFBatch
         public Form16()
         {
             InitializeComponent();
+            btn_jobs.Image = Properties.Resources.btn_multi_m;
+            btn_clear_list.Image = Resources.clear_list_png;
+            pic.Image = Resources.Delete_18;
         }
     }
 }

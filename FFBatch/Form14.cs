@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,6 +23,8 @@ namespace FFBatch
         public Form14()
         {
             InitializeComponent();
+            pic_error.Image = Resources.image_6;
+            pic_success.Image = Resources.pic_no_errors;
         }
 
         private void timer1_Tick(object sender, EventArgs e)
@@ -76,6 +79,7 @@ namespace FFBatch
             if (args != String.Empty) txt_args.Text = args;
             else txt_args.Enabled = false;
             refresh_lang();
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = FFBatch.Properties.Strings.run_ext;
             if (Properties.Settings.Default.dark_mode == true)
             {

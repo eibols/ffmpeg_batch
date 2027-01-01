@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,6 +18,8 @@ namespace FFBatch
     {
         public String app_path = "";
         public Boolean cancel = true;
+        private FileDialog open_F = new OpenFileDialog();
+        private FileDialog open_f2 = new OpenFileDialog();
 
         public Form13()
         {
@@ -27,7 +30,10 @@ namespace FFBatch
 
         private void Form13_Load(object sender, EventArgs e)
         {
+            open_F.FileOk += open_F_FileOk;
+            open_f2.FileOk += open_f2_FileOk;
             refresh_lang();
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             if (run_each == true)
             {
                 this.Text = FFBatch.Properties.Strings.runcomm;

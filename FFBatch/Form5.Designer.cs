@@ -286,8 +286,16 @@
             // 
             // pg1
             // 
+            this.pg1.AutoTextColor = true;
+            this.pg1.BackColorBar = System.Drawing.Color.LightGray;
+            this.pg1.BackColorBarEnd = System.Drawing.Color.White;
+            this.pg1.BarColor = System.Drawing.Color.DodgerBlue;
+            this.pg1.BarColorEnd = System.Drawing.Color.RoyalBlue;
+            this.pg1.CustomDrawing = true;
+            this.pg1.GradientEnabled = true;
             resources.ApplyResources(this.pg1, "pg1");
             this.pg1.Name = "pg1";
+            this.pg1.TextColor = System.Drawing.Color.Black;
             // 
             // btn_cancel
             // 

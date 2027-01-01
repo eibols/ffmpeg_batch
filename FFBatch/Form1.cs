@@ -5,14 +5,11 @@ using Shell32;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-//using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Configuration;
 using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
-
-//using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
@@ -25,14 +22,14 @@ using System.Net;
 using System.Reflection;
 using System.Resources;
 using System.Runtime;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-//using System.Runtime.Remoting.Metadata.W3cXsd2001;
-//using System.Security.Cryptography.Pkcs;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 
 namespace FFBatch
@@ -75,6 +72,19 @@ namespace FFBatch
         private static readonly Regex SpeedRx = new Regex(@"speed=\s*(N/A|[\d.]+)x?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private Color progressColor;
         private const int StatusColumn = 5;
+        private const int SuccessIconIndex = 2;
+
+        private static readonly Regex PercentRegex =
+    new Regex(@"(\d+(?:[.,]\d+)?)\s*%", RegexOptions.Compiled);
+
+        private static bool IsComplete(string text)
+        {
+            var m = PercentRegex.Match(text);
+            return m.Success
+                && double.TryParse(m.Groups[1].Value.Replace(',', '.'),
+                                   NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+                && value >= 100;
+        }
 
         private List<KeyValuePair<string, int>> _statusIcons;
 
@@ -83,52 +93,58 @@ namespace FFBatch
         {
             get { return _statusIcons ?? (_statusIcons = BuildStatusIcons()); }
         }
-        private Color GetWindowsAccentColor()
-        {
-            //try
-            //{
-            //    using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
-            //        @"Software\Microsoft\Windows\DWM"))
-            //    {
-            //        int color = (int)key.GetValue("ColorizationColor", 0);
+        //private Color GetWindowsAccentColor()
+        //{
+        //try
+        //{
+        //    using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
+        //        @"Software\Microsoft\Windows\DWM"))
+        //    {
+        //        int color = (int)key.GetValue("ColorizationColor", 0);
 
-            //        return Color.FromArgb(
-            //            (color >> 16) & 255,
-            //            (color >> 8) & 255,
-            //            color & 255);
-            //    }
-            //}
-            //catch
-            //{
-            //    return SystemColors.Highlight;
-            //}
-            return Color.LightGreen;
-        }
+        //        return Color.FromArgb(
+        //            (color >> 16) & 255,
+        //            (color >> 8) & 255,
+        //            color & 255);
+        //    }
+        //}
+        //catch
+        //{
+        //    return SystemColors.Highlight;
+        //}
+        //  return Color.LightGreen;
+        //}
 
+        private FolderBrowserDialog folderBrowserDialog1 = new FolderBrowserDialog();
+        private ImageList img_icons = new ImageList();
+        private ImageList img_streams2 = new ImageList();
+        private ImageList imageList2 = new ImageList();
         private const int MultiplierColumn = 5;   // cambia la columna si no es la 5
         private static readonly string[] SpinnerFrames = { ">", ">>", ">>>" };        
         private int _spinnerFrame;        
 
         // Coincide con: 50x, 60,2x, 60.2x, 50 X  (el texto completo debe ser número + x)
         private static readonly Regex MultiplierRegex =
-            new Regex(@"^\s*\d+([.,]\d+)?\s*x\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+            new Regex(@"^\s*\d+([.,]\d+)?\s*x\s*$", RegexOptions.IgnoreCase | RegexOptions.IgnoreCase);
 
-        String sep_1 = new string('-', 210);
-        Font fuente_list_log = new System.Drawing.Font("Microsoft Sans Serif", 9, FontStyle.Regular);
-        Font fuente2_log = new System.Drawing.Font("Microsoft Sans Serif", 10, FontStyle.Regular);
-        ContextMenu Rtxt_menu_log = new ContextMenu();
-        TextBox titulo_log = new TextBox();
-        Button boton_ok_ff_log = new Button();
-        Button boton_summ_ff_log = new Button();
-        Button boton_min_ff_log = new Button();
-        Button boton_refr_ff_log = new Button();
-        Button boton_br_log = new Button();
-        Button boton_clear_log = new Button();
+        private Boolean redo = true;
+        private Boolean all_sel_multis = false;
+        private String sep_1 = new string('-', 210);
+        private Font fuente_list_log = new System.Drawing.Font("Microsoft Sans Serif", 9, FontStyle.Regular);
+        private Font fuente2_log = new System.Drawing.Font("Microsoft Sans Serif", 10, FontStyle.Regular);
+        private ContextMenu Rtxt_menu_log = new ContextMenu();
+        private TextBox titulo_log = new TextBox();
+        private Button boton_ok_ff_log = new Button();
+        private Button boton_summ_ff_log = new Button();
+        private Button boton_min_ff_log = new Button();
+        private Button boton_refr_ff_log = new Button();
+        private Button boton_br_log = new Button();
+        private Button boton_clear_log = new Button();
 
-        System.Windows.Forms.Timer t1 = new System.Windows.Forms.Timer();
-        List<string> list_lines = new List<string>();
-        Boolean pre_quick_queue = Settings.Default.quick_queue;
-        ListView lstv_dur_bg = new ListView();
+        private System.Windows.Forms.Timer t1 = new System.Windows.Forms.Timer();
+        private List<string> list_lines = new List<string>();
+        private Boolean pre_quick_queue = Settings.Default.quick_queue;
+        private ListView lstv_dur_bg = new ListView();
         private Boolean bluray_drive = false;
         private Boolean down_from_menu = false;
         private String down_menu_selec = String.Empty;
@@ -137,7 +153,7 @@ namespace FFBatch
         private String prev_map = String.Empty;
         public List<int> sel_filter = new List<int>();
         public List<string> ff_ena = new List<string>();
-        Boolean ss_to = false;
+        private Boolean ss_to = false;
         private Double total_prog = 0;
         private List<string[]> list_chaps = new List<string[]>();
         private List<string[]> list_chaps_m = new List<string[]>();
@@ -295,6 +311,7 @@ namespace FFBatch
         private Boolean m3u_running = false;
         private Boolean multi_running = false;
         private Dictionary<string, Process> procs = new Dictionary<string, Process>();
+        private Dictionary<string, String> procs_code = new Dictionary<string, String>();
         private Dictionary<string, Point> points = new Dictionary<string, Point>();
         private Dictionary<string, Size> sizes = new Dictionary<string, Size>();
         private Dictionary<string, PictureBox> m_images = new Dictionary<string, PictureBox>();
@@ -366,7 +383,7 @@ namespace FFBatch
         private Boolean first_concat = true;
         private ListView LB1_kf = new ListView();
 
-        private Form3 form3 = new Form3();
+        //private Form3 form3 = new Form3();
         private Form4 form4 = new Form4();
         private Form22 frm22 = new Form22();
         
@@ -487,79 +504,13 @@ namespace FFBatch
             t1.Start();
         }
 
-        private void post_visuals()
-        {
-            if (Settings.Default.visuals == false && Settings.Default.visuals_all == false && Settings.Default.dark_mode == false)
-            {                
-                foreach (var groupbox in this.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-                }
-
-                foreach (var groupbox in groupBox1.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-
-                    foreach (var chk in groupbox.Controls.OfType<CheckBox>())
-                    {
-                        chk.FlatStyle = FlatStyle.System;
-                    }
-                }
-
-                foreach (var groupbox in groupBox4.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-
-                    foreach (var chk in groupbox.Controls.OfType<CheckBox>())
-                    {
-                        chk.FlatStyle = FlatStyle.System;
-                    }
-                }
-
-                foreach (var groupbox in panel1.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-                    foreach (var chk in groupbox.Controls.OfType<CheckBox>())
-                    {
-                        chk.FlatStyle = FlatStyle.System;
-                    }
-                }
-
-                foreach (var groupbox in panel2.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-                    foreach (var chk in groupbox.Controls.OfType<CheckBox>())
-                    {
-                        chk.FlatStyle = FlatStyle.System;
-                    }
-                }
-
-                foreach (var groupbox in groupBox_m3u.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-                    foreach (var chk in groupbox.Controls.OfType<CheckBox>())
-                    {
-                        chk.FlatStyle = FlatStyle.System;
-                    }
-                }
-                foreach (var groupbox in groupBox4.Controls.OfType<GroupBox>())
-                {
-                    groupbox.FlatStyle = FlatStyle.System;
-                    foreach (var chk in groupbox.Controls.OfType<CheckBox>())
-                    {
-                        chk.FlatStyle = FlatStyle.System;
-                    }
-                }
-            }
-        }
-
         public Form1()
         {
             String app_location = Application.StartupPath;
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;
             else is_portable = false;
-            progressColor = Settings.Default.prog_col;
+            progressColor = Settings.Default.prog_col;            
             //progressColor = GetWindowsAccentColor();
 
             if (is_portable == false)
@@ -590,20 +541,17 @@ namespace FFBatch
                     }
                 } catch { }
             }
-
-            Form6 form_intro = new Form6();
+            
+            Form6 form_intro = new Form6();            
             form_intro.Show();
             form_intro.Refresh();
-
-            if (Properties.Settings.Default.visuals == false && Settings.Default.visuals_all == false)
-            {
-                Application.EnableVisualStyles();            
-            }
-            
+                        
             InitializeComponent();
-            post_visuals();
+                        
             do_dark();
-            
+            pic_title.Image = Resources.Splash_image_2026_ok;
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+
             if (is_portable == true)
             {                              
                 this.Text = "FFmpeg Batch AV Converter Portable";
@@ -673,14 +621,11 @@ namespace FFBatch
                 }
                 else this.WindowState = FormWindowState.Maximized;
             }
-
             lvwColumnSorter3 = new ListViewColumnSorter();
             this.listView3.ListViewItemSorter = lvwColumnSorter3;
             lvwColumnSorter_Full = new ListViewColumnSorter();
             this.listView1.ListViewItemSorter = lvwColumnSorter_Full;
-            WebClient webClient1 = new WebClient();
         }
-
         public static DriveType GetDriveType(string path)
         {
             try
@@ -823,12 +768,9 @@ namespace FFBatch
         private void button1_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            //*.ac3; *.eac3; *.dts;
+            
+            if (ff_exists() == false) return;
+            
             openFileDialog1.Filter = Strings.av + "  |*.mp4; *.mkv; *.ts; *.mxf; *.mp3; *.wav; *.flac; *.ac3; *.eac3; *.dts; *.m4a; *.avi; *.mts; *.flv; *.alac; *.aac; *.mpg; *.mp2; *.mpe; *.ogv; *.webm; *.aiff; *.vob; *.wma; *.wmv; *.mov; *.mka; *.m2ts; *.ac3; *.ogg; *.avs; *.xa|" + Strings.imgs + " (*.jpg; *.png; *.gif) | *.jpg; *.png; *.gif|" + Strings.all_files + " (*.*) | *.*";
 
             if (tabControl1.SelectedIndex == 3)
@@ -1181,9 +1123,7 @@ namespace FFBatch
         }
         private void start_multiple()
         {
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
-            lbl_elapsed.Text = "";
+            String session_start = DateTime.Now.ToString();            
             cancel_queue = false;
             aborted = false;
             notifyIcon1.Visible = true;
@@ -2322,7 +2262,7 @@ namespace FFBatch
                             if (is_portable == true) path = port_path + "ff_batch_portable.log";
 
                             StreamWriter SaveFile = new StreamWriter(path);
-                            SaveFile.WriteLine("FFmpeg log sesion: " + System.DateTime.Now);
+                            SaveFile.WriteLine("FFmpeg " + Strings.log  + ": " + session_start + " - " + System.DateTime.Now);
                             SaveFile.WriteLine(sep_1);
                             foreach (String item in array_err)
                             {
@@ -2623,11 +2563,9 @@ namespace FFBatch
         private void detect_silence()
         {
             //Pg1.Focus();
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            clear_lbls();
+            if (ff_exists() == false) return;
+
 
             String ffm = Path.Combine(Application.StartupPath, "AeroWizard.dll");
             if (!File.Exists(ffm))
@@ -2709,7 +2647,8 @@ namespace FFBatch
 
         private void start_silence()
         {
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
+            clear_lbls();
+            if (ff_exists() == false) return;
             cancel_queue = false;
             notifyIcon1.Visible = true;
             lbl_multip.Text = String.Empty;
@@ -3346,6 +3285,7 @@ namespace FFBatch
             cancel_queue = false;
             notifyIcon1.Visible = true;
             lbl_multip.Text = String.Empty;
+            String session_start = DateTime.Now.ToString();
             //Validated list, start processing
             if ((fade_v_in.Checked == true && num_v_in.Value == 0) || (fade_v_out.Checked == true && num_v_out.Value == 0) || (fade_a_in.Checked == true && num_a_in.Value == 0) || (fade_a_out.Checked == true && num_a_out.Value == 0))
             {
@@ -4610,7 +4550,7 @@ namespace FFBatch
                             if (is_portable == true) path = port_path + "ff_batch_portable.log";
 
                             StreamWriter SaveFile = new StreamWriter(path);
-                            SaveFile.WriteLine("FFmpeg " + Strings.log + ": " + System.DateTime.Now + " (" + Strings.Two_pass_encoding_wizard + ")");
+                            SaveFile.WriteLine("FFmpeg " + Strings.log + ": " + session_start + " - " + System.DateTime.Now + " (" + Strings.Two_pass_encoding_wizard + ")");
                             SaveFile.WriteLine(sep_1);
                             foreach (String item in array_err)
                             {
@@ -5001,6 +4941,7 @@ namespace FFBatch
             //Pg1.Focus();
 
             timer_queue.Enabled = false;
+            Pg1.Style = ProgressBarStyle.Continuous;
 
             if (is_portable == false) this.Text = "FFmpeg Batch AV Converter";
             else this.Text = "FFmpeg Batch AV Converter Portable";
@@ -5051,6 +4992,7 @@ namespace FFBatch
 
             working = false;
             aborted = true;
+            aborted_url = true;
             cancel_queue = true;
             cancelados_paralelos = true;
             btn_abort_all.Enabled = false;
@@ -5231,12 +5173,20 @@ namespace FFBatch
         {
             Pg1.Parent = group_prog;
             Pg1.Value = 0;
-            Pg1.Top = group_prog.Height / 2 - 8;
-            Pg1.Left = lbl_tot_prog.Left + lbl_tot_prog.Width + 2;
+            Pg1.Top = group_prog.Height / 2 - 8;            
+            Pg1.Left = lbl_tot_prog.Left + lbl_tot_prog.Width + 2;            
             Pg1.Width = btn_pause.Left - btn_pause.Width - 3 - lbl_tot_prog.Left - lbl_tot_prog.Width;
             Pg1.Height = 21;
             Pg1.Value = 0;
             Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
+            Pg1.BarColor = OscurecerColor(Settings.Default.pg1_back_col, 0.20f);
+            Pg1.BarColorEnd = AclararColor(Settings.Default.pg1_back_col, 0.25f);
+            Pg1.BackColorBar = Color.LightGray;
+            Pg1.BackColorBarEnd = Color.WhiteSmoke;
+            Pg1.GradientEnabled = true;
+            //Pg1.AutoTextColor = false;
+            //Pg1.TextColor = Color.Black;
+            Pg1.AutoTextColor = true;
             Pg1.Show();
         }
 
@@ -5257,6 +5207,26 @@ namespace FFBatch
             if (Opacity >= 1) t1.Stop();
         }
 
+        private Color OscurecerColor(Color color, float porcentaje)
+        {
+            porcentaje = Math.Max(0f, Math.Min(1f, porcentaje));
+
+            int r = (int)(color.R * (1f - porcentaje));
+            int g = (int)(color.G * (1f - porcentaje));
+            int b = (int)(color.B * (1f - porcentaje));
+
+            return Color.FromArgb(color.A, r, g, b);
+        }
+        private Color AclararColor(Color color, float porcentaje)
+        {
+            porcentaje = Math.Max(0f, Math.Min(1f, porcentaje));
+
+            int r = (int)(color.R + (255 - color.R) * porcentaje);
+            int g = (int)(color.G + (255 - color.G) * porcentaje);
+            int b = (int)(color.B + (255 - color.B) * porcentaje);
+
+            return Color.FromArgb(color.A, r, g, b);
+        }
         private Boolean check_updates()
         {
             String f_updates = String.Empty;
@@ -5320,7 +5290,7 @@ namespace FFBatch
             boton_ok_ff_log.Width = (920 / 2) - 300;
             boton_ok_ff_log.Height = 30;
             boton_ok_ff_log.Text = Strings.last_b_l;
-            boton_ok_ff_log.Image = img_abort.Images[0];
+            boton_ok_ff_log.Image = Resources.Abort_20_png;
             boton_ok_ff_log.Text = Strings.close_win;
             boton_ok_ff_log.ImageAlign = ContentAlignment.MiddleRight;
             boton_ok_ff_log.Click += new EventHandler(boton_ok_ff_2_Click);
@@ -5342,7 +5312,7 @@ namespace FFBatch
             boton_min_ff_log.Top = 595;
             boton_min_ff_log.Width = (920 / 2) - 300;
             boton_min_ff_log.Height = 30;
-            boton_min_ff_log.Image = img_tabc.Images[3];
+            boton_min_ff_log.Image = Resources.arrow_down16_3_png;
             boton_min_ff_log.ImageAlign = ContentAlignment.MiddleRight;
             boton_min_ff_log.Text = Strings.minimize;
             boton_min_ff_log.Click += new EventHandler(boton_min_ff_Click);
@@ -5605,7 +5575,7 @@ namespace FFBatch
         //}
         //}
         private void Form1_Load(object sender, EventArgs e)
-        {            
+        {   
             String[] arguments = Environment.GetCommandLineArgs();
             String[] file_drop = arguments.Skip(1).ToArray();
             Boolean show_info = arguments.Contains("--display-info");
@@ -5629,28 +5599,13 @@ namespace FFBatch
             Combo_ext_sub_mux.SelectedIndex = 0;
             notifyIcon1.Visible = false;
             listView1.LabelWrap = true;
-                        
-            pic_pause.Image = btn_pause.Image;
-            btn_mux.Image = btn_seq.Image;
-            btn_start_m3u.Image = btn_seq.Image;
-            btn_n_urls.Image = btn_multi_m.Image;
-            btn_logs_url.Image = btn_display_log.Image;
-            frm_mux_jobs.btn_logs_url.Image = btn_display_log.Image;
-            frm_mux_jobs.btn_cancel.Image = btn_exit.Image;
-            btn_del_track.Image = btn_exit.Image;
-            btn_cleartracks.Image = btn_clear_list.Image;
-            btn_log_subs.Image = btn_display_log.Image;
-            
 
-           listView1.OwnerDraw = true;
+            listView1.OwnerDraw = true;
             listView3.OwnerDraw = true;
 
-            typeof(DataGridView).InvokeMember(
-            "DoubleBuffered", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty,
-            null, listView1, new object[] { true });
-            typeof(DataGridView).InvokeMember(
-            "DoubleBuffered", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty,
-            null, listView3, new object[] { true });
+            var prop = typeof(Control).GetProperty("DoubleBuffered", BindingFlags.NonPublic | BindingFlags.Instance);
+            prop.SetValue(listView1, true, null);
+            prop.SetValue(listView3, true, null);
 
 
             foreach (String item in Combo_sub_lang_mux.Items)
@@ -5768,7 +5723,11 @@ namespace FFBatch
             
             btn_try_yt.Text = btn_show_console.Text;
             btn_try_yt.Image = btn_show_console.Image;
-            
+            cb_cookie.Text = Properties.Settings.Default.yt_cookies;
+
+            if (Settings.Default.cust_prog_col == true) Pg1.CustomDrawing = true;            
+            else Pg1.CustomDrawing = false;
+
             //Select language
 
             String f_lang = String.Empty;
@@ -5848,12 +5807,12 @@ namespace FFBatch
                         if (cultur != "pl") init_lang();
                     }
 
-                    post_lang();
-                    combo_prio_add();
                     btn_update.Text = Strings.version + " " + Application.ProductVersion;
+                    post_lang();
+                    combo_prio_add();                    
                     load_priority();
                     remember_tab();
-                    resize();
+                    resize();                    
                 }
             }
             else
@@ -5948,6 +5907,7 @@ namespace FFBatch
             load_priority();
             n_threads.Maximum = Environment.ProcessorCount;
             n_downs.Maximum = n_threads.Maximum;
+            load_imgs();
         }
         private void combo_prio_add()
         {
@@ -6170,12 +6130,42 @@ namespace FFBatch
             //End read saved path
         }
 
+        private HashSet<string> _ini;
+
+        private string ConfigDir
+        {
+            get
+            {
+                return is_portable ? port_path.TrimEnd('\\')
+                                     : Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch");
+            }
+        }
+
+        private string IniName(string baseName)   // "ff_try" -> "ff_try.ini" o "ff_try_portable.ini"
+        {
+            return baseName + (is_portable ? "_portable.ini" : ".ini");
+        }
+
+        private void LoadIniIndex()
+        {
+            _ini = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (Directory.Exists(ConfigDir))
+                    foreach (string f in Directory.EnumerateFiles(ConfigDir, "ff_*.ini"))
+                        _ini.Add(Path.GetFileName(f));
+            }
+            catch { }
+        }
+
+        private bool Ini(string baseName) { return _ini.Contains(IniName(baseName)); }
+        private string IniPath(string baseName) { return Path.Combine(ConfigDir, IniName(baseName)); }
+
         private void read_main_config()
         {
             //Read saved path URL
 
-            this.Invoke(new MethodInvoker(delegate
-            {
+            
                 String path_s2 = String.Empty;
                 if (is_portable == false)
                 {
@@ -6207,7 +6197,7 @@ namespace FFBatch
 
                 //Read configuration
 
-                SetStyle(ControlStyles.SupportsTransparentBackColor, true);
+                //SetStyle(ControlStyles.SupportsTransparentBackColor, true);
 
                 combo_presets.Items.Add(Strings.default_param);
                 combo_presets.SelectedIndex = 0;
@@ -6328,436 +6318,51 @@ namespace FFBatch
                 }
 
                 btn_save_config.ImageKey = "Save_settings_39.png";
-
                 //End read configuration
-            }));
+            
         }
 
         private void read_config_files()
         {
-            Task t2 = Task.Run(() =>
+            LoadIniIndex();
+
+            send_par_consol = !Ini("ff_par_con");
+            no_save_logs = Ini("ff_nologs");
+            verbose_logs = Ini("ff_verbose");
+            full_report = Ini("ff_report");
+            no_save_cache = Ini("ff_nocache");
+            os_save_cache = Ini("ff_oscache");
+            remember_w = Ini("ff_remember_w");
+            delete_def = Ini("ff_delete_full");
+            delete_one = Ini("ff_delete_one");
+            keep_dates = Ini("ff_dates");
+            no_output_pop = Ini("ff_pop_up") ? true : no_output_pop;
+            chk_try.Checked = Ini("ff_try");
+            chk_trim2.CheckState = Ini("ff_trim") ? CheckState.Checked : CheckState.Unchecked;
+            chk_delete_source.CheckState = Ini("ff_delete") ? CheckState.Checked : CheckState.Unchecked;
+
+            fix_pre = Ini("ff_fix_pre");
+            txt_pre_input.Text = fix_pre ? File.ReadAllText(IniPath("ff_fix_pre")) : String.Empty;
+
+            // Con lectura de contenido
+            if (Ini("ff_play"))
             {
-
-                this.Invoke(new MethodInvoker(delegate
-                {
-
-                    form4.cb_filterby.Items.Add(Strings.status);
-                    form4.cb_filterby.Items.Add(Strings.file_ext);
-                    form4.cb_filterby.Items.Add(Strings.f_size);
-                    form4.cb_filterby.Items.Add(Strings.f_bitr);
-                    form4.cb_filterby.Items.Add(Strings.Video_codec);
-                    form4.cb_filterby.Items.Add(Strings.v_bitr);
-                    form4.cb_filterby.Items.Add(Strings.Audio_codec);
-                    form4.cb_filterby.Items.Add(Strings.fr_rate);
-                    form4.cb_filterby.Items.Add(Strings.frame_size);
-                    form4.cb_filterby.Items.Add(Strings.c_str + " (FF)");
-                    form4.cb_filterby.Items.Add(Strings.c_str + " (MI)");
-                    form4.cb_filterby.Items.Add(Strings.Metadata);
-
-                    //YouTube
-
-                    chk_quick_down.Checked = Settings.Default.quick_down;
-                    chk_yt_chapt.Checked = Settings.Default.yt_chaps;
-                    chk_down_limit.Checked = Settings.Default.yt_limit;
-                    n_down_speed.Value = Settings.Default.yt_limit_n;
-                    chk_best_yt.Checked = Settings.Default.force_mp4_b;
-                    chk_cache_yt.Checked = Settings.Default.yt_clear_c;
-                    chk_embed_meta.Checked = Settings.Default.yt_embed_m;
-
-                    //Battery mode
-                    PowerLineStatus pls = SystemInformation.PowerStatus.PowerLineStatus;
-                    if (pls.ToString().ToLower() == "offline" && Settings.Default.pause_bat == true) pic_batt.Visible = true;
-                    else pic_batt.Visible = false;
-
-                    //N-threads read
-                    n_threads.Maximum = Environment.ProcessorCount;
-                    n_downs.Maximum = n_threads.Maximum;
-
-                    if (n_threads.Maximum > 2)
-                    {
-                        n_threads.Minimum = 2;
-                        n_downs.Minimum = 2;
-                    }
-                    else
-                    {
-                        n_threads.Minimum = 1;
-                        n_downs.Minimum = 1;
-                    }
-
-                    try
-                    {
-                        if (Environment.ProcessorCount > 2)
-                        {
-                            n_threads.Value = Environment.ProcessorCount / 2;
-                            n_downs.Value = Environment.ProcessorCount / 2;
-                        }
-                        else
-                        {
-                            n_threads.Value = 2;
-                            n_downs.Value = 2;
-                        }
-                    }
-                    catch
-                    {
-                        if (n_threads.Maximum >= 2)
-                        {
-                            n_threads.Value = 2;
-                            n_downs.Value = 2;
-                        }
-                    }
-
-
-                    String no_out_pop = String.Empty;
-                    if (is_portable == false)
-                    {
-                        no_out_pop = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_pop_up.ini";
-                    }
-                    else
-                    {
-                        no_out_pop = port_path + "ff_pop_up_portable.ini";
-                    }
-
-                    if (File.Exists(no_out_pop))
-                    {
-                        no_output_pop = true;
-                    }
-
-                    String f_thr = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_thr = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_nthreads.ini";
-                    }
-                    else
-                    {
-                        f_thr = port_path + "ff_nthreads_portable.ini";
-                    }
-
-                    if (File.Exists(f_thr))
-                    {
-                        String saved_th = File.ReadAllText(f_thr);
-                        int test = 0;
-
-                        if (int.TryParse(saved_th, out test))
-                        {
-                            if (Convert.ToInt16(saved_th) <= n_threads.Maximum)
-                            {
-                                n_threads.Value = Convert.ToInt16(saved_th);
-                            }
-                            else n_threads.Value = 2;
-                        }
-                    }
-
-                    //End N-threads read
-
-                    //Begin n_downloads
-
-                    String f_thr2 = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_thr2 = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_downs.ini";
-                    }
-                    else
-                    {
-                        f_thr2 = port_path + "ff_downs_portable.ini";
-                    }
-
-                    if (File.Exists(f_thr2))
-                    {
-                        String saved_th2 = File.ReadAllText(f_thr2);
-
-                        if (Convert.ToInt16(saved_th2) <= Environment.ProcessorCount) n_downs.Value = Convert.ToInt16(saved_th2);
-                        else n_downs.Value = 2;
-                    }
-                    //End N-downloads
-
-                    pic_title.BackColor = Color.Transparent;
-                    combo_prio.Text = "Priority";
-
-                    //Disable try preset
-
-                    String f_try = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_try = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_try.ini";
-                    }
-                    else
-                    {
-                        f_try = port_path + "ff_try_portable.ini";
-                    }
-
-                    if (File.Exists(f_try))
-                    {
-                        chk_try.Checked = true;
-                    }
-                    else
-                    {
-                        chk_try.Checked = false;
-                    }
-                    //End Disable preset
-
-                    //Send params to console
-
-                    String f_params_console = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_params_console = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_par_con.ini";
-                    }
-                    else
-                    {
-                        f_params_console = port_path + "ff_par_con_portable.ini";
-                    }
-
-                    send_par_consol = !File.Exists(f_params_console);
-                    //End send params to console
-                    
-                    //Ignore encoded items
-
-                    ignore_encoded = get_ingnorenc();
-
-                    //End ignore encoded items
-
-                    //Do not save logs
-
-                    String f_nologs = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_nologs = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_nologs.ini";
-                    }
-                    else
-                    {
-                        f_nologs = port_path + "ff_nologs_portable.ini";
-                    }
-
-                    no_save_logs = (File.Exists(f_nologs));
-                    //End do not save logs
-
-                    //Verbose logs
-
-                    String f_verbose = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_verbose = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_verbose.ini";
-                    }
-                    else
-                    {
-                        f_verbose = port_path + "ff_verbose_portable.ini";
-                    }
-
-                    verbose_logs = File.Exists(f_verbose);
-                    //End Verbose logs
-
-                    //Full report
-
-                    String f_report = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_report = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_report.ini";
-                    }
-                    else
-                    {
-                        f_report = port_path + "ff_report_portable.ini";
-                    }
-
-                    full_report = File.Exists(f_report);
-                    //End full report
-
-                    //Do not cache network files
-
-                    String f_nocache = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_nocache = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_nocache.ini";
-                    }
-                    else
-                    {
-                        f_nocache = port_path + "ff_nocache_portable.ini";
-                    }
-
-                    no_save_cache = File.Exists(f_nocache);
-                    //End do cache network files
-
-                    //Use OS cache dialog
-
-                    String f_oscache = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_oscache = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_oscache.ini";
-                    }
-                    else
-                    {
-                        f_oscache = port_path + "ff_oscache_portable.ini";
-                    }
-
-                    os_save_cache = File.Exists(f_oscache);
-                    //End use OS cache dialog
-
-                    //Delete source files to recycle bin
-
-                    String f_delete = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_delete = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_delete.ini";
-                    }
-                    else
-                    {
-                        f_delete = port_path + "ff_delete_portable.ini";
-                    }
-
-                    if (File.Exists(f_delete))
-                    {
-                        chk_delete_source.CheckState = CheckState.Checked;
-                    }
-                    else
-                    {
-                        chk_delete_source.CheckState = CheckState.Unchecked;
-                    }
-
-                    //END delete source files to recycle bin
-
-                    //Read play sound
-
-                    String ff_play_sound = String.Empty;
-                    if (is_portable == false)
-                    {
-                        ff_play_sound = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_play.ini";
-                    }
-                    else
-                    {
-                        ff_play_sound = port_path + "ff_play_portable.ini";
-                    }
-
-                    if (!File.Exists(ff_play_sound))
-                    {
-                        play_on_end = false;
-                    }
-                    else
-                    {
-                        String read_play = File.ReadAllText(ff_play_sound);
-                        if (read_play.Length != 0)
-                        {
-                            play_on_end = true;
-                            play_file_path = read_play;
-                        }
-                        else
-                        {
-                            play_on_end = false;
-                        }
-                    }
-                    //End Read play sound
-
-                    String f_remember_w = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_remember_w = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_remember_w.ini";
-                    }
-                    else
-                    {
-                        f_remember_w = port_path + "ff_remember_w_portable.ini";
-                    }
-                    remember_w = File.Exists(f_remember_w);
-                    //Fix pre-input
-
-                    String f_fix_pre = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_fix_pre = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_fix_pre.ini";
-                    }
-                    else
-                    {
-                        f_fix_pre = port_path + "ff_fix_pre_portable.ini";
-                    }
-                    if (File.Exists(f_fix_pre))
-                    {
-                        fix_pre = true;
-                        txt_pre_input.Text = File.ReadAllText(f_fix_pre);
-                    }
-                    else
-                    {
-                        fix_pre = false;
-                        txt_pre_input.Text = String.Empty;
-                    }
-
-                    //End fix pre_input
-
-                    //Save trim check
-
-                    String f_trim = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_trim = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_trim.ini";
-                    }
-                    else
-                    {
-                        f_trim = port_path + "ff_trim_portable.ini";
-                    }
-                    if (File.Exists(f_trim))
-                    {
-                        chk_trim2.CheckState = CheckState.Checked;
-                    }
-                    else
-                    {
-                        chk_trim2.CheckState = CheckState.Unchecked;
-                    }
-
-                    //End save trim check
-
-                    //Delete full
-
-                    String f_delete_full = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_delete_full = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_delete_full.ini";
-                    }
-                    else
-                    {
-                        f_delete_full = port_path + "ff_delete_full_portable.ini";
-                    }
-
-                    if (File.Exists(f_delete_full)) delete_def = true;
-                    else delete_def = false;
-                    //End delete full
-
-                    //Delete one
-
-                    String f_delete_one = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_delete_one = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_delete_one.ini";
-                    }
-                    else
-                    {
-                        f_delete_one = port_path + "ff_delete_one_portable.ini";
-                    }
-                    if (File.Exists(f_delete_one)) delete_one = true;
-                    else delete_one = false;
-
-                    //End delete one
-
-                    //Keep file dates
-
-                    String f_dates = String.Empty;
-                    if (is_portable == false)
-                    {
-                        f_dates = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_dates.ini";
-                    }
-                    else
-                    {
-                        f_dates = port_path + "ff_dates_portable.ini";
-                    }
-
-                    if (File.Exists(f_dates))
-                    {
-                        keep_dates = true;
-                    }
-                    else
-                    {
-                        keep_dates = false;
-                    }
-
-                    if (Settings.Default.pause_bat == true) timer_battery.Start();
-
-                }));
-            });
+                string s = File.ReadAllText(IniPath("ff_play"));
+                play_on_end = s.Length != 0;
+                if (play_on_end) play_file_path = s;
+            }
+            if (Ini("ff_nthreads"))
+            {
+                int v;
+                if (int.TryParse(File.ReadAllText(IniPath("ff_nthreads")), out v))
+                    n_threads.Value = v <= n_threads.Maximum ? Math.Max(v, n_threads.Minimum) : 2;
+            }
+            if (Ini("ff_downs"))
+            {
+                int v;
+                if (int.TryParse(File.ReadAllText(IniPath("ff_downs")), out v))
+                    n_downs.Value = v <= Environment.ProcessorCount ? Math.Max(v, n_downs.Minimum) : 2;
+            }
         }
 
         private Boolean get_ingnorenc()
@@ -6961,6 +6566,7 @@ namespace FFBatch
             //Pg1.Focus();
             canceled_add = true;
             del_queue();
+            clear_lbls();
 
             if (Settings.Default.dark_mode == false) pic_frame.Image = pic_reading.ErrorImage;
             else pic_frame.Image = pic_dark.Image;
@@ -6969,10 +6575,7 @@ namespace FFBatch
             lbl_s_th.Text = "-";
             lbl_v_th.Text = "-";
             lbl_gb_th.Text = "-";
-            lbl_mux_jobs.Text = Strings.jobs + " " + frm_mux_jobs.dg_pr.RowCount.ToString();
-            lbl_est_size.Text = "";
-            lbl_size.Text = "";
-            lbl_bitrate.Text = "";
+            lbl_mux_jobs.Text = Strings.jobs + " " + frm_mux_jobs.dg_pr.RowCount.ToString();            
             LB_Wait.Visible = false;
             txt_remain.Text = Strings.remain_time + " " + "00h:00m:00s";
             lbl_elapsed.Text = Strings.time_elapsed + " " + "00h:00m:00s";
@@ -6986,8 +6589,7 @@ namespace FFBatch
             lbl_items.Text = "";
             lbl_dur_list.Text = "";
             lbl_speed.Text = String.Empty;
-            Pg1.Value = 0;
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
+            Pg1.Value = 0;            
             Pg1.Refresh();
             list_tracks.Items.Clear();
             combo_item_lang_2.SelectedIndex = -1;
@@ -6995,7 +6597,7 @@ namespace FFBatch
             lbl_tr_n.Text = Strings.tracks + " " + "0";
             lbl_urls_time.Text = "";
             txt_mux_type.Text = String.Empty;
-            btn_try_pr.Image = img_try.Images[0];
+            btn_try_pr.Image = Resources.try_40_3_png;
             lbl_urls_time.Text = "";
             lbl_n_urls.Text = "";
             pic_warnings.Visible = false;
@@ -7304,9 +6906,7 @@ namespace FFBatch
                 if (listView1.SelectedItems.Count > 0) ctdel.Enabled = true;
                 ct1_total_frames.Enabled = false;
                 ct1_streams.Enabled = false;
-                ctm1_queue.Enabled = false;
-                cti1_cols.Enabled = false;
-                cti_remove_col.Enabled = false;
+                ctm1_queue.Enabled = false;                
                 ctm1_encode.Visible = false;
 
                 if (listView1.SelectedItems[0].SubItems[5].Text != Strings.aborted && listView1.SelectedItems[0].SubItems[5].Text != Strings.queued && listView1.SelectedItems[0].SubItems[5].Text != Strings.aborting && listView1.SelectedItems[0].SubItems[5].Text != Strings.success)
@@ -7389,9 +6989,6 @@ namespace FFBatch
                             ct1_paste_m3u.Visible = false;
                         }
                     }
-
-                    cti1_cols.Enabled = (listView1.Columns.Count <= 17 && listView1.Columns.Count >= 6);
-                    cti_remove_col.Enabled = listView1.Columns.Count > 6;
                 }
 
                 if (listView1.SelectedItems.Count > 0)
@@ -7510,245 +7107,245 @@ namespace FFBatch
         }
         private void timer1_Tick(object sender, EventArgs e)
         {
-            if (cancelados_paralelos == true)
-            {                
-                TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);                
-                return;
-            }
+            //if (cancelados_paralelos == true)
+            //{                
+            //    TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);                
+            //    return;
+            //}
 
-            if (time_n_tasks < 1) return;
-            if (Settings.Default.quick_queue == true) return;
+            //if (time_n_tasks < 1) return;
+            //if (Settings.Default.quick_queue == true) return;
 
-            Double weight = 0;
-            Double dg_multi_prog = 0;
-            total_multi_duration = 0;
-            int new_ssto = 0;
+            //Double weight = 0;
+            //Double dg_multi_prog = 0;
+            //total_multi_duration = 0;
+            //int new_ssto = 0;
 
-            var durations = new List<FileData>();
-            foreach (ListViewItem item in listView1.Items)
-            {
-                TimeSpan duration;
+            //var durations = new List<FileData>();
+            //foreach (ListViewItem item in listView1.Items)
+            //{
+            //    TimeSpan duration;
 
-                if (TimeSpan.TryParse(item.SubItems[3].Text, out duration))
-                {
-                    durations.Add(new FileData
-                    {
-                        Duration = duration.TotalSeconds,
-                        Value1 = item.SubItems[3].Text,
-                        Value2 = item.SubItems[5].Text
-                    });
-                }
-            }
+            //    if (TimeSpan.TryParse(item.SubItems[3].Text, out duration))
+            //    {
+            //        durations.Add(new FileData
+            //        {
+            //            Duration = duration.TotalSeconds,
+            //            Value1 = item.SubItems[3].Text,
+            //            Value2 = item.SubItems[5].Text
+            //        });
+            //    }
+            //}
 
-            if (Settings.Default.quick_queue == false)
-            {
-                foreach (FileData file in durations)
-                {
-                    double seconds = file.Duration;
-                    string value1 = file.Value1;
-                    string value2 = file.Value2;
+            //if (Settings.Default.quick_queue == false)
+            //{
+            //    foreach (FileData file in durations)
+            //    {
+            //        double seconds = file.Duration;
+            //        string value1 = file.Value1;
+            //        string value2 = file.Value2;
 
-                    if (ss_to == true)
-                        {
-                            new_ssto = get_ss_to(txt_pre_input.Text, seconds);
+            //        if (ss_to == true)
+            //            {
+            //                new_ssto = get_ss_to(txt_pre_input.Text, seconds);
 
-                            if (new_ssto > 0) total_multi_duration = total_multi_duration + new_ssto - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
-                            else total_multi_duration = total_multi_duration + seconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
-                        }
-                        else total_multi_duration = total_multi_duration + seconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;                    
-                }
+            //                if (new_ssto > 0) total_multi_duration = total_multi_duration + new_ssto - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
+            //                else total_multi_duration = total_multi_duration + seconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
+            //            }
+            //            else total_multi_duration = total_multi_duration + seconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;                    
+            //    }
 
-                Pg1.Maximum = listView1.Items.Count * 100;
-                start_total_time = start_total_time + 0.5;
-
-
-                TimeSpan t9 = TimeSpan.FromSeconds(start_total_time);
-                String tx_elapsed = string.Format("{0:D2}h:{1:D2}m:{2:D2}s",
-                    t9.Hours,
-                    t9.Minutes,
-                    t9.Seconds);
-                lbl_elapsed.Text = Strings.time_elapsed + " " + tx_elapsed;
-
-                try
-                {
-                    if (total_multi_duration > 0)
-                    {
-                        foreach (FileData file in durations)
-                        {
-                            double seconds = file.Duration;
-                            string value1 = file.Value1;
-                            string value2 = file.Value2;
-
-                            if (value1 == Strings.n_a)
-                            {
-                                weight = 1.0 / listView1.Items.Count;
-                            }
-                            else
-                            {
-                                weight = (seconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds) / total_multi_duration;
-                            }
-
-                            if (value2.Contains("%"))
-                            {
-                                String item_round = value2.Replace(",", CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator).Replace(".", CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator);
-                                dg_multi_prog = dg_multi_prog + Math.Round(Convert.ToDouble(item_round.Replace("%", "")) * weight * listView1.Items.Count, 1);
-                            }
-
-                            else
-                            {
-                                if (value2 != Strings.queued && value2 != Strings.processing)
-                                {
-                                    dg_multi_prog = dg_multi_prog + (100 * weight * listView1.Items.Count);
-                                }
-                            }
-                        }
-                    }
-
-                    Pg1.Value = (int)dg_multi_prog;
-                    Double pg_v = Math.Round(dg_multi_prog / listView1.Items.Count, 1);
-                    if (Math.Round(dg_multi_prog / listView1.Items.Count, 1) > 100)
-                    {
-                        pg_v = 100;
-                        Pg1.Text = "100%";
-                    }
-                    else
-                    {
-
-                        if (Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString().Contains(".") || Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString().Contains(","))
-                        {
-                            Pg1.Text = Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString() + "%";
-                        }
-                        else
-                        {
-                            Pg1.Text = Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString() + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
-                        }
-                    }
-
-                    TaskbarProgress.SetValue(this.Handle, Convert.ToInt32(dg_multi_prog), Pg1.Maximum);
+            //    Pg1.Maximum = listView1.Items.Count * 100;
+            //    start_total_time = start_total_time + 0.5;
 
 
-                    if (Pg1.Value / listView1.Items.Count > 0 && start_total_time >= 2 && Settings.Default.quick_queue == false)
-                    {
-                        double currentProgress = (double)Pg1.Value / listView1.Items.Count;
-                        double remain_secs = time_n_tasks * 100.0 / currentProgress - start_total_time;
+            //    TimeSpan t9 = TimeSpan.FromSeconds(start_total_time);
+            //    String tx_elapsed = string.Format("{0:D2}h:{1:D2}m:{2:D2}s",
+            //        t9.Hours,
+            //        t9.Minutes,
+            //        t9.Seconds);
+            //    lbl_elapsed.Text = Strings.time_elapsed + " " + tx_elapsed;
 
-                        String remain_string = String.Empty;
+            //    try
+            //    {
+            //        if (total_multi_duration > 0)
+            //        {
+            //            foreach (FileData file in durations)
+            //            {
+            //                double seconds = file.Duration;
+            //                string value1 = file.Value1;
+            //                string value2 = file.Value2;
 
-                        TimeSpan t = TimeSpan.FromSeconds(remain_secs);
-                        remain_string = string.Format("{0:D2}h:{1:D2}",
-                        t.Hours,
-                        t.Minutes);
+            //                if (value1 == Strings.n_a)
+            //                {
+            //                    weight = 1.0 / listView1.Items.Count;
+            //                }
+            //                else
+            //                {
+            //                    weight = (seconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds) / total_multi_duration;
+            //                }
 
-                        if (remain_secs >= 43200)
-                        {
-                            txt_remain.Text = Strings.remain_time + " " + Math.Round(remain_secs / 3600).ToString() + " " + Strings.hours;
-                            this.Text = Pg1.Text + " / " + Math.Round(remain_secs / 3600).ToString() + " " + Strings.hours;
-                        }
+            //                if (value2.Contains("%"))
+            //                {
+            //                    String item_round = value2.Replace(",", CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator).Replace(".", CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator);
+            //                    dg_multi_prog = dg_multi_prog + Math.Round(Convert.ToDouble(item_round.Replace("%", "")) * weight * listView1.Items.Count, 1);
+            //                }
 
-                        if (remain_secs >= 3600 && remain_secs < 43200)
-                        {
-                            txt_remain.Text = Strings.remain_time + " " + remain_string + " " + Strings.minutes_abrev;
-                            this.Text = Pg1.Text + " / " + remain_string + " " + Strings.minutes_abrev;
-                        }
+            //                else
+            //                {
+            //                    if (value2 != Strings.queued && value2 != Strings.processing)
+            //                    {
+            //                        dg_multi_prog = dg_multi_prog + (100 * weight * listView1.Items.Count);
+            //                    }
+            //                }
+            //            }
+            //        }
 
-                        if (remain_secs < 3600 && remain_secs >= 600)
-                        {
-                            txt_remain.Text = Strings.remain_time + " " + remain_string.Substring(remain_string.LastIndexOf(":") + 1, 2) + " " + Strings.minutes;
-                            this.Text = Pg1.Text + " / " + remain_string.Substring(remain_string.LastIndexOf(":") + 1, 2) + " " + Strings.minutes_abrev;
-                        }
-                        if (remain_secs < 600 && remain_secs >= 120)
-                        {
-                            txt_remain.Text = Strings.remain_time + " " + remain_string.Substring(remain_string.LastIndexOf(":") + 2, 1) + " " + Strings.minutes;
-                            this.Text = Pg1.Text + " / " + remain_string.Substring(remain_string.LastIndexOf(":") + 2, 1) + " " + Strings.minutes_abrev;
-                        }
+            //        Pg1.Value = (int)dg_multi_prog;
+            //        Double pg_v = Math.Round(dg_multi_prog / listView1.Items.Count, 1);
+            //        if (Math.Round(dg_multi_prog / listView1.Items.Count, 1) > 100)
+            //        {
+            //            pg_v = 100;
+            //            Pg1.Text = "100%";
+            //        }
+            //        else
+            //        {
 
-                        if (remain_secs < 120 && remain_secs > 59)
-                        {
-                            txt_remain.Text = Strings.remain_time + " " + Strings.about_1;
-                            this.Text = Pg1.Text + " / " + remain_string.Substring(remain_string.LastIndexOf(":") + 2, 1) + " " + Strings.minutes_abrev;
-                        }
+            //            if (Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString().Contains(".") || Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString().Contains(","))
+            //            {
+            //                Pg1.Text = Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString() + "%";
+            //            }
+            //            else
+            //            {
+            //                Pg1.Text = Math.Round(dg_multi_prog / listView1.Items.Count, 1).ToString() + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
+            //            }
+            //        }
 
-                        if (remain_secs <= 59)
-                        {
-                            txt_remain.Text = Strings.remain_time + " " + Strings.less_one;
-                            this.Text = Pg1.Text + " / " + Convert.ToInt16(Math.Abs(remain_secs)) + " s";
-                        }
-                        if (remain_secs <= 0)
-                        {
-                            txt_remain.Text = Strings.remain_time + " " + Strings.almost_done;
-                            this.Text = Pg1.Text + " / " + Strings.almost_done;
-                        }
-                        txt_remain.Refresh();
-                        Decimal speeds = 0;
-                        Decimal fps = 0;
-                        String sep = CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator;
+            //        TaskbarProgress.SetValue(this.Handle, Convert.ToInt32(dg_multi_prog), Pg1.Maximum);
 
-                        try
-                        {
-                            Decimal deci = 0;
 
-                            foreach (String str in multi_speeds)
-                            {
-                                if (str.Contains(sep))
-                                {
-                                    deci = Convert.ToDecimal(str, CultureInfo.CurrentUICulture);
-                                }
-                                else
-                                {
-                                    if (str.Contains(",")) deci = Convert.ToDecimal(str.Replace(",", "."));
-                                    else deci = Convert.ToDecimal(str.Replace(".", ","));
-                                }
-                                speeds = Math.Round(Decimal.Add(speeds, deci), 2);
-                            }
-                        }
-                        catch (Exception excpt)
-                        {
-                            speeds = 0;
-                        }
+            //        if (Pg1.Value / listView1.Items.Count > 0 && start_total_time >= 2 && Settings.Default.quick_queue == false)
+            //        {
+            //            double currentProgress = (double)Pg1.Value / listView1.Items.Count;
+            //            double remain_secs = time_n_tasks * 100.0 / currentProgress - start_total_time;
 
-                        try
-                        {
-                            Decimal deci = 0;
-                            foreach (String str in multi_fps)
-                            {
-                                if (str.Contains(sep))
-                                {
-                                    deci = Convert.ToDecimal(str, CultureInfo.CurrentUICulture);
-                                    fps = Decimal.Add(fps, deci);
-                                }
-                                else
-                                {
-                                    if (str.Contains(",")) deci = Convert.ToDecimal(str.Replace(",", "."));
-                                    else deci = Convert.ToDecimal(str.Replace(".", ","));
-                                    fps = Decimal.Add(fps, deci);
-                                }
-                            }
-                        }
-                        catch { fps = 0; }
+            //            String remain_string = String.Empty;
 
-                        String fps_perf = fps.ToString();
-                        if (fps_perf == "0")
-                        {
-                            lbl_speed.Text = Strings.speed + " " + speeds.ToString() + "x";
-                        }
-                        else
-                        {
-                            lbl_speed.Text = Strings.speed + " " + speeds.ToString() + "x" + "  |  " + fps_perf.TrimEnd() + " fps";
-                        }
-                    }
-                    else
-                    {
-                        txt_remain.Text = Strings.remain_time + " " + Strings.calcul;
-                        txt_remain.Refresh();
-                    }
+            //            TimeSpan t = TimeSpan.FromSeconds(remain_secs);
+            //            remain_string = string.Format("{0:D2}h:{1:D2}",
+            //            t.Hours,
+            //            t.Minutes);
 
-                }
-                catch
-                {
-                    txt_remain.Text = Strings.remain_time + " " + Strings.calcul;
-                    txt_remain.Refresh();
-                }
-            }
+            //            if (remain_secs >= 43200)
+            //            {
+            //                txt_remain.Text = Strings.remain_time + " " + Math.Round(remain_secs / 3600).ToString() + " " + Strings.hours;
+            //                this.Text = Pg1.Text + " / " + Math.Round(remain_secs / 3600).ToString() + " " + Strings.hours;
+            //            }
+
+            //            if (remain_secs >= 3600 && remain_secs < 43200)
+            //            {
+            //                txt_remain.Text = Strings.remain_time + " " + remain_string + " " + Strings.minutes_abrev;
+            //                this.Text = Pg1.Text + " / " + remain_string + " " + Strings.minutes_abrev;
+            //            }
+
+            //            if (remain_secs < 3600 && remain_secs >= 600)
+            //            {
+            //                txt_remain.Text = Strings.remain_time + " " + remain_string.Substring(remain_string.LastIndexOf(":") + 1, 2) + " " + Strings.minutes;
+            //                this.Text = Pg1.Text + " / " + remain_string.Substring(remain_string.LastIndexOf(":") + 1, 2) + " " + Strings.minutes_abrev;
+            //            }
+            //            if (remain_secs < 600 && remain_secs >= 120)
+            //            {
+            //                txt_remain.Text = Strings.remain_time + " " + remain_string.Substring(remain_string.LastIndexOf(":") + 2, 1) + " " + Strings.minutes;
+            //                this.Text = Pg1.Text + " / " + remain_string.Substring(remain_string.LastIndexOf(":") + 2, 1) + " " + Strings.minutes_abrev;
+            //            }
+
+            //            if (remain_secs < 120 && remain_secs > 59)
+            //            {
+            //                txt_remain.Text = Strings.remain_time + " " + Strings.about_1;
+            //                this.Text = Pg1.Text + " / " + remain_string.Substring(remain_string.LastIndexOf(":") + 2, 1) + " " + Strings.minutes_abrev;
+            //            }
+
+            //            if (remain_secs <= 59)
+            //            {
+            //                txt_remain.Text = Strings.remain_time + " " + Strings.less_one;
+            //                this.Text = Pg1.Text + " / " + Convert.ToInt16(Math.Abs(remain_secs)) + " s";
+            //            }
+            //            if (remain_secs <= 0)
+            //            {
+            //                txt_remain.Text = Strings.remain_time + " " + Strings.almost_done;
+            //                this.Text = Pg1.Text + " / " + Strings.almost_done;
+            //            }
+            //            txt_remain.Refresh();
+            //            Decimal speeds = 0;
+            //            Decimal fps = 0;
+            //            String sep = CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator;
+
+            //            try
+            //            {
+            //                Decimal deci = 0;
+
+            //                foreach (String str in multi_speeds)
+            //                {
+            //                    if (str.Contains(sep))
+            //                    {
+            //                        deci = Convert.ToDecimal(str, CultureInfo.CurrentUICulture);
+            //                    }
+            //                    else
+            //                    {
+            //                        if (str.Contains(",")) deci = Convert.ToDecimal(str.Replace(",", "."));
+            //                        else deci = Convert.ToDecimal(str.Replace(".", ","));
+            //                    }
+            //                    speeds = Math.Round(Decimal.Add(speeds, deci), 2);
+            //                }
+            //            }
+            //            catch (Exception excpt)
+            //            {
+            //                speeds = 0;
+            //            }
+
+            //            try
+            //            {
+            //                Decimal deci = 0;
+            //                foreach (String str in multi_fps)
+            //                {
+            //                    if (str.Contains(sep))
+            //                    {
+            //                        deci = Convert.ToDecimal(str, CultureInfo.CurrentUICulture);
+            //                        fps = Decimal.Add(fps, deci);
+            //                    }
+            //                    else
+            //                    {
+            //                        if (str.Contains(",")) deci = Convert.ToDecimal(str.Replace(",", "."));
+            //                        else deci = Convert.ToDecimal(str.Replace(".", ","));
+            //                        fps = Decimal.Add(fps, deci);
+            //                    }
+            //                }
+            //            }
+            //            catch { fps = 0; }
+
+            //            String fps_perf = fps.ToString();
+            //            if (fps_perf == "0")
+            //            {
+            //                lbl_speed.Text = Strings.speed + " " + speeds.ToString() + "x";
+            //            }
+            //            else
+            //            {
+            //                lbl_speed.Text = Strings.speed + " " + speeds.ToString() + "x" + "  |  " + fps_perf.TrimEnd() + " fps";
+            //            }
+            //        }
+            //        else
+            //        {
+            //            txt_remain.Text = Strings.remain_time + " " + Strings.calcul;
+            //            txt_remain.Refresh();
+            //        }
+
+            //    }
+            //    catch
+            //    {
+            //        txt_remain.Text = Strings.remain_time + " " + Strings.calcul;
+            //        txt_remain.Refresh();
+            //    }
+            //}
         }
 
         private void cti3_Click(object sender, EventArgs e)
@@ -8086,12 +7683,8 @@ namespace FFBatch
         private void button6_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            
+            if (ff_exists() == false) return;
+
             if (bluray_drive == true)
             {
                 folderBrowserDialog1.Description = Strings.not_subfolders;
@@ -8334,14 +7927,17 @@ namespace FFBatch
 
             if (multi_running == true)
             {
-                foreach (ListViewItem item in listView1.SelectedItems)
+                TimeSpan testt;
+                foreach (int i in selecs)
                 {
-                    item.SubItems[5].Text = Strings.skipped;
-                    if (item.SubItems[3].Text != Strings.n_a && item.SubItems[3].Text != "0:00:00" && item.SubItems[3].Text != "00:00:00" && item.SubItems[3].Text != Strings.pending)
-                    {
-                        if (Settings.Default.quick_queue == false) total_duration = total_duration - TimeSpan.Parse(item.SubItems[3].Text).TotalSeconds;
+                    if (listView1.Items[i].Selected == true)
+                    {                        
+                        if (TimeSpan.TryParse(listView1.Items[i].SubItems[3].Text, out testt))
+                        {
+                            total_duration = total_duration - TimeSpan.Parse(listView1.Items[i].SubItems[3].Text).TotalSeconds;
+                        }
                     }
-                }
+                }            
                 return;
             }
             listView1.BeginUpdate();
@@ -8684,15 +8280,15 @@ namespace FFBatch
 
             if (chkshut.Checked == false)
             {
+                chkshut.Image = Resources.Shutdown_26_off_png;
                 TB1.Visible = false;
-                chkshut.ImageIndex = 0;
                 combo_shut.Enabled = false;
                 group_prog.Focus();
                 lbl_after_enc.Enabled = false;
             }
             else
             {
-                chkshut.ImageIndex = 1;
+                chkshut.Image = Resources.Shutdown_26_on_png;
                 combo_shut.Enabled = true;
                 chk_delete_source.CheckState = CheckState.Unchecked;
                 lbl_after_enc.Enabled = true;
@@ -9007,7 +8603,7 @@ namespace FFBatch
                     {
                         using (var g1 = Graphics.FromImage(bmp1))
                         {
-                            g1.DrawImage(pic_drag.Image, 0, 0, bmp1.Width, bmp1.Height);
+                            g1.DrawImage(Resources.pic_drag, 0, 0, bmp1.Width, bmp1.Height);
                             listView1.BackgroundImage = bmp1;
                         }
                     }
@@ -11138,6 +10734,7 @@ namespace FFBatch
             listView1.SelectedIndices.Clear();
             listView2.SelectedIndices.Clear();
             listView3.SelectedIndices.Clear();
+            btn_pause.Enabled = tabControl1.SelectedIndex != 3;
 
             if (tabControl1.SelectedIndex == 0)
             {
@@ -11408,15 +11005,46 @@ namespace FFBatch
                     btn_down_deno.Visible = true;
                 }
                 else
-                {
-                    txt_deno.Visible = false;
+                {                    
+                    txt_deno.Visible = true;
+                    String d_v = String.Empty;
+                    Task.Run(() =>
+                    {
+                        string version = get_deno_v(deno_path);
+                        this.BeginInvoke(new MethodInvoker(() => txt_deno.Text = version));
+                    });
                     btn_down_deno.Visible = false;
                 }
             }
         }
 
-        private void add_to_tab_3()
+        private string get_deno_v(String path)
+        {
+            Process consola = new Process();
+            consola.StartInfo.FileName = path;
+            consola.StartInfo.Arguments = " --version";
+            consola.StartInfo.RedirectStandardOutput = true;
+            consola.StartInfo.RedirectStandardError = true;
+            consola.StartInfo.UseShellExecute = false;
+            consola.StartInfo.CreateNoWindow = true;
+            consola.StartInfo.StandardErrorEncoding = Encoding.UTF8;
+            consola.EnableRaisingEvents = true;
 
+            consola.Start();
+            String ver = String.Empty;
+            try
+            {
+                while (!consola.StandardOutput.EndOfStream)
+                {
+                    ver = consola.StandardOutput.ReadToEnd();
+                }
+            }
+            catch { ver = "Deno " + Strings.available; }
+            
+            return ver;            
+        }
+
+        private void add_to_tab_3()
         {
             listView3.SmallImageList = listView1.SmallImageList;
             foreach (ListViewItem item in listView1.Items)
@@ -11790,22 +11418,31 @@ namespace FFBatch
             return stream_found;            
         }
 
-        private void btn_mux_Click(object sender, EventArgs e)
+        private Boolean ff_exists()
         {
-            //Pg1.Focus();
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
-
             if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
             {
                 MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return false;
             }
-            
+            else return true;
+        }
+
+        private void btn_mux_Click(object sender, EventArgs e)
+        {
+            //Pg1.Focus();            
+            String session_start = DateTime.Now.ToString();
+            clear_lbls();
+
+          if (ff_exists() == false) return; 
+
             cancel_queue = false;
             Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
 
-            bluray_drive = is_Bluray(listView1.Items[0].SubItems[2].Text);
+            if (listView1.Items.Count == 1 || listView1.SelectedItems.Count == 1)
+            {
+                bluray_drive = is_Bluray(listView1.Items[0].SubItems[2].Text);
+            }
 
             if (bluray_drive == false)
             {
@@ -12517,7 +12154,7 @@ namespace FFBatch
                     if (is_portable == true) path = port_path + "ff_batch_portable.log";
 
                     StreamWriter SaveFile = new StreamWriter(path);
-                    SaveFile.WriteLine("FFmpeg multiplex log sesion: " + System.DateTime.Now);
+                    SaveFile.WriteLine("FFmpeg multiplex sesion: " + session_start + " - " + System.DateTime.Now);
                     SaveFile.WriteLine(sep_1);
                     foreach (String item in array_err)
                     {
@@ -13241,7 +12878,7 @@ namespace FFBatch
                     {
                         using (var g1 = Graphics.FromImage(bmp1))
                         {
-                            g1.DrawImage(pic_drag.Image, 0, 0, bmp1.Width, bmp1.Height);
+                            g1.DrawImage(Resources.pic_drag, 0, 0, bmp1.Width, bmp1.Height);
                             listView2.BackgroundImage = bmp1;
                         }
                     }
@@ -13523,12 +13160,9 @@ namespace FFBatch
             cancel_queue = false;
             pic_warnings.Visible = false;
             pic_no_errors.Visible = false;
-
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            clear_lbls();
+            list_lines.Clear();
+            if (ff_exists() == false) return;
 
             int vffs = 0;
             String[] split1 = txt_hard_subs.Text.Split(' ');
@@ -13542,8 +13176,7 @@ namespace FFBatch
                 return;
             }
 
-            notifyIcon1.Visible = true;
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
+            notifyIcon1.Visible = true;            
             foreach (ListViewItem file in listView3.Items)
             {
                 if (!File.Exists(file.Text))
@@ -14231,9 +13864,11 @@ namespace FFBatch
                         if (listView3.Items.Count == 1)
                         {
                             single_error = true;
-                            this.Invoke(new MethodInvoker(delegate { TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress); }));
                             cancel_queue = true;
-                            MessageBox.Show(Strings.error_subx + " " + Environment.NewLine + Environment.NewLine + list_lines[list_lines.Count - 5].ToString() + list_lines[list_lines.Count - 4].ToString() + list_lines[list_lines.Count - 3].ToString() + list_lines[list_lines.Count - 2].ToString() + list_lines[list_lines.Count - 1].ToString(), Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            this.Invoke(new MethodInvoker(delegate {
+                                TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
+                                MessageBox.Show(Strings.error_subx + " " + Environment.NewLine + Environment.NewLine + list_lines[list_lines.Count - 6].ToString() + Environment.NewLine + list_lines[list_lines.Count - 5].ToString() + list_lines[list_lines.Count - 4].ToString() + list_lines[list_lines.Count - 3].ToString() + list_lines[list_lines.Count - 2].ToString() + list_lines[list_lines.Count - 1].ToString(), Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error); ;
+                            }));
                         }
                     }
 
@@ -14372,11 +14007,6 @@ namespace FFBatch
                 txt_output_subs.Text = folderBrowserDialog1.SelectedPath;
                 txt_output_subs.BackColor = txt_parameters.BackColor;
             }
-        }
-
-        private void button26_Click(object sender, EventArgs e)
-        {
-            btn_clear_list.PerformClick();
         }
 
         private void Combo_ext_sub_mux_SelectedIndexChanged(object sender, EventArgs e)
@@ -15098,8 +14728,8 @@ namespace FFBatch
             boton_cancel_audio.Height = 27;
             boton_cancel_audio.Text = Strings.abort_cap;
             boton_cancel_audio.TextAlign = ContentAlignment.MiddleCenter;
-            boton_cancel_audio.ImageList = img_abort;
-            boton_cancel_audio.Image = img_abort.Images[0];
+            //boton_cancel_audio.ImageList = img_abort;
+            boton_cancel_audio.Image = Resources.Abort_20_png;
             boton_cancel_audio.ImageAlign = ContentAlignment.MiddleRight;
             boton_cancel_audio.Click += new EventHandler(boton_cancel_audio_Click);
 
@@ -15121,8 +14751,8 @@ namespace FFBatch
             boton_show_rec.Top = 174;
             boton_show_rec.Width = 36;
             boton_show_rec.Height = 27;
-            boton_show_rec.ImageList = img_abort;
-            boton_show_rec.Image = img_abort.Images[1];
+            //boton_show_rec.ImageList = img_abort;
+            boton_show_rec.Image = Resources.audio_icon_20_png;
             boton_show_rec.ImageAlign = ContentAlignment.MiddleCenter;
             boton_show_rec.Click += new EventHandler(boton_show_rec_Click);
 
@@ -15314,7 +14944,7 @@ namespace FFBatch
                 process_rec.Start();
                 process_rec.WaitForExit();
                 recording_scr = false;
-                timer1.Stop();
+                //timer1.Stop();
                 this.Invoke(new MethodInvoker(delegate { pic_recording.Visible = false; }));
                 Enable_Controls();
                 working = false;
@@ -16877,7 +16507,7 @@ namespace FFBatch
         {
             //PAUSE while parsing
 
-            if (working == true)
+            if (working == true && multi_running == true)
             {
                 paused = true;
                 int tab = 0;
@@ -17731,8 +17361,8 @@ namespace FFBatch
                             }
                             else
                             {
-                                dg1.Rows.Add(pic_noimg.Image, lines_txt_m3u[i], "", "", out_file, "");
-                                dg_thumbs[dg1.RowCount - 1] = pic_noimg.Image;
+                                dg1.Rows.Add(Resources.pic_noimg, lines_txt_m3u[i], "", "", out_file, "");
+                                dg_thumbs[dg1.RowCount - 1] = Resources.pic_noimg;
                             }
                         }
                     }
@@ -17768,7 +17398,7 @@ namespace FFBatch
                             }
                             //out_file = Path.GetFileNameWithoutExtension(trimm);
                             out_file = string.Empty;
-                            dg1.Rows.Add(pic_noimg.Image, trimm, "", "", out_file, "");                            
+                            dg1.Rows.Add(Resources.pic_noimg, trimm, "", "", out_file, "");                            
                         }
                     }
                 }
@@ -17916,13 +17546,13 @@ namespace FFBatch
                     }
                     catch
                     {
-                        dg_thumbs[dg1.RowCount - 1] = pic_noimg.Image;
+                        dg_thumbs[dg1.RowCount - 1] = Resources.pic_noimg;
                     }
                 }
             }
             else
             {
-                dg_thumbs[dg1.RowCount - 1] = pic_noimg.Image;
+                dg_thumbs[dg1.RowCount - 1] = Resources.pic_noimg;
             }
             //cell_stretch();
 
@@ -18178,11 +17808,11 @@ namespace FFBatch
 
                 foreach (String lin in list_lines)
                 {
-                    //if (lin != null && lin != "") dg1.Rows.Add(pic_noimg.Image, "https://www.youtube.com/watch?v=" + lin.Substring(lin.IndexOf('\u0022' + "url" + '\u0022' + ": " + '\u0022') + 8, 11), "-", "-", "", "");
+                    //if (lin != null && lin != "") dg1.Rows.Add(Resources.pic_noimg, "https://www.youtube.com/watch?v=" + lin.Substring(lin.IndexOf('\u0022' + "url" + '\u0022' + ": " + '\u0022') + 8, 11), "-", "-", "", "");
                     if (lin != null && lin != "")
                     {                        
 
-                        dg1.Rows.Add(pic_noimg.Image, lin, "-", "-", "", "");
+                        dg1.Rows.Add(Resources.pic_noimg, lin, "-", "-", "", "");
                     }
                 }
                 this.Focus();
@@ -18494,8 +18124,8 @@ namespace FFBatch
                             {
                                 form_prog2.lab_err.Text = Strings.errors + " " + errors.ToString();
                                 form_prog2.lab_err.Refresh();
-                                form_prog2.pictureBox1.Visible = true;
-                                form_prog2.pictureBox1.Refresh();
+                                form_prog2.pic_w.Visible = true;
+                                form_prog2.pic_w.Refresh();
                             }
                         }));
                     }
@@ -18540,7 +18170,7 @@ namespace FFBatch
                                     new Thread(() =>
                                     {
                                         Thread.CurrentThread.IsBackground = true;
-                                        try { pic.Load(out_thumb); } catch { dg_thumbs[i] = pic_noimg.Image; }
+                                        try { pic.Load(out_thumb); } catch { dg_thumbs[i] = Resources.pic_noimg; }
                                         dg_thumbs[i] = pic.Image;
                                         dg1.Invoke(new MethodInvoker(delegate
                                         {
@@ -18550,12 +18180,12 @@ namespace FFBatch
                                 }
                                 catch
                                 {
-                                    dg_thumbs[i] = pic_noimg.Image;
+                                    dg_thumbs[i] = Resources.pic_noimg;
                                 }
                             }
                             else
                             {
-                                dg_thumbs[i] = pic_noimg.Image;
+                                dg_thumbs[i] = Resources.pic_noimg;
                             }
                             //cell_stretch();
                         }
@@ -18811,7 +18441,7 @@ namespace FFBatch
             if (Clipboard.GetText() != String.Empty && Clipboard.GetText().ToLower().Contains("http"))
             {
 
-                dg1.Rows.Add(pic_noimg.Image, Clipboard.GetText(), "", "", "", "");
+                dg1.Rows.Add(Resources.pic_noimg, Clipboard.GetText(), "", "", "", "");
                 foreach (DataGridViewRow row in dg1.Rows)
                 {
                     row.ReadOnly = true;
@@ -18972,8 +18602,7 @@ namespace FFBatch
         private void btn_start_m3u_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
+            clear_lbls();
             cancel_queue = false;
             notifyIcon1.Visible = true;
             if (m3u_single_running == true) return;
@@ -19756,11 +19385,17 @@ namespace FFBatch
                                                 break;
                                             }
                                         }
-                                        int progress = Convert.ToInt32(Double.Parse(n_p));
-                                        this.Invoke(new MethodInvoker(delegate
+
+                                        Double testd;
+
+                                        if (Double.TryParse(n_p, out testd))
                                         {
-                                            dg1.Rows[list_index].Cells[5].Value = progress.ToString() + "%";
-                                        }));
+                                            int progress = Convert.ToInt32(Double.Parse(n_p));
+                                            this.Invoke(new MethodInvoker(delegate
+                                            {
+                                                dg1.Rows[list_index].Cells[5].Value = progress.ToString() + "%";
+                                            }));
+                                        }
                                     }
                                     catch { }
                                 }
@@ -20292,7 +19927,7 @@ namespace FFBatch
             {
                 if (row.Cells[5].Value.ToString() == Strings.ready == false && row.Cells[5].Value.ToString() == Strings.success == false)
                 {
-                    row.Cells[0].Value = pic_noimg.Image;
+                    row.Cells[0].Value = Resources.pic_noimg;
                     row.Cells[5].Value = "";
                     row.Cells[5].Style.BackColor = row.DefaultCellStyle.BackColor;
                 }
@@ -20618,12 +20253,12 @@ namespace FFBatch
                             {
                                 out_file = lines[i - 1].Substring(lines[i - 1].LastIndexOf(",") + 1, lines[i - 1].Length - lines[i - 1].LastIndexOf(",") - 1);
 
-                                dg1.Rows.Add(pic_noimg.Image, lines[i], "", "", out_file, "");
+                                dg1.Rows.Add(Resources.pic_noimg, lines[i], "", "", out_file, "");
                             }
                             else
                             {
                                 out_file = Path.GetFileNameWithoutExtension(lines[i]);
-                                dg1.Rows.Add(pic_noimg.Image, lines[i], "", "", out_file, "");
+                                dg1.Rows.Add(Resources.pic_noimg, lines[i], "", "", out_file, "");
                             }
                         }
                     }
@@ -20633,7 +20268,7 @@ namespace FFBatch
                     if (lines[i].ToString().Length > 4 && lines[i].Substring(0, 4).ToLower() == "http")
                     {
                         out_file = Path.GetFileNameWithoutExtension(lines[i]);
-                        dg1.Rows.Add(pic_noimg.Image, lines[i], "", "", out_file, "");
+                        dg1.Rows.Add(Resources.pic_noimg, lines[i], "", "", out_file, "");
                     }
                 }
             }
@@ -20725,8 +20360,7 @@ namespace FFBatch
         private void btn_n_urls_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
+            clear_lbls();
             cancelados_paralelos = false;
             notifyIcon1.Visible = true;
             if (m3u_running == true || m3u_single_running == true) return;
@@ -21658,7 +21292,7 @@ namespace FFBatch
                 }
                 tried_ok = true;
                 this.Invoke(new MethodInvoker(delegate {
-                    btn_try_pr.Image = img_try.Images[1];
+                    btn_try_pr.Image = Resources.try_ok_40_png;
                     this.Cursor = Cursors.Arrow;
                 }));
 
@@ -21716,7 +21350,7 @@ namespace FFBatch
                             }));
                         }
                         catch { }
-                        this.Invoke(new MethodInvoker(delegate { btn_try_pr.Image = img_try.Images[2]; }));
+                        this.Invoke(new MethodInvoker(delegate { btn_try_pr.Image = Resources.try_ok_40_png; }));
                         int n_lines = LB1_o.Items.Count;
 
                         if (unsupported == true)
@@ -21899,7 +21533,7 @@ namespace FFBatch
                         
             this.Invoke(new MethodInvoker(delegate
             {
-                btn_try_pr.Image = img_try.Images[0];
+                btn_try_pr.Image = Resources.try_40_3_png;
             
                 sel_test = listView1.Items[0].SubItems[1].Text + "\\" + listView1.Items[0].Text;
                 if (!File.Exists(sel_test))
@@ -22424,7 +22058,7 @@ namespace FFBatch
                     LB1_o_try.SetSelected(LB1_o_try.Items.Count - 1, true);
                     this.Invoke(new MethodInvoker(delegate
                     {
-                        btn_try_pr.Image = img_try.Images[1];
+                        btn_try_pr.Image = Resources.try_ok_40_png;
                         btn_try_pr.Enabled = true;
                         this.Cursor = Cursors.Arrow;
                         this.Enabled = true;
@@ -22449,7 +22083,7 @@ namespace FFBatch
                     {
                         this.Invoke(new MethodInvoker(delegate
                         {
-                            btn_try_pr.Image = img_try.Images[2];
+                            btn_try_pr.Image = Resources.try_fail_40_png;
                             LB1_o_try.Items.Add("");
                             LB1_o_try.Items.Add(Strings.enc_test_fail);
                             LB1_o_try.TopIndex = LB1_o_try.Items.Count - 1;
@@ -22490,7 +22124,7 @@ namespace FFBatch
                 {
                     LB1_o_try.SetSelected(LB1_o_try.Items.Count - 1, true);
                     this.Cursor = Cursors.Arrow;
-                    btn_try_pr.Image = img_try.Images[1];
+                    btn_try_pr.Image = Resources.try_ok_40_png;
                     btn_try_pr.Enabled = true;
                     this.Enabled = true;
                     frm_output2.Refresh();                    
@@ -22741,7 +22375,7 @@ namespace FFBatch
             try
             {
                 String second_server = String.Empty;
-                if (serv == false) second_server = Environment.NewLine + Environment.NewLine + "(" + Strings.second + " " + Strings.server.ToLower() + ")";
+                if (serv == false) second_server = Environment.NewLine + Environment.NewLine + "(" + Strings.secondary_srv + ")";
 
                 if (Convert.ToInt16(content1.Replace(".", String.Empty).Substring(0, 3)) > Convert.ToInt16(Application.ProductVersion.Replace(".", String.Empty)))
                 {
@@ -22826,11 +22460,6 @@ namespace FFBatch
         {
             pre_quick_queue = Settings.Default.quick_queue;
 
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
-
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
-
             was_started.Text = btn_multi_m.Text;
             if (listView1.Items.Count == 1)
             {
@@ -22839,6 +22468,7 @@ namespace FFBatch
             }
 
             cancelados_paralelos = false;
+            clear_lbls();
 
             if (no_warn_0_dur == false)
             {
@@ -22858,11 +22488,7 @@ namespace FFBatch
                 return;
             }
 
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            if (ff_exists() == false) return;
 
 
             if (ss_time_input.Text != "0:00:00.000" && Settings.Default.quick_queue == false)
@@ -23172,9 +22798,9 @@ namespace FFBatch
             Pg1.Text = "";
             lbl_elapsed.Text = Strings.time_elapsed + " " + "00h:00m:00s";
 
-            if (BG_Multi_M.IsBusy)
+            if (BG_Selected_items.IsBusy)
             {
-                BG_Multi_M.Dispose();
+                BG_Selected_items.Dispose();
                 return;
             }
 
@@ -23184,9 +22810,10 @@ namespace FFBatch
             pic_recording.Visible = false;
             errors_enc = 0;
             start_total_time = 0;
+            //timer1.Start();
             time_n_tasks = 0;
-            timer_tasks.Start();
-            timer1.Start();
+            timer_tasks.Start();            
+            timer_selecs.Enabled = true;
             multi_running = true;
             working = true;
             timer_queue.Enabled = true;
@@ -23266,6 +22893,14 @@ namespace FFBatch
             }
             //End total duration
 
+            //Select all items
+
+            selecs.Clear();
+            foreach (ListViewItem item in listView1.Items)
+            {                
+               selecs.Add(item.Index);
+            }
+
             //Custom item params
             custom_m_params.Clear();
             if (cust_p_col != 0)
@@ -23284,7 +22919,9 @@ namespace FFBatch
             filter_chars();
             lbl_items.Text = "0 " + Strings.of1 + " " + listView1.Items.Count.ToString();
             timer_queue.Enabled = true;
-            BG_Multi_M.RunWorkerAsync();
+            //BG_Multi_M.RunWorkerAsync();
+            all_sel_multis = true;            
+            if (!BG_Selected_items.IsBusy) BG_Selected_items.RunWorkerAsync();
         }
 
         private void textBox2_KeyUp(object sender, KeyEventArgs e)
@@ -24133,6 +23770,7 @@ namespace FFBatch
         }
         private void ct3_save_track_Click(object sender, EventArgs e)
         {
+            
             if (list_tracks.SelectedItems.Count == 1)
             {
                 btn_extract.PerformClick();
@@ -24835,7 +24473,6 @@ namespace FFBatch
         {
             if (e.KeyCode == Keys.Enter) e.SuppressKeyPress = true;
         }
-
         private void btn_skip_main_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
@@ -25023,11 +24660,23 @@ namespace FFBatch
             }
         }
 
+        private void clear_lbls()
+        {
+            lbl_est_size.Text = "";
+            lbl_bitrate.Text = "";
+            lbl_speed.Text = String.Empty;
+            lbl_elapsed.Text = String.Empty;
+            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
+            Pg1.Value = 0;
+            LB_Wait.Visible = false;
+        }
+
         private void btn_extract_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
+            clear_lbls();
+            if (ff_exists() == false) return;
+
 
             if (list_tracks.SelectedItems.Count > 1)
             {
@@ -25035,28 +24684,30 @@ namespace FFBatch
                 return;
             }
 
-            cancel_queue = false;
-
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            cancel_queue = false;            
             
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
             if (list_tracks.SelectedIndices.Count > 1)
             {
                 MessageBox.Show(Strings.only_one, Strings.multiple_tr, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (!is_Bluray_path(list_tracks.Items[0].Text))
+            
+            if (listView1.Items.Count == 1 || listView1.SelectedItems.Count == 1)
             {
-                foreach (ListViewItem file in list_tracks.Items)
-                {
-                    if (!File.Exists(file.Text))
+                bluray_drive = is_Bluray(listView1.Items[0].SubItems[2].Text);
+            }
+
+            if (list_tracks.Items.Count > 0)
+            {
+                if (!is_Bluray_path(list_tracks.Items[0].Text))
                     {
-                        MessageBox.Show(Strings.file_not_found + " " + file.Text, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
+                    foreach (ListViewItem file in list_tracks.Items)
+                    {
+                        if (!File.Exists(file.Text))
+                        {
+                            MessageBox.Show(Strings.file_not_found + " " + file.Text, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
                     }
                 }
             }
@@ -26200,14 +25851,8 @@ namespace FFBatch
         private void multiple_presets_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            
+            clear_lbls();
+            if (ff_exists() == false) return;
 
             String ffm = Path.Combine(Application.StartupPath, "AeroWizard.dll");
             if (!File.Exists(ffm))
@@ -26338,7 +25983,7 @@ namespace FFBatch
             multi_pr2_ext = wizard2.pr2_string_ext;
             multi_pr3 = wizard2.pr3_string;
             multi_pr3_ext = wizard2.pr3_string_ext;
-            ren_multi = wizard2.rename_w;
+            ren_multi = wizard2.rename_w;            
             start_multiple();
         }
         private void BG_Try_multi_DoWork(object sender, DoWorkEventArgs e)
@@ -27289,8 +26934,7 @@ namespace FFBatch
                     Double interval = 0;
                     Decimal est_bitrate = 0;
                     Decimal est_size = 0;
-                    lbl_bitrate.Text = "";
-                    lbl_est_size.Text = "";
+                    
 
                     try
                     {
@@ -27681,15 +27325,8 @@ namespace FFBatch
         private void btn_concat_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
-
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            clear_lbls();
+            if (ff_exists() == false) return;
 
             was_started.Text = btn_concat.Text;
             foreach (ListViewItem file in listView1.Items)
@@ -29534,8 +29171,104 @@ namespace FFBatch
         {
             return (fecha.Month == 12 && fecha.Day >= 6) || (fecha.Month == 1 && fecha.Day <= 2);
         }
+
+        private void load_imgs()
+        {   
+            ImageList tab_imgs = new ImageList();
+            tab_imgs.Images.Add(Resources.FFbatch_logo_oct_2019_ico);
+            tab_imgs.Images.Add(Resources.mux_icon_png);
+            tab_imgs.Images.Add(Resources.subs_icon_png);
+            tab_imgs.Images.Add(Resources.yout_16_2__png);
+            tabControl1.ImageList = tab_imgs;
+            tabControl1.TabPages[0].ImageIndex = 0;
+            tabControl1.TabPages[1].ImageIndex = 1;
+            tabControl1.TabPages[2].ImageIndex = 2;
+            tabControl1.TabPages[3].ImageIndex = 3;
+
+            img_icons.Images.Add(Resources.image_0);
+            img_icons.Images.Add(Resources.image_1);
+            img_icons.Images.Add(Resources.image_2);
+            img_icons.Images.Add(Resources.image_3);
+            img_icons.Images.Add(Resources.image_4);
+            img_icons.Images.Add(Resources.image_5);
+            img_icons.Images.Add(Resources.image_6);
+            img_icons.Images.Add(Resources.image_7);
+
+            img_streams2.Images.Add(Resources.image_streams0);
+            img_streams2.Images.Add(Resources.image_streams1);
+            img_streams2.Images.Add(Resources.image_streams2);
+            img_streams2.Images.Add(Resources.image_streams3);
+            img_streams2.Images.Add(Resources.image_streams4);
+            img_streams2.Images.Add(Resources.image_streams5);
+            img_streams2.Images.Add(Resources.image_streams6);
+
+            chkshut.Image = Resources.Shutdown_26_off_png;
+            btn_save_config.Image = Resources.Save_settings_39_png;
+            btn_load_config.Image = Resources.load_file_v2_png;
+            btn_del_preset.Image = Resources.Delete_18;
+            btn_capture.Image = Resources.Screen_capture_39_png;
+            btn_clear_urls.Image = Resources.clear_list_png;
+            btn_clear_sub_l.Image = Resources.clear_list_png;
+            btn_validate_url.Image = Resources.Check_URLs_v2_png;
+            btn_clean_errors.Image = Resources.clean_urls_png;
+            pic_reading.Image = Resources.pic_reading;
+            pic_reading.ErrorImage = Resources.pic_error;
+            pic_dark.ErrorImage = Resources.pic_error;
+            pic_dark.Image = Resources.pic_dark;
+            imageList2.ColorDepth = ColorDepth.Depth32Bit;
+            imageList2.Images.Add(Resources.folder_network);
+            btn_seq.Image = Resources.btn_seq;
+            btn_multi_m.Image = Resources.btn_multi_m;
+            btn_start_m3u.Image = btn_seq.Image;
+            btn_exit.Image = Resources.btn_exit;
+            btn_all_yt.Image = Resources.down_ch;
+            btn_display_log.Image = Resources.btn_log;            
+            btn_update.Image = Resources.btn_update;
+            pic_warnings.Image = Resources.pic_warnings;
+            pic_no_errors.Image = Resources.pic_no_errors;
+            ct_move_top.Image = item_up.Image;
+            ct_move_bottom.Image = item_down.Image;
+            ctm1_queue.Image = requeue.Image;
+            ct3_up.Image = item_up.Image;
+            ct3_down.Image = item_down.Image;
+            ct3_ready.Image = requeue.Image;
+            btn_add_col.Image = Resources.pic_add_small;
+            pic_live_info.Image = Resources.pic_info2;
+
+            pic_pause.Image = btn_pause.Image;
+            btn_mux.Image = btn_seq.Image;
+            btn_start_m3u.Image = btn_seq.Image;
+            btn_n_urls.Image = btn_multi_m.Image;
+            btn_logs_url.Image = btn_display_log.Image;
+            frm_mux_jobs.btn_logs_url.Image = btn_display_log.Image;
+            frm_mux_jobs.btn_cancel.Image = btn_exit.Image;
+            btn_del_track.Image = btn_exit.Image;
+            btn_cleartracks.Image = btn_clear_list.Image;
+            btn_log_subs.Image = btn_display_log.Image;
+            btn_track_down.Image = item_down.Image;
+            btn_track_up.Image = item_up.Image;
+            btn_stop_m3u8.Image = btn_skip_main.Image;
+        }
+
         private void Form1_Shown(object sender, EventArgs e)
-        {            
+        {
+            //btn_add_col.Image.Save(@"C:\Datos\pic_add_small.png", System.Drawing.Imaging.ImageFormat.Png);
+
+            //for (int i = 0; i < img_streams2.Images.Count; i++)
+            //{
+            //    string file = Path.Combine(@"C:\Datos\img_streams2", $"image_streams{i}.png");
+
+            //    img_streams2.Images[i].Save(file, System.Drawing.Imaging.ImageFormat.Png);
+            //}
+
+            //foreach (string key in img_try.Images.Keys)
+            //{
+            //    string file = Path.Combine(@"c:\Datos\img_try\", key + ".png");
+
+            //    img_try.Images[key].Save(
+            //        file,
+            //        System.Drawing.Imaging.ImageFormat.Png);
+            //}
             if (Settings.Default.dark_mode == false)
             {
                 Task t3 = Task.Run(() =>
@@ -29564,7 +29297,7 @@ namespace FFBatch
             read_saved_path();
             main_progress_bar();
             resize();
-            frmlog_init();
+            frmlog_init();            
 
             foreach (ColumnHeader col in listView1.Columns)
             {
@@ -29592,8 +29325,9 @@ namespace FFBatch
                 File.WriteAllText(path_first, Application.ProductVersion);
                 Settings.Default.first_run = true;
                 Settings.Default.Save();
-                Form2 frm2 = new Form2();
-                frm2.Show(this);                
+                Form2 form2 = new Form2();
+                form2.pic_season.Image = pic_season.Image;
+                form2.Show(this);                
             }
             else
             {
@@ -30391,7 +30125,7 @@ namespace FFBatch
                         timer_watch.Start();
                     }
                 }
-            }            
+            }
         }
 
         private String ffmpeg_name(String err_txt)
@@ -31423,13 +31157,15 @@ namespace FFBatch
 
         private void menu_about_Click(object sender, EventArgs e)
         {
-            Form2 form2 = new Form2();            
+            Form2 form2 = new Form2();
+            form2.pic_season.Image = pic_season.Image;
             form2.Show(this);
         }
 
         private void menu_settings_Click(object sender, EventArgs e)
         {
             pr_default.Text = txt_parameters.Text;
+            Form3 form3 = new Form3();
             form3.btn_cancel.Image = btn_exit.Image;
             form3.StartPosition = FormStartPosition.CenterParent;
             form3.lbl_ff_ver.Text = btn_change_ff.Text.Replace("FFmpeg version", Strings.version);
@@ -31563,6 +31299,10 @@ namespace FFBatch
                 frm_pr.ctm_move.Items[0].Image = ct_move_top.Image;
                 frm_pr.ctm_move.Items[1].Image = ct_move_bottom.Image;
                 frm_pr.btn_cancel.Image = btn_exit.Image;
+                frm_pr.btn_inc_font.Image = btn_inc_font.Image;
+                frm_pr.btn_decr_font.Image = btn_decr_font.Image;
+                frm_pr.item_down.Image = item_down.Image;
+                frm_pr.item_up.Image = item_up.Image;
                 frm_pr.ShowDialog();
                 if (frm_pr.saved == true) btn_load_config.PerformClick();
                 return;
@@ -31629,12 +31369,17 @@ namespace FFBatch
             if (form3.chk_prog_color.Checked == true)
             {
                 Settings.Default.cust_prog_col = true;
+                Settings.Default.pg1_back_col = form3.pic_pg1_col.BackColor;
                 Settings.Default.prog_col = form3.pic_prog_color.BackColor;
                 progressColor = form3.pic_prog_color.BackColor;
+                Pg1.BarColor = OscurecerColor(form3.pic_pg1_col.BackColor, 0.20f);
+                Pg1.BarColorEnd = AclararColor(form3.pic_pg1_col.BackColor, 0.25f);
+                Pg1.CustomDrawing = true;
             }
             else
             { 
                 Settings.Default.cust_prog_col = false;
+                Pg1.CustomDrawing = false;
             }
 
             if (form3.chk_resize.Checked == true) Settings.Default.no_resize = true;
@@ -31679,6 +31424,8 @@ namespace FFBatch
                 Form27 frm27 = new Form27();
                 frm27.StartPosition = FormStartPosition.CenterParent;
                 frm27.btn_cancel.Image = btn_exit.Image;
+                frm27.btn_decr_font.Image = btn_decr_font.Image;
+                frm27.btn_inc_font.Image = btn_inc_font.Image;
                 frm27.ShowDialog();
                 if (frm27.desc_pr.Length > 0)
                 {
@@ -33107,9 +32854,10 @@ namespace FFBatch
             form4.ShowDialog(this);
             if (form4.cancel_filter == true) return;
 
-            btn_undo_filter.ImageList = img_undo;
-            btn_undo_filter.ImageKey = "undo_20.png";
-
+            //btn_undo_filter.ImageList = img_undo;
+            //btn_undo_filter.ImageKey = "undo_20.png";
+            btn_undo_filter.Image = Resources.undo_20_png;
+            
             unfilter_lv1.Clear();
             filtered_lv1.Clear();
             unfilter_lv1.SmallImageList = imageList2;
@@ -33117,8 +32865,8 @@ namespace FFBatch
             //Backup current listView1
             this.Cursor = Cursors.WaitCursor;
 
-            filtered_lv1.Clear();
-            unfilter_lv1.Clear();
+            //filtered_lv1.Clear();
+            //unfilter_lv1.Clear();
 
             //Backup listview1
 
@@ -33131,8 +32879,8 @@ namespace FFBatch
             unfilter_lv1.Items.AddRange((from ListViewItem item in listView1.Items
                                          select (ListViewItem)item.Clone()).ToArray());
 
-            filtered_lv1.Items.AddRange((from ListViewItem item in listView1.Items
-                                         select (ListViewItem)item.Clone()).ToArray());
+            //filtered_lv1.Items.AddRange((from ListViewItem item in listView1.Items
+              //                               select (ListViewItem)item.Clone()).ToArray());
 
             this.Cursor = Cursors.Arrow;
             //End backup current lisView1
@@ -33156,13 +32904,15 @@ namespace FFBatch
                         if ((listView1.Items[n].SubItems[5].Text == form4.filter_value) == false && form4.filter_action == Strings.keep)
                         {
                             listView1.Items[n].Remove();
-                            filtered_lv1.Items[n].Remove();
+                            //filtered_lv1.Items[n].Remove();
                             n = n - 1;
                         }
                     }
                 }
 
                 if (form4.remove_invalid == true) btn_clean_list.PerformClick();
+                filtered_lv1.Items.AddRange((from ListViewItem item in listView1.Items
+                                           select (ListViewItem)item.Clone()).ToArray());
                 lbl_items.Text = listView1.Items.Count + " " + Strings.files;
                 calc_list_dur();
                 calc_list_size();
@@ -33189,12 +32939,8 @@ namespace FFBatch
                 {
                     if (ni > 2500)
                     {
-                        pg_adding.Value = pg_adding.Value + 1;
-                        this.Invoke(new MethodInvoker(delegate
-                        {
-                            TaskbarProgress.SetValue(this.Handle, pg_adding.Value, pg_adding.Maximum);
-                        }));
-                        
+                        pg_adding.Value = pg_adding.Value + 1;                        
+                        TaskbarProgress.SetValue(this.Handle, pg_adding.Value, pg_adding.Maximum);                        
                         txt_adding_p.Text = (pg_adding.Value * 100 / ni).ToString() + "%";
                         txt_adding_p.Refresh();
                         LB_Wait.Refresh();
@@ -33204,7 +32950,7 @@ namespace FFBatch
                     if (Path.GetExtension(listView1.Items[n].Text).ToLower() == "." + form4.filter_value.ToLower() && form4.filter_action == Strings.remove)
                     {
                         listView1.Items[n].Remove();
-                        filtered_lv1.Items[n].Remove();
+                        //filtered_lv1.Items[n].Remove();
                         n = n - 1;
                     }
                     else
@@ -33212,7 +32958,7 @@ namespace FFBatch
                         if ((Path.GetExtension(listView1.Items[n].Text).ToLower() == "." + form4.filter_value.ToLower()) == false && form4.filter_action == Strings.keep)
                         {
                             listView1.Items[n].Remove();
-                            filtered_lv1.Items[n].Remove();
+                            //filtered_lv1.Items[n].Remove();
                             n = n - 1;
                         }
                     }
@@ -33223,8 +32969,10 @@ namespace FFBatch
                 txt_adding_p.Visible = false;
                 pg_adding.Value = 0;
                 LB_Wait.Text = String.Empty;
-                this.Invoke(new MethodInvoker(delegate { TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress); }));
+                TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
                 listView1.EndUpdate();
+                filtered_lv1.Items.AddRange((from ListViewItem item in listView1.Items
+                                             select (ListViewItem)item.Clone()).ToArray());
                 lbl_items.Text = listView1.Items.Count + " " + Strings.files;
                 calc_list_dur();
                 calc_list_size();
@@ -33269,12 +33017,8 @@ namespace FFBatch
                 {
                     if (ni > 5000)
                     {
-                        pg_adding.Value = pg_adding.Value + 1;
-                        this.Invoke(new MethodInvoker(delegate
-                        {
-                            TaskbarProgress.SetValue(this.Handle, pg_adding.Value, pg_adding.Maximum);
-                        }));
-                        
+                        pg_adding.Value = pg_adding.Value + 1;                        
+                        TaskbarProgress.SetValue(this.Handle, pg_adding.Value, pg_adding.Maximum);
                         txt_adding_p.Text = (pg_adding.Value * 100 / ni).ToString() + "%";
                         txt_adding_p.Refresh();
                         LB_Wait.Refresh();
@@ -33287,7 +33031,7 @@ namespace FFBatch
                     if (size >= compare && form4.filter_action == Strings.remove)
                     {
                         listView1.Items[n].Remove();
-                        filtered_lv1.Items[n].Remove();
+                        //filtered_lv1.Items[n].Remove();
                         n = n - 1;
                     }
                     else
@@ -33295,13 +33039,13 @@ namespace FFBatch
                         if (size < compare && form4.filter_action == Strings.keep)
                         {
                             listView1.Items[n].Remove();
-                            filtered_lv1.Items[n].Remove();
+                            //filtered_lv1.Items[n].Remove();
                             n = n - 1;
                         }
                     }
                 }
                 listView1.EndUpdate();
-                this.Invoke(new MethodInvoker(delegate { TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress); }));
+                TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
                 this.Cursor = Cursors.Arrow;
 
                 if (form4.remove_invalid == true) btn_clean_list.PerformClick();
@@ -33452,20 +33196,20 @@ namespace FFBatch
                 }
                 String ftype = "metadata";
                 BG_Vfilter.RunWorkerAsync(argument: ftype);
-            }
-
-            lbl_items.Text = listView1.Items.Count + " " + Strings.files;
-            calc_list_dur();
-            calc_list_size();
+            }            
+            //lbl_items.Text = listView1.Items.Count + " " + Strings.files;
+            //calc_list_dur();
+            //calc_list_size();            
         }
 
         private void btn_undo_filter_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
+            //foreach (ListViewItem st in filtered_lv1.Items) MessageBox.Show(st.Text);
             LB_Wait.Visible = false;
-            if (btn_undo_filter.ImageKey == "undo_20.png")
-            {
-                btn_undo_filter.ImageKey = "redo_20.png";
+            if (redo == true)
+            {             
+                btn_undo_filter.Image = Resources.redo_20_png;             
                 tool_undo_filter.SetToolTip(this.btn_undo_filter, Strings.r_fil);
 
                 //Fill with original listview items
@@ -33473,8 +33217,8 @@ namespace FFBatch
                 listView1.Items.AddRange((from ListViewItem item in unfilter_lv1.Items select (ListViewItem)item.Clone()).ToArray());
             }
             else
-            {
-                btn_undo_filter.ImageKey = "undo_20.png";
+            {                
+                btn_undo_filter.Image = Resources.undo_20_png;             
                 tool_undo_filter.SetToolTip(this.btn_undo_filter, Strings.undo_fil);
                 btn_undo_filter.Refresh();
 
@@ -33482,7 +33226,7 @@ namespace FFBatch
                 listView1.Items.Clear();
                 listView1.Items.AddRange((from ListViewItem item in filtered_lv1.Items select (ListViewItem)item.Clone()).ToArray());
             }
-
+            redo = !redo;
             lbl_items.Text = listView1.Items.Count + " " + Strings.files;
             calc_list_dur();
             calc_list_size();
@@ -33528,12 +33272,7 @@ namespace FFBatch
             String select_stream = String.Empty;
 
             if (ftype == "file_bitrate")
-            {
-                if (Settings.Default.quick_queue)
-                {
-                    MessageBox.Show(Strings.filter_not_qfl);
-                    return;
-                }
+            {  
                 this.Invoke(new MethodInvoker(delegate
                 {
                     LB_Wait.Text = Strings.app_f;
@@ -33703,7 +33442,7 @@ namespace FFBatch
                             listView1.Items.Clear();
                             LB_Wait.Visible = false;
                             btn_undo_filter.Enabled = true;
-                            btn_undo_filter.ImageKey = "undo_20.png";
+                            btn_undo_filter.Image = Resources.undo_20_png;
                             btn_undo_filter.PerformClick();
                             btn_undo_filter.Enabled = false;
 
@@ -34034,6 +33773,8 @@ namespace FFBatch
                 lbl_size.Visible = true;
                 lbl_size.Refresh();
             }));
+            filtered_lv1.Items.AddRange((from ListViewItem item in listView1.Items
+                                         select (ListViewItem)item.Clone()).ToArray());
             calc_list_dur();
             calc_list_size();
         }
@@ -34600,11 +34341,7 @@ namespace FFBatch
 
         private void menu_two_pass_wizard_Click(object sender, EventArgs e)
         {
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            if (ff_exists() == false) return;
 
             String ffm = Path.Combine(Application.StartupPath, "AeroWizard.dll");
             if (!File.Exists(ffm))
@@ -34814,11 +34551,7 @@ namespace FFBatch
         private void btn_try_pr_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            if (ff_exists() == false) return;
 
             if (listView1.Items.Count == 0)
             {
@@ -35866,7 +35599,7 @@ namespace FFBatch
                 {
                     //this.Enabled = false;
                     btn_cancel_validate.Enabled = true;
-                    dg1.Rows.Add(pic_noimg.Image, copied, "", "", "", "");
+                    dg1.Rows.Add(Resources.pic_noimg, copied, "", "", "", "");
                     if (BG_Single_yt.IsBusy) return; //BG_Single_yt.Dispose();
                     else BG_Single_yt.RunWorkerAsync();
                 }
@@ -36035,7 +35768,7 @@ namespace FFBatch
 
             dg_thumbs.Initialize();
 
-            Image noImage = pic_noimg.Image;
+            Image noImage = Resources.pic_noimg;
 
             for (int i = 0; i < rowCount; i++)
                 dg_thumbs[i] = noImage;
@@ -36476,8 +36209,8 @@ namespace FFBatch
 
                                     formProg.lab_err.Refresh();
 
-                                    formProg.pictureBox1.Visible = true;
-                                    formProg.pictureBox1.Refresh();
+                                    formProg.pic_w.Visible = true;
+                                    formProg.pic_w.Refresh();
                                 }));
                             }
                             catch
@@ -36875,2326 +36608,2334 @@ namespace FFBatch
             ct_paste_m3u.PerformClick();
         }
 
-        private void BG_Multi_M_DoWork(object sender, DoWorkEventArgs e)
-        {
-            warn_enc = 0;
-            String hw_decode = String.Empty;
-
-            cb_hwdecode.Invoke(new MethodInvoker(delegate
-            {
-                if (cb_hwdecode.Items.Count > 0)
-                {
-                    if (cb_hwdecode.SelectedItem.ToString() != "none")
-                    {
-                        hw_decode = "-hwaccel " + cb_hwdecode.SelectedItem.ToString();
-                    }
-                }
-                else
-                {
-                    cb_hwdecode.Items.Add("none");
-                    cb_hwdecode.SelectedIndex = 0;
-                }
-            }));
-
-            procs.Clear();
-            multi_logs.Clear();
-            multi_params.Clear();
-            multi_preins.Clear();
-            multi_speeds.Clear();
-            multi_fps.Clear();
-
-            lbl_speed.Invoke(new MethodInvoker(delegate
-            {
-                lbl_speed.Text = "";
-            }));
-
-            List<string> destis = new List<string>();
-            //List<string> list_lines = new List<string>();
-            list_lines.Clear();
-            list_successful_m.Clear();
-            list_failed_m.Clear();
-
-            for (int ii = 0; ii < listView1.Items.Count; ii++)
-            {
-                procs.Add("proc_urls_" + ii.ToString(), new Process());
-                destis.Add("destis_" + ii.ToString());
-                multi_logs.Add("log_n_" + ii.ToString(), "");
-                multi_params.Add("path_n_" + ii.ToString(), "");
-                multi_preins.Add("preins_n_" + ii.ToString(), "");
-            }
-
-            listView1.Invoke(new MethodInvoker(delegate
-            {
-                foreach (ListViewItem item in listView1.Items)
-                {
-                    multi_speeds.Add("0");
-                    multi_fps.Add("0");
-                }
-                Pg1.Text = "0%";
-            }));
-
-            opened_m = false;
-            aborted = false;
-            Decimal tot_frames2 = 0;
-            int current_f = 0;
-            warn_space = true;
-            Type ts = Type.GetTypeFromProgID("Shell.Application");
-            dynamic shell = Activator.CreateInstance(ts);
-
-            Disable_Controls();
-            this.Invoke(new MethodInvoker(delegate
-            {
-                btn_add_files.Enabled = true;
-            }));
-
-            ParallelOptions par_op = new ParallelOptions();
-            CancellationTokenSource cts = new CancellationTokenSource();
-            par_op.CancellationToken = cts.Token;
-            par_op.MaxDegreeOfParallelism = Convert.ToInt16(n_threads.Value);
-
-            IEnumerable<int> items_lv = Enumerable.Range(0, listView1.Items.Count);
-            ParallelLoopResult result = new ParallelLoopResult();
-
-            // Avoid slow threadpool threads start (bodies block waiting for ffmpeg)
-            int tp_minW, tp_minIO;
-            ThreadPool.GetMinThreads(out tp_minW, out tp_minIO);
-            if (tp_minW < par_op.MaxDegreeOfParallelism + 2) ThreadPool.SetMinThreads(par_op.MaxDegreeOfParallelism + 2, tp_minIO);
-
-            int current = 0;
-            object lockCurrent = new object();
-            object lockSpace = new object();   // only to serialize low space warning
-
-            try
-            {
-                result = Parallel.ForEach(Partitioner.Create(items_lv, EnumerablePartitionerOptions.NoBuffering), par_op, (file_int2) =>
-                {
-                    int file_int = 0;
-                    lock (lockCurrent)
-                    {
-                        file_int = current;
-                        current++;
-                    }
-
-                    if (cancelados_paralelos == true || aborted == true)
-                    {
-                        cts.Cancel();
-                        timer1.Stop();
-                        timer_tasks.Stop();
-                        working = false;
-                        multi_running = false;
-                        return;
-                    }
-
-                    Boolean skipped = false;
-                    String item_capture_time = String.Empty;
-                    String fullPath = "";
-
-                    DateTime file_crea = new DateTime();
-                    DateTime file_written = new DateTime();
-                    DateTime file_modif = new DateTime();
-
-                    Double total_prog = 0;
-                    Double row_duration = 0;
-                    Double dur_rpl = 0;
-                    String pre_file_dur = String.Empty;
-                    Boolean valid_prog2 = false;
-                    TimeSpan time2;
-                    int space_timer = 0;
-                    String avs_out = "";
-                    Boolean status = false;
-                    String dur_fbit = "";
-                    Boolean use_curr_dir = false;
-
-                    listView1.Invoke(new MethodInvoker(delegate
-                    {
-                        pre_file_dur = listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text;
-                        if (listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text == Strings.skipped) skipped = true;
-                        if (listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text == Strings.success || listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text == Strings.skipped) status = true;
-                        else status = false;
-
-                        if (TimeSpan.TryParse(listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text, out time2))
-                        {
-                            row_duration = TimeSpan.Parse(listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text).TotalSeconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
-                            dur_rpl = TimeSpan.Parse(listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text).TotalSeconds;
-                            dur_fbit = listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text;
-                            valid_prog2 = true;
-                        }
-                        else
-                        {
-                            row_duration = 0;
-                            dur_fbit = "0K";
-                            valid_prog2 = false;
-                        }
-
-                        fullPath = listView1.Items[Convert.ToInt32(file_int)].SubItems[1].Text + "\\" + listView1.Items[Convert.ToInt32(file_int)].Text;
-                        if (!File.Exists(fullPath))
-                        {
-                            listView1.Items[Convert.ToInt32(file_int)].SubItems[1].Text = Strings.file_not_f;
-                            return;
-                        }
-                        if (fullPath.Substring(fullPath.Length - 3, 3).ToLower() == "avs")
-                        {
-                            avs_out = Path.GetDirectoryName(fullPath) + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "." + txt_format.Text;
-                            if (!File.Exists(avs_out)) avs_out = fullPath;
-                        }
-
-                        file_crea = File.GetCreationTime(fullPath);
-                        file_written = File.GetLastWriteTime(fullPath);
-                        file_modif = File.GetLastAccessTime(fullPath);
-
-                    }));
-
-                    if (skipped == true)
-                    {
-                        Interlocked.Increment(ref current_f);
-                        this.Invoke(new MethodInvoker(delegate
-                        {
-                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
-                            lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + listView1.Items.Count.ToString();
-                        }));
-                        return;
-                    }
-
-                    String ffm = Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
-
-                    // Average frames
-                    //int fframes = 0;
-                    Decimal dec = 0;
-                    try
-                    {
-                        String ff_frames = String.Empty;
-
-                        Process get_frames = new Process();
-                        get_frames.StartInfo.FileName = Path.Combine(Application.StartupPath, "mediainfo.exe");
-                        String ffprobe_frames = "--Output=" + '\u0022' + "General;%FrameCount%" + '\u0022';
-                        get_frames.StartInfo.Arguments = ffprobe_frames + " " + '\u0022' + fullPath + '\u0022';
-                        get_frames.StartInfo.RedirectStandardOutput = true;
-                        get_frames.StartInfo.UseShellExecute = false;
-                        get_frames.StartInfo.CreateNoWindow = true;
-                        get_frames.EnableRaisingEvents = true;
-                        get_frames.Start();
-
-                        ff_frames = get_frames.StandardOutput.ReadLine();
-                        get_frames.WaitForExit(3000);
-
-                        if (get_frames.ExitCode == 0)
-                        {
-                            if (ff_frames != null)
-                            {
-                                Decimal decc;
-                                if (Decimal.TryParse(ff_frames, out decc))
-                                {
-                                    dec = decimal.Parse(ff_frames);
-                                    if (dec.ToString().Substring(dec.ToString().Length - 1, 1) == "0") dec = dec / 10;
-                                }
-                            }
-                            else
-                            {
-                                dec = 0;
-                            }
-
-                            get_frames.Dispose();
-                            lock (lockCurrent) { tot_frames2 = tot_frames2 + dec; }
-
-                            DateTime time0;
-                            Double ss_secs = 0;
-                            this.Invoke(new MethodInvoker(delegate
-                            {
-                                if (DateTime.TryParse(ss_time_input.Text, out time0))
-                                {
-                                    TimeSpan testt;
-                                    if (TimeSpan.TryParse(listView1.Items[file_int].SubItems[3].Text, out testt))
-                                    {
-                                        ss_secs = TimeSpan.Parse(ss_time_input.Text).TotalSeconds / TimeSpan.Parse(listView1.Items[file_int].SubItems[3].Text).TotalSeconds;
-                                    }
-                                }
-                                lock (lockCurrent)
-                                {
-                                    Decimal tesd;
-                                    if (ss_secs > 0) tot_frames2 = tot_frames2 - (dec * (decimal)ss_secs);
-                                }
-                            }));
-                        }
-                    }
-                    catch
-                    {
-                        dec = 0;
-                    }
-
-                    // End average frames
-
-                    //Begin Shifting
-                    String shifting = "";
-                    if (chk_shift.Checked == true)
-                    {
-                        shifting = " -itsoffset " + Num_Shift.Value.ToString().Replace(",", ".") + " -i " + '\u0022' + fullPath + '\u0022' + " -map 1:v -map 0:a ";
-                    }
-
-                    //End Shifting
-
-                    //Change Volume
-                    String change_vol = "";
-                    if (chk_vol.Checked == true)
-                    {
-                        change_vol = "-filter:a " + '\u0022' + "volume=" + vol_ch.Value.ToString() + "dB " + '\u0022' + " ";
-                    }
-                    //End change volume
-
-                    if (txt_path_main.Text.Contains(".\\"))
-                    {
-                        if (txt_path_main.Text != ".\\")
-                        {
-                            destis[file_int] = fullPath.Substring(0, fullPath.LastIndexOf('\\')) + txt_path_main.Text.Replace(".", String.Empty);
-                        }
-                        else
-                        {
-                            destis[file_int] = Path.GetDirectoryName(fullPath);
-                        }
-                    }
-                    else
-                    {
-                        if (chk_recreate.CheckState == CheckState.Checked)
-                        {
-                            String pre_dest = Path.GetDirectoryName(fullPath);
-                            if (pre_dest.Substring(0, 2) == "\\\\") destis[file_int] = Path.Combine(txt_path_main.Text, pre_dest.Substring(2, pre_dest.Length - 2));
-                            else destis[file_int] = Path.Combine(txt_path_main.Text, pre_dest.Substring(3, pre_dest.Length - 3));
-
-                        }
-                        else
-                        {
-                            destis[file_int] = txt_path_main.Text;
-                        }
-                    }
-                    if (!Directory.Exists(destis[file_int]))
-                    {
-                        Directory.CreateDirectory(destis[file_int]);
-                    }
-                    multi_dest = destis[file_int];
-
-                    String pre_ss = "";
-                    if (TimeSpan.Parse(ss_time_input.Text).TotalSeconds != 0)
-                    {
-                        pre_ss = " -ss " + ss_time_input.Text;
-                    }
-
-                    String suffix_l = ""; add_suffix = "";
-                    if (chk_suffix.Checked == true && txt_suffix.Text != String.Empty)
-                    {
-                        suffix_l = txt_suffix.Text; add_suffix = suffix_l;
-                        n_th_suffix = suffix_l;
-                    }
-
-                    String ext_output1 = txt_format.Text;
-                    if (txt_format.Text.Length == 0)
-                    {
-                        ext_output1 = Path.GetExtension(fullPath);
-                    }
-                    else
-                    {
-                        ext_output1 = "." + txt_format.Text;
-                    }
-                    n_th_source_ext = ext_output1;
-
-                    if (txt_format.Text == "nul") ext_output1 = "nul";
-
-                    var tmp = procs["proc_urls_" + file_int.ToString()];
-                    var n_logs = multi_logs["log_n_" + file_int.ToString()];
-                    var tmp_params = multi_params["path_n_" + file_int.ToString()];
-                    tmp_params = txt_parameters.Text;
-                    var tmp_preins = multi_preins["preins_n_" + file_int.ToString()];
-                    if (txt_pre_input.Text != "")
-                    {
-                        tmp_preins = txt_pre_input.Text;
-                    }
-
-                    //Custom item parameters
-                    if (cust_p_col != 0)
-                    {
-                        try
-                        {
-                            if (custom_m_params[file_int] != "-")
-                            {
-                                int start = custom_m_params[file_int].LastIndexOf("[[");
-                                int end = custom_m_params[file_int].LastIndexOf("]]");
-                                int cut = end - start + 3;
-                                int length = custom_m_params[file_int].Length;
-                                tmp_params = custom_m_params[file_int].Substring(0, length - cut);
-
-                                if (start != -1 && end != -1)
-                                {
-                                    ext_output1 = "." + custom_m_params[file_int].Substring(start + 2, cut - 5);
-                                    n_th_source_ext = ext_output1;
-                                }
-
-                                int start2 = custom_m_params[file_int].LastIndexOf("{{");
-                                int end2 = custom_m_params[file_int].LastIndexOf("}}");
-                                int cut2 = end2 - start2 + 2;
-                                if (start2 != -1 && end2 != -1)
-                                {
-                                    tmp_preins = custom_m_params[file_int].Substring(start2 + 2, cut2 - 4);
-                                }
-                            }
-                        }
-                        catch { }
-                    }
-                    //End custom item parameters
-
-
-                    String file2 = fullPath;
-                    if (tmp_params.Contains("%fn"))
-                    {
-                        if (tmp_params.Contains("%fn"))
-                        {
-                            tmp_params = tmp_params.Replace("%fn", Path.GetFileNameWithoutExtension(file2));
-                            use_curr_dir = true;
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%fn"))
-                    {
-                        if (tmp_preins.Contains("%fn"))
-                        {
-                            tmp_preins = tmp_preins.Replace("%fn", Path.GetFileNameWithoutExtension(file2));
-                        }
-                    }
-
-                    if (tmp_params.Contains("%fp"))
-                    {
-                        if (tmp_params.Contains("%fp"))
-                        {
-                            tmp_params = tmp_params.Replace("%fp", Path.GetDirectoryName(file2));
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%fp"))
-                    {
-                        if (tmp_preins.Contains("%fp"))
-                        {
-                            tmp_preins = tmp_preins.Replace("%fp", Path.GetDirectoryName(file2));
-                        }
-                    }
-
-                    if (tmp_params.Contains("%ff"))
-                    {
-                        if (tmp_params.Contains("%ff"))
-                        {
-                            tmp_params = tmp_params.Replace("%ff", Path.GetFileName(file2));
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%ff"))
-                    {
-                        if (tmp_preins.Contains("%ff"))
-                        {
-                            tmp_preins = tmp_preins.Replace("%ff", Path.GetFileName(file2));
-                        }
-                    }
-
-                    String dur_secs = dur_rpl.ToString();
-                    String to_replace = String.Empty;
-                    Double result2 = 0;
-
-                    while (tmp_params.Contains("%fdur"))
-                    {
-
-                        if (tmp_params.Contains("%fdur"))
-                        {
-                            to_replace = "";
-
-                            int operador = tmp_params.LastIndexOf("%fdur") + 5;
-                            int length = 0;
-                            int limit = tmp_params.Length - operador;
-
-                            for (int ii = 0; ii < limit; ii++)
-                            {
-                                if (IsDigitsOnly(tmp_params.Substring(operador + ii, 1)))
-                                {
-                                    length = ii + 1;
-                                }
-                                else break;
-                            }
-
-                            to_replace = tmp_params.Substring(tmp_params.LastIndexOf("%fdur"), 5 + length);
-                            result2 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fdur", dur_secs), null));
-                            tmp_params = ReplaceLastOccurrence(tmp_params, to_replace, Math.Round(result2).ToString());
-                        }
-                    }
-
-                    while (tmp_preins.Contains("%fdur"))
-                    {
-
-                        if (tmp_preins.Contains("%fdur"))
-                        {
-                            to_replace = "";
-
-                            int operador = tmp_preins.LastIndexOf("%fdur") + 5;
-                            int length = 0;
-                            int limit = tmp_preins.Length - operador;
-
-                            for (int ii = 0; ii < limit; ii++)
-                            {
-                                if (IsDigitsOnly(tmp_preins.Substring(operador + ii, 1)))
-                                {
-                                    length = ii + 1;
-                                }
-                                else break;
-                            }
-
-                            to_replace = tmp_preins.Substring(tmp_preins.LastIndexOf("%fdur"), 5 + length);
-                            result2 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fdur", dur_secs), null));
-                            tmp_preins = ReplaceLastOccurrence(tmp_preins, to_replace, Math.Round(result2).ToString());
-                        }
-                    }
-
-                    //Bitrate variable
-
-                    dur_secs = get_bitrate(file2, dur_fbit).ToString();
-                    to_replace = String.Empty;
-
-                    while (tmp_params.Contains("%fbitr"))
-                    {
-                        if (tmp_params.Contains("%fbitr"))
-                        {
-                            to_replace = "";
-
-                            int operador = tmp_params.LastIndexOf("%fbitr") + 6;
-                            int length = 0;
-                            int limit = tmp_params.Length - operador;
-
-                            for (int ii = 0; ii < limit; ii++)
-                            {
-                                if (IsDigitsOnly(tmp_params.Substring(operador + ii, 1)))
-                                {
-                                    length = ii + 1;
-                                }
-                                else break;
-                            }
-
-                            to_replace = tmp_params.Substring(tmp_params.LastIndexOf("%fbitr"), 6 + length);
-
-                            Double result0 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fbitr", dur_secs), null));
-                            tmp_params = ReplaceLastOccurrence(tmp_params, to_replace, Math.Round(result0).ToString() + "K");
-                        }
-                    }
-
-                    while (tmp_preins.Contains("%fbitr"))
-                    {
-                        if (tmp_preins.Contains("%fbitr"))
-                        {
-                            to_replace = "";
-
-                            int operador = tmp_preins.LastIndexOf("%fbitr") + 6;
-                            int length = 0;
-                            int limit = tmp_preins.Length - operador;
-
-                            for (int ii = 0; ii < limit; ii++)
-                            {
-                                if (IsDigitsOnly(tmp_preins.Substring(operador + ii, 1)))
-                                {
-                                    length = ii + 1;
-                                }
-                                else break;
-                            }
-
-                            to_replace = tmp_preins.Substring(tmp_preins.LastIndexOf("%fbitr"), 6 + length);
-
-                            Double result0 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fbitr", dur_secs), null));
-                            tmp_preins = ReplaceLastOccurrence(tmp_preins, to_replace, Math.Round(result0).ToString() + "K");
-                        }
-                    }
-
-                    //End bitrate variable
-
-                    //Target size
-                    if (tmp_params.Contains("[[target_size="))
-                    {
-                        int f = tmp_params.IndexOf("[[target_size=") + 14;
-                        int mb = tmp_params.IndexOf("MB");
-                        int l = tmp_params.IndexOf("Kbps]]");
-                        Double target_mb = Convert.ToDouble(tmp_params.Substring(f, mb - f));
-                        String aud_bitr = tmp_params.Substring(mb + 3, l - mb - 3);
-                        String replaced = get_bitrate_target(target_mb, dur_rpl, Convert.ToDecimal(aud_bitr)).ToString();
-                        to_replace = tmp_params.Substring(f - 14, l - f + 14 + 6);
-                        tmp_params = tmp_params.Replace(to_replace, replaced);
-                    }
-                    //End target size
-
-                    if (tmp_params.Contains("%fd"))
-                    {
-                        if (tmp_params.Contains("%fd"))
-                        {
-                            var dirName = new DirectoryInfo(Path.GetDirectoryName(file2)).Name;
-                            tmp_params = tmp_params.Replace("%fd", dirName);
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%fd"))
-                    {
-                        if (tmp_preins.Contains("%fd"))
-                        {
-                            var dirName = new DirectoryInfo(Path.GetDirectoryName(file2)).Name;
-                            tmp_preins = tmp_preins.Replace("%fd", dirName);
-                        }
-                    }
-
-                    if (tmp_params.Contains("%1"))
-                    {
-                        if (tmp_params.Contains("%1"))
-                        {
-                            file2 = file2.Replace("\\", "\\\\\\\\");
-                            file2 = file2.Replace(":", ":" + "\\\\");
-                            tmp_params = tmp_params.Replace("%1", '\u0022' + file2 + '\u0022');
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%1"))
-                    {
-                        if (tmp_preins.Contains("%1"))
-                        {
-                            file2 = file2.Replace("\\", "\\\\\\\\");
-                            file2 = file2.Replace(":", ":" + "\\\\");
-                            tmp_preins = tmp_preins.Replace("%1", '\u0022' + file2 + '\u0022');
-                        }
-                    }
-
-                    if (tmp_params.Contains("%2"))
-                    {
-                        if (tmp_params.Contains("%2"))
-                        {
-                            file2 = file2.Replace("\\", "\\\\\\\\");
-                            file2 = file2.Replace(":", ":" + "\\\\");
-                            tmp_params = tmp_params.Replace("%2", '\u0022' + Path.Combine(Path.GetDirectoryName(file2), Path.GetFileNameWithoutExtension(file2)) + '\u0022');
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%2"))
-                    {
-                        if (tmp_preins.Contains("%2"))
-                        {
-                            file2 = file2.Replace("\\", "\\\\\\\\");
-                            file2 = file2.Replace(":", ":" + "\\\\");
-                            tmp_preins = tmp_preins.Replace("%2", '\u0022' + Path.Combine(Path.GetDirectoryName(file2), Path.GetFileNameWithoutExtension(file2)) + '\u0022');
-                        }
-                    }
-
-                    //New variables for filters
-
-                    if (tmp_params.Contains("%pff"))
-                    {
-                        if (tmp_params.Contains("%pff"))
-                        {
-                            file2 = file2.Replace("\\", "/\\");
-                            file2 = file2.Replace(":", "\\\\://\\");
-
-                            tmp_params = tmp_params.Replace("%pff", Path.GetDirectoryName(file2));
-                        }
-                    }
-
-                    if (tmp_params.Contains("%f1"))
-                    {
-                        if (tmp_params.Contains("%f1"))
-                        {
-                            file2 = file2.Replace("\\", "/\\");
-                            file2 = file2.Replace(":", "\\\\:");
-
-                            tmp_params = tmp_params.Replace("%f1", file2);
-                        }
-                    }
-
-                    if (tmp_params.Contains("%f2"))
-                    {
-                        if (tmp_params.Contains("%f2"))
-                        {
-                            file2 = file2.Replace("\\", "/\\");
-                            file2 = file2.Replace(":", "\\\\:");
-                            tmp_params = tmp_params.Replace("%f2", file2.Substring(0, file2.LastIndexOf(".")));
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%pff"))
-                    {
-                        if (tmp_preins.Contains("%pff"))
-                        {
-                            file2 = file2.Replace("\\", "/\\");
-                            file2 = file2.Replace(":", "\\\\://\\");
-
-                            tmp_preins = tmp_preins.Replace("%pff", Path.GetDirectoryName(file2));
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%f1"))
-                    {
-                        if (tmp_preins.Contains("%f1"))
-                        {
-                            file2 = file2.Replace("\\", "/\\");
-                            file2 = file2.Replace(":", "\\\\://\\");
-
-                            tmp_preins = tmp_preins.Replace("%f1", file2);
-                        }
-                    }
-
-                    if (tmp_preins.Contains("%f2"))
-                    {
-                        if (tmp_preins.Contains("%f2"))
-                        {
-                            file2 = file2.Replace("\\", "/\\");
-                            file2 = file2.Replace(":", "\\\\:");
-                            tmp_preins = tmp_preins.Replace("%f2", file2.Substring(0, file2.LastIndexOf(".")));
-                        }
-                    }
-
-                    String file_out = Path.GetFileNameWithoutExtension(fullPath);
-                    if (fullPath.Substring(fullPath.Length - 3, 3).ToLower() == "avs")
-                    {
-                        file_out = Path.GetFileNameWithoutExtension(avs_out);
-                    }
-
-                    tmp.StartInfo.Arguments = hw_decode + " " + tmp_preins + " " + pre_ss + " -i " + "" + '\u0022' + fullPath + '\u0022' + " " + shifting + " " + " -y " + tmp_params + " " + change_vol + '\u0022' + destis[file_int] + "\\" + file_out + suffix_l + ext_output1 + '\u0022' + " -hide_banner";
-                    if (ext_output1 == "nul") tmp.StartInfo.Arguments = hw_decode + " " + tmp_preins + " " + pre_ss + " -i " + "" + '\u0022' + fullPath + '\u0022' + " " + shifting + " " + tmp_params + " " + change_vol + " " + " -hide_banner";
-
-                    String second_path = "";
-                    if (ext_output1 == "nul")
-                    {
-                        String[] split = txt_parameters.Text.Split(' ');
-                        for (int i = 0; i < split.Length; i++)
-                        {
-                            if (split[i].Contains("\\") == true)
-                            {
-                                String pre_path = split[i].Replace("%fp", Path.GetDirectoryName(file2)).Replace("%fn", Path.GetFileNameWithoutExtension(file2)).Replace("%", "_");
-                                second_path = Path.GetDirectoryName(pre_path.Replace('\u0022', ' '));
-
-                                if (!Directory.Exists(second_path))
-                                {
-                                    try
-                                    {
-                                        Directory.CreateDirectory(second_path);
-                                    }
-                                    catch
-                                    {
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    String current_out = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1;
-                    Boolean to_overw = false;
-
-                    if (chk_overw.CheckState == CheckState.Checked)
-                    {
-                        if (current_out == fullPath)
-                        {
-                            tmp.StartInfo.Arguments = hw_decode + " " + tmp_preins + " " + pre_ss + " -i " + "" + '\u0022' + fullPath + '\u0022' + " " + shifting + " " + " -y " + tmp_params + " " + change_vol + '\u0022' + destis[file_int] + "\\" + file_out + "_fftemp" + suffix_l + ext_output1 + '\u0022' + " -hide_banner";
-                            to_overw = true;
-                        }
-                    }
-
-                    if (current_out == fullPath && chk_overw.CheckState == CheckState.Unchecked)
-                    {
-                        MessageBox.Show(Strings.source_overw + Environment.NewLine + Environment.NewLine + current_out, Strings.overw_not, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        this.Invoke(new MethodInvoker(delegate { TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress); }));
-                        working = false;
-                        time_est_size = 0;
-                        cts.Cancel();
-                        Enable_Controls();
-                        cancelados_paralelos = true;
-                    }
-
-                    //Monitor available space
-
-                    DriveInfo dest_drive2 = new DriveInfo(Application.StartupPath);
-
-                    FileInfo f_root2 = new FileInfo(current_out);
-                    try
-                    {
-                        dest_drive2 = new DriveInfo(f_root2.Directory.Root.FullName);
-                    }
-                    catch { warn_space = false; }
-
-                    if (warn_space == true && dest_drive2.IsReady)
-                    {
-                        lock (lockSpace)   // un solo diálogo a la vez; los demás workers esperan aquí
-                        {
-                            if (warn_space == true)   // otro worker pudo contestar mientras esperábamos
-                            {
-                                if (dest_drive2.AvailableFreeSpace <= 500000000)
-                                {
-                                    DialogResult a = DialogResult.Cancel;
-
-                                    long free_now2 = dest_drive2.AvailableFreeSpace;
-                                    this.Invoke(new MethodInvoker(delegate
-                                    {
-                                        a = MessageBox.Show(this, Strings.warn_sp, Strings.low_sp + " (" + (free_now2 / 1000000).ToString() + "MB)", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-                                    }));
-                                    if (a == DialogResult.Yes)
-                                    {
-                                        aborted = true;
-                                        this.Invoke(new MethodInvoker(delegate
-                                        {
-                                            lbl_est_size.Text = "";
-                                            lbl_bitrate.Text = "";
-                                        }));
-                                        cts.Cancel();
-                                        return;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    //End monitor available space
-
-
-                    DateTime time;
-                    if (Settings.Default.quick_queue == true && !DateTime.TryParse(pre_file_dur, out time))
-                    {
-                        //Duration for quick file listing
-
-                        Folder rFolder = shell.NameSpace(Path.GetDirectoryName(fullPath));
-                        FolderItem rFiles = rFolder.ParseName(Path.GetFileName(fullPath));
-                        String videostype = rFolder.GetDetailsOf(rFiles, 2).Trim();
-                        String videoSize = rFolder.GetDetailsOf(rFiles, 1).Trim();
-
-                        String dur_q = rFolder.GetDetailsOf(rFiles, 27).Trim();
-                        this.Invoke(new MethodInvoker(delegate
-                        {
-                            if ((DateTime.TryParse(dur_q, out time)))
-                            {
-                                row_duration = TimeSpan.Parse(dur_q).TotalSeconds;
-                                listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text = dur_q;
-
-                            }
-                            else
-                            {
-                                String ndur = get_file_dur(fullPath);
-                                listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text = ndur;
-                                row_duration = TimeSpan.Parse(ndur).TotalSeconds;
-                            }
-                        }));
-                    }
-
-                    //End duration quick file listing
-
-                    if (Settings.Default.no_dest_overw == true && File.Exists(current_out))
-                    {
-                        this.Invoke(new MethodInvoker(delegate {
-                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
-                        }));
-
-                        lock (lockCurrent) { list_successful_m.Add(fullPath); }
-                        return;
-                    }
-
-                    if (verbose_logs == false) tmp.StartInfo.Arguments = tmp.StartInfo.Arguments + " -loglevel warning -stats";
-                    else tmp.StartInfo.Arguments = tmp.StartInfo.Arguments + " -loglevel info";
-
-                    FileInfo f_root = new FileInfo(destis[file_int]);
-                    DriveInfo dest_drive = new DriveInfo(Application.StartupPath);
-
-                    if (cts.IsCancellationRequested == false)
-                    {
-                        if (ignore_encoded == true && status == true)
-                        {
-                            Interlocked.Increment(ref current_f);
-                            this.Invoke(new MethodInvoker(delegate {
-                                lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + listView1.Items.Count.ToString();
-                            }));
-                            return;
-                        }
-
-                        //Split chapters
-
-                        aborted_url = false;
-                        skipped = false;
-
-                        if (tmp_params.Contains("[[split_chapters]]"))
-                        {
-                            String prev_params = tmp.StartInfo.Arguments;
-                            if (list_chaps_m.Count == 0) get_chapters(fullPath);
-                            else list_chaps = list_chaps_m.ToList();
-                            List<String[]> tmp_chaps = list_chaps.ToList();
-
-                            if (tmp_chaps.Count > 0)
-                            {
-                                int ich = 0;
-
-                                foreach (String[] chap in tmp_chaps)
-                                {
-                                    ich++;
-                                    Double new_dur = 0;
-                                    String rep_out = destis[file_int] + "\\" + file_out + "." + txt_format.Text;
-                                    try
-                                    {
-                                        String start1 = chap[0].Replace("-ss ", "");
-                                        if (start1.Contains(".")) start1 = start1.Substring(0, start1.LastIndexOf("."));
-
-                                        String end1 = chap[1].Replace("-to ", "");
-                                        if (end1.Contains(".")) end1 = end1.Substring(0, end1.LastIndexOf("."));
-
-                                        int new_dur0 = Convert.ToInt32(end1) - Convert.ToInt32(start1);
-                                        new_dur = Convert.ToDouble(new_dur0);
-                                        tmp.StartInfo.Arguments = tmp.StartInfo.Arguments.Replace("[[split_chapters]]", (chap[0] + " " + chap[1]) + " ");
-                                    }
-                                    catch
-                                    {
-                                        tmp.StartInfo.Arguments = tmp.StartInfo.Arguments.Replace("[[split_chapters]]", "chapter_error ");
-                                    }
-
-                                    String new_dest = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "\\" + file_out + "_" + ich.ToString() + "." + txt_format.Text;
-                                    String padding = String.Empty;
-                                    if (ich < 10) padding = "0";
-                                    if (chap[2].Length > 0) new_dest = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "\\" + file_out + "_" + chap[2] + "_" + padding + ich.ToString() + "." + txt_format.Text;
-                                    if (!Directory.Exists(destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath)))
-                                    {
-                                        Directory.CreateDirectory(destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath));
-                                    }
-                                    tmp.StartInfo.Arguments = ReplaceLastOccurrence(tmp.StartInfo.Arguments, rep_out, new_dest);
-
-                                    //Process every chapter
-
-                                    tmp.StartInfo.FileName = ffm;
-                                    tmp.StartInfo.RedirectStandardInput = true;
-                                    tmp.StartInfo.RedirectStandardError = true;
-                                    tmp.StartInfo.UseShellExecute = false;
-                                    tmp.StartInfo.CreateNoWindow = true;
-                                    tmp.StartInfo.WorkingDirectory = Path.GetDirectoryName(fullPath);
-                                    tmp.EnableRaisingEvents = true;
-                                    tmp.Start();
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
-                                    }));
-
-                                    combo_prio.Invoke(new MethodInvoker(delegate
-                                    {
-                                        if (combo_prio.SelectedIndex != 2)
-                                        {
-                                            try
-                                            {
-                                                if (combo_prio.SelectedIndex == 0) tmp.PriorityClass = ProcessPriorityClass.High;
-                                                if (combo_prio.SelectedIndex == 1) tmp.PriorityClass = ProcessPriorityClass.AboveNormal;
-                                                if (combo_prio.SelectedIndex == 2) tmp.PriorityClass = ProcessPriorityClass.Normal;
-                                                if (combo_prio.SelectedIndex == 3) tmp.PriorityClass = ProcessPriorityClass.BelowNormal;
-                                                if (combo_prio.SelectedIndex == 4) tmp.PriorityClass = ProcessPriorityClass.Idle;
-                                                Process[] localByName = Process.GetProcessesByName("FFBatch");
-                                                if (localByName.Length == 1)
-                                                {
-                                                    foreach (Process proc1 in localByName)
-                                                    {
-                                                        if (combo_prio.SelectedIndex >= 2) proc1.PriorityClass = ProcessPriorityClass.Normal;
-                                                        else proc1.PriorityClass = tmp.PriorityClass;
-                                                    }
-                                                }
-                                            }
-                                            catch { }
-                                        }
-                                    }));
-
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
-                                    }));
-
-                                    FileInfo f_root0 = new FileInfo(destis[file_int]);
-                                    DriveInfo dest_drive0 = new DriveInfo(Application.StartupPath);
-                                    try
-                                    {
-                                        dest_drive0 = new DriveInfo(f_root0.Directory.Root.FullName);
-                                    }
-                                    catch { warn_space = false; }
-
-                                    String err_txt2 = "";
-                                    Double interval2 = 0;
-                                    Double durat_n22 = 0;
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        multi_logs["log_n_" + file_int.ToString()] = Strings.logging_f + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + Environment.NewLine;
-                                    }));
-                                    if (paused == true)
-                                    {
-                                        try
-                                        {
-                                            tmp.Suspend();
-                                        }
-                                        catch { Thread.Sleep(200); tmp.Suspend(); }
-                                    }
-                                    else
-                                    {
-                                        try
-                                        {
-                                            tmp.Resume();
-                                        }
-                                        catch { Thread.Sleep(200); tmp.Resume(); }
-                                    }
-
-                                    //REVIEW
-                                    var sb_log_ch = new System.Text.StringBuilder();   // log de ESTE archivo (sustituye a la concatenación de strings por línea)
-                                    try
-                                    {
-                                        while (!tmp.StandardError.EndOfStream)
-                                        {
-                                            err_txt2 = tmp.StandardError.ReadLine();
-                                            err_txt2 = err_txt2.Replace("fps= ", "fps=").Replace("size= ", "size=");
-                                            space_timer++;
-                                            sb_log_ch.Append(Environment.NewLine).Append(n_logs).Append(err_txt2);
-
-                                            if (err_txt2.Contains("time=") && err_txt2.Contains("time=-") == false && !err_txt2.Contains("time=N/A"))
-                                            {
-                                                if (valid_prog2 == true)
-                                                {
-                                                    this.Invoke(new MethodInvoker(delegate {
-                                                        txt_remain.Refresh();
-                                                        durat_n22 = new_dur;
-                                                    }));
-                                                    durat_n22 = durat_n22 / atemp;
-                                                    int start_time_index = err_txt2.IndexOf("time=") + 5;
-                                                    Double sec_prog = TimeSpan.Parse(err_txt2.Substring(start_time_index, 8)).TotalSeconds;
-                                                    Double percent = (sec_prog * 100 / durat_n22);
-
-                                                    total_prog = total_prog + (sec_prog - interval2);
-                                                    interval2 = sec_prog;
-                                                    int percent2 = 0;
-                                                    try
-                                                    {
-                                                        percent2 = Convert.ToInt32(percent);
-                                                    }
-                                                    catch
-                                                    {
-                                                    }
-
-                                                    if (percent2 <= 100)
-                                                    {
-                                                        this.Invoke(new MethodInvoker(delegate {
-                                                            if (Math.Round(percent, 1).ToString().Contains(".") || Math.Round(percent, 1).ToString().Contains(","))
-                                                            {
-                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + "%";
-                                                            }
-                                                            else
-                                                            {
-                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + ".0" + "%";
-                                                            }
-                                                        }));
-                                                    }
-                                                }
-
-                                                try
-                                                {
-                                                    if (err_txt2.Contains("fps="))
-                                                    {
-                                                        multi_fps[file_int] = (err_txt2.Substring(err_txt2.LastIndexOf("fps=") + 4, 4)).TrimStart();
-                                                    }
-                                                    else
-                                                    {
-                                                        multi_fps[file_int] = "0";
-                                                    }
-                                                }
-                                                catch { multi_fps[file_int] = "0"; }
-                                                try
-                                                {
-                                                    if (err_txt2.ToLower().Contains("speed="))
-                                                    {
-                                                        double? speed = ParseSpeed(err_txt2);
-                                                        if (speed.HasValue) multi_speeds[file_int] = speed.ToString();
-                                                    }
-                                                    else
-                                                    {
-                                                        multi_speeds[file_int] = "0";
-                                                    }
-                                                }
-                                                catch { multi_speeds[file_int] = "0"; }
-                                            }
-
-                                            //Monitor available space
-                                            if (space_timer % 30 == 0 && dest_drive.AvailableFreeSpace <= 500000000 && warn_space == true)
-                                            {
-                                                lock (lockSpace)   // un solo diálogo a la vez
-                                                {
-                                                    if (warn_space == true)
-                                                    {
-                                                        foreach (Process proc in procs.Values)
-                                                        {
-                                                            try
-                                                            {
-                                                                proc.Suspend();
-                                                            }
-                                                            catch
-                                                            {
-                                                            }
-                                                        }
-                                                        DialogResult a = DialogResult.No;
-                                                        long free_now = dest_drive.AvailableFreeSpace;   // la unidad que disparó el aviso (antes se mostraba dest_drive2)
-                                                        this.Invoke(new MethodInvoker(delegate
-                                                        {
-                                                            a = MessageBox.Show(this, Strings.warn_sp, Strings.low_sp + " (" + (free_now / 1000000).ToString() + "MB)", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-                                                        }));
-                                                        foreach (Process proc in procs.Values)
-                                                        {
-                                                            try
-                                                            {
-                                                                proc.Resume();
-                                                            }
-                                                            catch
-                                                            {
-
-                                                            }
-                                                        }
-
-                                                        if (a == DialogResult.Yes)
-                                                        {
-                                                            cts.Cancel();
-                                                            aborted = true;
-                                                            cancelados_paralelos = true;
-
-                                                            foreach (Process proc in procs.Values)
-                                                            {
-                                                                cancelados_paralelos = true;
-                                                                if (proc.StartInfo.Arguments != String.Empty)
-
-                                                                {
-                                                                    try
-                                                                    {
-                                                                        StreamWriter write_q = proc.StandardInput;
-                                                                        write_q.Write("q");
-                                                                    }
-                                                                    catch { }
-                                                                }
-                                                            }
-                                                        }
-
-                                                        warn_space = false;
-                                                    }
-                                                }
-                                            }
-                                            //End monitor space
-                                        }
-                                    }
-                                    finally
-                                    {
-                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + sb_log_ch.ToString();   // se vuelca aunque el bucle termine por excepción
-                                    }
-                                    tmp.WaitForExit();
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                                        lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + (listView1.Items.Count * tmp_chaps.Count).ToString();
-                                    }));
-
-                                    tmp.StartInfo.Arguments = String.Empty;
-                                    multi_speeds[file_int] = "0";
-                                    multi_fps[file_int] = "0";
-                                    Interlocked.Increment(ref current_f);
-
-                                    //if (Settings.Default.quick_queue == true)
-                                    //{
-                                    //    Double perc = (double)current_f * 100 / (double)listView1.Items.Count;
-                                    //    this.Invoke(new MethodInvoker(delegate
-                                    //    {
-                                    //        Pg1.Value = current_f * 100;
-                                    //        Pg1.Text = Math.Round(perc, 0) + "%";
-                                    //        TaskbarProgress.SetValue(this.Handle, Pg1.Value, Pg1.Maximum);
-                                    //        txt_remain.Text = Strings.remain_time + " " + Strings.n_a;
-                                    //    }));
-                                    //}
-                                    if (tmp.ExitCode == 0)
-                                    {
-                                        this.Invoke(new MethodInvoker(delegate {
-                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " " + Strings.success + " (OK)";
-                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                                        }));
-
-                                        lock (lockCurrent) { list_successful_m.Add(fullPath); }
-                                        if (cancelados_paralelos == false && cts.IsCancellationRequested == false)
-                                        {
-                                            if (aborted_url == false)
-                                            {
-                                                this.Invoke(new MethodInvoker(delegate {
-
-                                                    if (File.Exists(fullPath) == true)
-                                                    {
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.success;
-
-                                                        if (chk_delete_source.CheckState == CheckState.Checked && delete_def == false && delete_one == true)
-                                                        {
-                                                            try
-                                                            {
-                                                                FileSystem.DeleteFile(fullPath, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
-                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.recycled;
-                                                            }
-                                                            catch (Exception exc)
-                                                            {
-                                                                MessageBox.Show(exc.Message);
-                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_recycled;
-                                                                lock (lockCurrent) { warn_enc++; }
-                                                            }
-                                                        }
-                                                        if (chk_delete_source.CheckState == CheckState.Checked && delete_def == true && delete_one == true)
-                                                        {
-                                                            try
-                                                            {
-                                                                FileInfo fs = new FileInfo(fullPath);
-                                                                if (fs.IsReadOnly == true) fs.IsReadOnly = false;
-                                                                File.Delete(fullPath);
-                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.deleted;
-                                                            }
-                                                            catch
-                                                            {
-                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_deleted;
-                                                                lock (lockCurrent) { warn_enc++; }
-                                                            }
-                                                        }
-
-                                                        if (chk_overw.CheckState == CheckState.Checked)
-                                                        {
-                                                            if (current_out == fullPath)
-                                                            {
-                                                                String sourc = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "_fftemp" + suffix_l + ext_output1;
-
-                                                                try
-                                                                {
-                                                                    if (File.Exists(sourc))
-                                                                    {
-                                                                        File.Delete(fullPath);
-                                                                        FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
-                                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
-                                                                    }
-                                                                    else
-                                                                    {
-                                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_replaced;
-                                                                        lock (lockCurrent) { warn_enc++; }
-                                                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
-                                                                    }
-                                                                }
-                                                                catch (Exception excpt)
-                                                                {
-                                                                    try
-                                                                    {
-                                                                        FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
-                                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
-                                                                    }
-                                                                    catch
-                                                                    {
-                                                                        try
-                                                                        {
-                                                                            FileSystem.RenameFile('\u0022' + sourc + '\u0022', '\u0022' + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022');
-                                                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
-                                                                        }
-                                                                        catch
-                                                                        {
-                                                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.renamed;
-                                                                            lock (lockCurrent) { warn_enc++; }
-                                                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }));
-                                            }
-                                            if (aborted_url == true)
-                                            {
-                                                this.Invoke(new MethodInvoker(delegate {
-
-                                                    if (skipped == false)
-                                                    {
-                                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.aborted.ToUpper() + ")";
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
-                                                    }
-                                                    else
-                                                    {
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
-                                                        try
-                                                        {
-                                                            File.Delete(current_out);
-                                                        }
-                                                        catch { }
-                                                    }
-                                                }));
-                                                aborted_url = false;
-                                                skipped = false;
-                                            }
-
-                                            if (row_duration >= 30) save_queue();
-
-                                            //Run on each file
-                                            int index = 0;
-                                            Boolean sh_check = false;
-                                            combo_shut.Invoke(new MethodInvoker(delegate
-                                            {
-                                                index = combo_shut.SelectedIndex;
-                                            }));
-
-                                            chkshut.Invoke(new MethodInvoker(delegate
-                                            {
-                                                if (chkshut.Checked == true) sh_check = true;
-                                            }));
-
-                                            if (index == 4 && cancel_queue == false && sh_check == true)
-                                            {
-                                                this.Invoke(new MethodInvoker(delegate { this.Enabled = false; }));
-
-                                                Form14 frm_run = new Form14();
-                                                frm_run.txt_path.Text = run_command;
-                                                String dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022';
-                                                if (ext_output1 == "nul") dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + Path.GetExtension(fullPath).Replace(".", "") + '\u0022';
-
-                                                frm_run.args = dest_f + " " + run_command_args;
-                                                frm_run.timer1.Interval = 100;
-                                                frm_run.ShowDialog();
-                                                this.Invoke(new MethodInvoker(delegate {
-                                                    this.Enabled = true;
-                                                }));
-
-                                                Enable_Controls();
-                                                this.Invoke(new MethodInvoker(delegate {
-
-                                                    if (frm_run.proc.ExitCode == 0)
-                                                    {
-
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Run";
-                                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_ok + " " + dest_f + Environment.NewLine;
-                                                    }
-                                                    else
-                                                    {
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Error";
-                                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_err + " " + dest_f + Environment.NewLine;
-                                                    }
-                                                }));
-
-                                                this.Invoke(new MethodInvoker(delegate
-                                                {
-                                                    multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                                                    this.TopMost = true;
-                                                    this.TopMost = false;
-                                                }));
-                                            }
-
-                                            //End run on each file
-                                        }
-                                        else
-                                        {
-                                            this.Invoke(new MethodInvoker(delegate {
-                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
-                                            }));
-
-                                            if (cancelados_paralelos == false)
-                                            {
-                                                aborted_url = false;
-                                            }
-                                        }
-
-                                        if (keep_dates == true)
-                                        {
-                                            try
-                                            {
-                                                File.SetCreationTime(current_out, file_crea);
-                                                File.SetLastWriteTime(current_out, file_written);
-                                                File.SetLastAccessTime(current_out, file_modif);
-                                            }
-                                            catch { }
-                                        }
-                                    }
-                                    else
-                                    {
-                                        lock (lockCurrent) { list_failed_m.Add(fullPath); }
-                                        lock (lockCurrent) { errors_enc++; }
-                                        this.Invoke(new MethodInvoker(delegate {
-                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.exit_code + ": " + tmp.ExitCode.ToString();
-                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.failed.ToUpper() + ")";
-                                            if (File.Exists(fullPath)) listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.failed;
-                                            else listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.file_not_f;
-                                        }));
-
-
-                                    }
-
-                                    this.Invoke(new MethodInvoker(delegate
-                                    {
-                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + "--------End of " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.log + "--------" + Environment.NewLine;
-                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                                    }));
-
-                                    //End chapter loop item
-                                    tmp.StartInfo.Arguments = prev_params;
-                                    continue;
-
-                                }
-                                // End process severy chapter                        
-                            }
-                            else
-                            {
-                                this.Invoke(new MethodInvoker(delegate {
-                                    listView1.Items[file_int].SubItems[5].Text = Strings.skipped;
-                                }));
-                                tmp.StartInfo.Arguments = tmp.StartInfo.Arguments.Replace("[[split_chapters]]", "");
-                            }
-                        }
-
-
-                        // END split chapters
-
-                        tmp.StartInfo.FileName = ffm;
-                        tmp.StartInfo.RedirectStandardInput = true;
-                        tmp.StartInfo.RedirectStandardError = true;
-                        tmp.StartInfo.StandardErrorEncoding = Encoding.UTF8;
-                        tmp.StartInfo.UseShellExecute = false;
-                        tmp.StartInfo.CreateNoWindow = true;
-                        if (use_curr_dir == true) tmp.StartInfo.WorkingDirectory = Path.GetDirectoryName(fullPath);
-                        else tmp.StartInfo.WorkingDirectory = Application.StartupPath;
-                        tmp.EnableRaisingEvents = true;
-
-
-                        if (!tmp.StartInfo.Arguments.Contains("[[split_chapters]]"))
-                        {
-                            tmp.Start();
-                        }
-                        this.Invoke(new MethodInvoker(delegate {
-                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
-                        }));
-
-                        combo_prio.Invoke(new MethodInvoker(delegate
-                        {
-                            if (combo_prio.SelectedIndex != 2)
-                            {
-                                try
-                                {
-                                    if (combo_prio.SelectedIndex == 0) tmp.PriorityClass = ProcessPriorityClass.High;
-                                    if (combo_prio.SelectedIndex == 1) tmp.PriorityClass = ProcessPriorityClass.AboveNormal;
-                                    if (combo_prio.SelectedIndex == 2) tmp.PriorityClass = ProcessPriorityClass.Normal;
-                                    if (combo_prio.SelectedIndex == 3) tmp.PriorityClass = ProcessPriorityClass.BelowNormal;
-                                    if (combo_prio.SelectedIndex == 4) tmp.PriorityClass = ProcessPriorityClass.Idle;
-                                    Process[] localByName = Process.GetProcessesByName("FFBatch");
-                                    if (localByName.Length == 1)
-                                    {
-                                        foreach (Process proc1 in localByName)
-                                        {
-                                            if (combo_prio.SelectedIndex >= 2) proc1.PriorityClass = ProcessPriorityClass.Normal;
-                                            else proc1.PriorityClass = tmp.PriorityClass;
-                                        }
-                                    }
-                                }
-                                catch { }
-                            }
-                        }));
-
-                    }
-                    else
-                    {
-                        timer1.Stop();
-                        this.Invoke(new MethodInvoker(delegate { listView1.Enabled = true; }));
-                        working = false;
-                        multi_running = false;
-                        Enable_Controls();
-                        cancelados_paralelos = false;
-                        return;
-                    }
-                    this.Invoke(new MethodInvoker(delegate {
-                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
-                    }));
-                    try
-                    {
-                        dest_drive = new DriveInfo(f_root.Directory.Root.FullName);
-                    }
-                    catch { warn_space = false; }
-
-                    String err_txt = "";
-                    Double interval = 0;
-                    Double durat_n2 = 0;
-                    this.Invoke(new MethodInvoker(delegate {
-                        multi_logs["log_n_" + file_int.ToString()] = Strings.logging_f + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + Environment.NewLine;
-                    }));
-
-                    if (paused == true)
-                    {
-                        try
-                        {
-                            tmp.Suspend();
-                        }
-                        catch { Thread.Sleep(200); tmp.Suspend(); }
-                    }
-                    else
-                    {
-                        try
-                        {
-                            tmp.Resume();
-                        }
-                        catch { Thread.Sleep(200); tmp.Resume(); }
-                    }
-
-                    //REVIEW
-                    var sb_log = new System.Text.StringBuilder();   // replace logs concatenation by line
-                    try
-                    {
-                        while (!tmp.StandardError.EndOfStream)
-                        {
-                            err_txt = tmp.StandardError.ReadLine();
-                            err_txt = clean_ff_err(err_txt);
-                            space_timer++;
-                            sb_log.Append(Environment.NewLine).Append(n_logs).Append(err_txt);
-
-                            if (err_txt.Contains("time=") && err_txt.Contains("time=-") == false && !err_txt.Contains("time=N/A"))
-                            {
-                                this.Invoke(new MethodInvoker(delegate
-                                {
-                                    txt_remain.Refresh();
-                                    durat_n2 = row_duration;
-                                }));
-                                int percent2 = 0;
-                                Double percent = 0;
-                                if (durat_n2 > 0)
-                                {
-                                    durat_n2 = durat_n2 / atemp;
-
-                                    int start_time_index = err_txt.IndexOf("time=") + 5;
-                                    Double sec_prog = 0;
-                                    try
-                                    {
-                                        sec_prog = TimeSpan.Parse(err_txt.Substring(start_time_index, 8)).TotalSeconds;
-                                    }
-                                    catch { sec_prog = 0; }
-                                    percent = (sec_prog * 100 / durat_n2);
-
-                                    total_prog = total_prog + (sec_prog - interval);
-                                    interval = sec_prog;
-
-                                    try
-                                    {
-                                        percent2 = Convert.ToInt32(percent);
-                                    }
-                                    catch { }
-                                }
-                                else
-                                {
-                                    percent2 = 0;
-                                    this.Invoke(new MethodInvoker(delegate
-                                    {
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
-                                    }));
-                                }
+        //private void BG_Multi_M_DoWork(object sender, DoWorkEventArgs e)
+        //{
+            //warn_enc = 0;
+            //String hw_decode = String.Empty;
+            //String session_start = DateTime.Now.ToString();
+
+            //cb_hwdecode.Invoke(new MethodInvoker(delegate
+            //{
+            //    if (cb_hwdecode.Items.Count > 0)
+            //    {
+            //        if (cb_hwdecode.SelectedItem.ToString() != "none")
+            //        {
+            //            hw_decode = "-hwaccel " + cb_hwdecode.SelectedItem.ToString();
+            //        }
+            //    }
+            //    else
+            //    {
+            //        cb_hwdecode.Items.Add("none");
+            //        cb_hwdecode.SelectedIndex = 0;
+            //    }
+            //}));
+
+            //procs.Clear();
+            //multi_logs.Clear();
+            //multi_params.Clear();
+            //multi_preins.Clear();
+            //multi_speeds.Clear();
+            //multi_fps.Clear();
+
+            //lbl_speed.Invoke(new MethodInvoker(delegate
+            //{
+            //    lbl_speed.Text = "";
+            //}));
+
+            //List<string> destis = new List<string>();
+            ////List<string> list_lines = new List<string>();
+            //list_lines.Clear();
+            //list_successful_m.Clear();
+            //list_failed_m.Clear();
+
+            //for (int ii = 0; ii < listView1.Items.Count; ii++)
+            //{
+            //    procs.Add("proc_urls_" + ii.ToString(), new Process());
+            //    destis.Add("destis_" + ii.ToString());
+            //    multi_logs.Add("log_n_" + ii.ToString(), "");
+            //    multi_params.Add("path_n_" + ii.ToString(), "");
+            //    multi_preins.Add("preins_n_" + ii.ToString(), "");
+            //}
+
+            //listView1.Invoke(new MethodInvoker(delegate
+            //{
+            //    foreach (ListViewItem item in listView1.Items)
+            //    {
+            //        multi_speeds.Add("0");
+            //        multi_fps.Add("0");
+            //    }
+            //    Pg1.Text = "0%";
+            //}));
+
+            //opened_m = false;
+            //aborted = false;
+            //Decimal tot_frames2 = 0;
+            //int current_f = 0;
+            //warn_space = true;
+            //Type ts = Type.GetTypeFromProgID("Shell.Application");
+            //dynamic shell = Activator.CreateInstance(ts);
+
+            //Disable_Controls();
+            //this.Invoke(new MethodInvoker(delegate
+            //{
+            //    btn_add_files.Enabled = true;
+            //}));
+
+            //ParallelOptions par_op = new ParallelOptions();
+            //CancellationTokenSource cts = new CancellationTokenSource();
+            //par_op.CancellationToken = cts.Token;
+            //par_op.MaxDegreeOfParallelism = Convert.ToInt16(n_threads.Value);
+
+            //IEnumerable<int> items_lv = Enumerable.Range(0, listView1.Items.Count);
+            //ParallelLoopResult result = new ParallelLoopResult();
+
+            //// Avoid slow threadpool threads start (bodies block waiting for ffmpeg)
+            //int tp_minW, tp_minIO;
+            //ThreadPool.GetMinThreads(out tp_minW, out tp_minIO);
+            //if (tp_minW < par_op.MaxDegreeOfParallelism + 2) ThreadPool.SetMinThreads(par_op.MaxDegreeOfParallelism + 2, tp_minIO);
+
+            //int current = 0;
+            //object lockCurrent = new object();
+            //object lockSpace = new object();   // only to serialize low space warning
+
+            //try
+            //{
+            //    result = Parallel.ForEach(Partitioner.Create(items_lv, EnumerablePartitionerOptions.NoBuffering), par_op, (file_int2) =>
+            //    {
+            //        int file_int = 0;
+            //        lock (lockCurrent)
+            //        {
+            //            file_int = current;
+            //            current++;
+            //        }
+
+            //        if (cancelados_paralelos == true || aborted == true)
+            //        {
+            //            cts.Cancel();
+            //            timer1.Stop();
+            //            timer_tasks.Stop();
+            //            working = false;
+            //            multi_running = false;
+            //            return;
+            //        }
+
+            //        Boolean skipped = false;
+            //        String item_capture_time = String.Empty;
+            //        String fullPath = "";
+
+            //        DateTime file_crea = new DateTime();
+            //        DateTime file_written = new DateTime();
+            //        DateTime file_modif = new DateTime();
+
+            //        Double total_prog = 0;
+            //        Double row_duration = 0;
+            //        Double dur_rpl = 0;
+            //        String pre_file_dur = String.Empty;
+            //        Boolean valid_prog2 = false;
+            //        TimeSpan time2;
+            //        int space_timer = 0;
+            //        String avs_out = "";
+            //        Boolean status = false;
+            //        String dur_fbit = "";
+            //        Boolean use_curr_dir = false;
+
+            //        listView1.Invoke(new MethodInvoker(delegate
+            //        {
+            //            pre_file_dur = listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text;
+            //            if (listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text == Strings.skipped) skipped = true;
+            //            if (listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text == Strings.success || listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text == Strings.skipped) status = true;
+            //            else status = false;
+
+            //            if (TimeSpan.TryParse(listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text, out time2))
+            //            {
+            //                row_duration = TimeSpan.Parse(listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text).TotalSeconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
+            //                dur_rpl = TimeSpan.Parse(listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text).TotalSeconds;
+            //                dur_fbit = listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text;
+            //                valid_prog2 = true;
+            //            }
+            //            else
+            //            {
+            //                row_duration = 0;
+            //                dur_fbit = "0K";
+            //                valid_prog2 = false;
+            //            }
+
+            //            fullPath = listView1.Items[Convert.ToInt32(file_int)].SubItems[1].Text + "\\" + listView1.Items[Convert.ToInt32(file_int)].Text;
+            //            if (!File.Exists(fullPath))
+            //            {
+            //                listView1.Items[Convert.ToInt32(file_int)].SubItems[1].Text = Strings.file_not_f;
+            //                return;
+            //            }
+            //            if (fullPath.Substring(fullPath.Length - 3, 3).ToLower() == "avs")
+            //            {
+            //                avs_out = Path.GetDirectoryName(fullPath) + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "." + txt_format.Text;
+            //                if (!File.Exists(avs_out)) avs_out = fullPath;
+            //            }
+
+            //            file_crea = File.GetCreationTime(fullPath);
+            //            file_written = File.GetLastWriteTime(fullPath);
+            //            file_modif = File.GetLastAccessTime(fullPath);
+
+            //        }));
+
+            //        if (skipped == true)
+            //        {
+            //            Interlocked.Increment(ref current_f);
+            //            this.Invoke(new MethodInvoker(delegate
+            //            {
+            //                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
+            //                lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + listView1.Items.Count.ToString();
+            //            }));
+            //            return;
+            //        }
+
+            //        String ffm = Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
+
+            //        // Average frames
+            //        //int fframes = 0;
+            //        Decimal dec = 0;
+            //        try
+            //        {
+            //            String ff_frames = String.Empty;
+
+            //            Process get_frames = new Process();
+            //            get_frames.StartInfo.FileName = Path.Combine(Application.StartupPath, "mediainfo.exe");
+            //            String ffprobe_frames = "--Output=" + '\u0022' + "General;%FrameCount%" + '\u0022';
+            //            get_frames.StartInfo.Arguments = ffprobe_frames + " " + '\u0022' + fullPath + '\u0022';
+            //            get_frames.StartInfo.RedirectStandardOutput = true;
+            //            get_frames.StartInfo.UseShellExecute = false;
+            //            get_frames.StartInfo.CreateNoWindow = true;
+            //            get_frames.EnableRaisingEvents = true;
+            //            get_frames.Start();
+
+            //            ff_frames = get_frames.StandardOutput.ReadLine();
+            //            get_frames.WaitForExit(3000);
+
+            //            if (get_frames.ExitCode == 0)
+            //            {
+            //                if (ff_frames != null)
+            //                {
+            //                    Decimal decc;
+            //                    if (Decimal.TryParse(ff_frames, out decc))
+            //                    {
+            //                        dec = decimal.Parse(ff_frames);
+            //                        if (dec.ToString().Substring(dec.ToString().Length - 1, 1) == "0") dec = dec / 10;
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    dec = 0;
+            //                }
+
+            //                get_frames.Dispose();
+            //                lock (lockCurrent) { tot_frames2 = tot_frames2 + dec; }
+
+            //                DateTime time0;
+            //                Double ss_secs = 0;
+            //                this.Invoke(new MethodInvoker(delegate
+            //                {
+            //                    if (DateTime.TryParse(ss_time_input.Text, out time0))
+            //                    {
+            //                        TimeSpan testt;
+            //                        if (TimeSpan.TryParse(listView1.Items[file_int].SubItems[3].Text, out testt))
+            //                        {
+            //                            ss_secs = TimeSpan.Parse(ss_time_input.Text).TotalSeconds / TimeSpan.Parse(listView1.Items[file_int].SubItems[3].Text).TotalSeconds;
+            //                        }
+            //                    }
+            //                    lock (lockCurrent)
+            //                    {
+            //                        Decimal tesd;
+            //                        if (ss_secs > 0) tot_frames2 = tot_frames2 - (dec * (decimal)ss_secs);
+            //                    }
+            //                }));
+            //            }
+            //        }
+            //        catch
+            //        {
+            //            dec = 0;
+            //        }
+
+            //        // End average frames
+
+            //        //Begin Shifting
+            //        String shifting = "";
+            //        if (chk_shift.Checked == true)
+            //        {
+            //            shifting = " -itsoffset " + Num_Shift.Value.ToString().Replace(",", ".") + " -i " + '\u0022' + fullPath + '\u0022' + " -map 1:v -map 0:a ";
+            //        }
+
+            //        //End Shifting
+
+            //        //Change Volume
+            //        String change_vol = "";
+            //        if (chk_vol.Checked == true)
+            //        {
+            //            change_vol = "-filter:a " + '\u0022' + "volume=" + vol_ch.Value.ToString() + "dB " + '\u0022' + " ";
+            //        }
+            //        //End change volume
+
+            //        if (txt_path_main.Text.Contains(".\\"))
+            //        {
+            //            if (txt_path_main.Text != ".\\")
+            //            {
+            //                destis[file_int] = fullPath.Substring(0, fullPath.LastIndexOf('\\')) + txt_path_main.Text.Replace(".", String.Empty);
+            //            }
+            //            else
+            //            {
+            //                destis[file_int] = Path.GetDirectoryName(fullPath);
+            //            }
+            //        }
+            //        else
+            //        {
+            //            if (chk_recreate.CheckState == CheckState.Checked)
+            //            {
+            //                String pre_dest = Path.GetDirectoryName(fullPath);
+            //                if (pre_dest.Substring(0, 2) == "\\\\") destis[file_int] = Path.Combine(txt_path_main.Text, pre_dest.Substring(2, pre_dest.Length - 2));
+            //                else destis[file_int] = Path.Combine(txt_path_main.Text, pre_dest.Substring(3, pre_dest.Length - 3));
+
+            //            }
+            //            else
+            //            {
+            //                destis[file_int] = txt_path_main.Text;
+            //            }
+            //        }
+            //        if (!Directory.Exists(destis[file_int]))
+            //        {
+            //            Directory.CreateDirectory(destis[file_int]);
+            //        }
+            //        multi_dest = destis[file_int];
+
+            //        String pre_ss = "";
+            //        if (TimeSpan.Parse(ss_time_input.Text).TotalSeconds != 0)
+            //        {
+            //            pre_ss = " -ss " + ss_time_input.Text;
+            //        }
+
+            //        String suffix_l = ""; add_suffix = "";
+            //        if (chk_suffix.Checked == true && txt_suffix.Text != String.Empty)
+            //        {
+            //            suffix_l = txt_suffix.Text; add_suffix = suffix_l;
+            //            n_th_suffix = suffix_l;
+            //        }
+
+            //        String ext_output1 = txt_format.Text;
+            //        if (txt_format.Text.Length == 0)
+            //        {
+            //            ext_output1 = Path.GetExtension(fullPath);
+            //        }
+            //        else
+            //        {
+            //            ext_output1 = "." + txt_format.Text;
+            //        }
+            //        n_th_source_ext = ext_output1;
+
+            //        if (txt_format.Text == "nul") ext_output1 = "nul";
+
+            //        var tmp = procs["proc_urls_" + file_int.ToString()];
+            //        var n_logs = multi_logs["log_n_" + file_int.ToString()];
+            //        var tmp_params = multi_params["path_n_" + file_int.ToString()];
+            //        tmp_params = txt_parameters.Text;
+            //        var tmp_preins = multi_preins["preins_n_" + file_int.ToString()];
+            //        if (txt_pre_input.Text != "")
+            //        {
+            //            tmp_preins = txt_pre_input.Text;
+            //        }
+
+            //        //Custom item parameters
+            //        if (cust_p_col != 0)
+            //        {
+            //            try
+            //            {
+            //                if (custom_m_params[file_int] != "-")
+            //                {
+            //                    int start = custom_m_params[file_int].LastIndexOf("[[");
+            //                    int end = custom_m_params[file_int].LastIndexOf("]]");
+            //                    int cut = end - start + 3;
+            //                    int length = custom_m_params[file_int].Length;
+            //                    tmp_params = custom_m_params[file_int].Substring(0, length - cut);
+
+            //                    if (start != -1 && end != -1)
+            //                    {
+            //                        ext_output1 = "." + custom_m_params[file_int].Substring(start + 2, cut - 5);
+            //                        n_th_source_ext = ext_output1;
+            //                    }
+
+            //                    int start2 = custom_m_params[file_int].LastIndexOf("{{");
+            //                    int end2 = custom_m_params[file_int].LastIndexOf("}}");
+            //                    int cut2 = end2 - start2 + 2;
+            //                    if (start2 != -1 && end2 != -1)
+            //                    {
+            //                        tmp_preins = custom_m_params[file_int].Substring(start2 + 2, cut2 - 4);
+            //                    }
+            //                }
+            //            }
+            //            catch { }
+            //        }
+            //        //End custom item parameters
+
+
+            //        String file2 = fullPath;
+            //        if (tmp_params.Contains("%fn"))
+            //        {
+            //            if (tmp_params.Contains("%fn"))
+            //            {
+            //                tmp_params = tmp_params.Replace("%fn", Path.GetFileNameWithoutExtension(file2));
+            //                use_curr_dir = true;
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%fn"))
+            //        {
+            //            if (tmp_preins.Contains("%fn"))
+            //            {
+            //                tmp_preins = tmp_preins.Replace("%fn", Path.GetFileNameWithoutExtension(file2));
+            //            }
+            //        }
+
+            //        if (tmp_params.Contains("%fp"))
+            //        {
+            //            if (tmp_params.Contains("%fp"))
+            //            {
+            //                tmp_params = tmp_params.Replace("%fp", Path.GetDirectoryName(file2));
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%fp"))
+            //        {
+            //            if (tmp_preins.Contains("%fp"))
+            //            {
+            //                tmp_preins = tmp_preins.Replace("%fp", Path.GetDirectoryName(file2));
+            //            }
+            //        }
+
+            //        if (tmp_params.Contains("%ff"))
+            //        {
+            //            if (tmp_params.Contains("%ff"))
+            //            {
+            //                tmp_params = tmp_params.Replace("%ff", Path.GetFileName(file2));
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%ff"))
+            //        {
+            //            if (tmp_preins.Contains("%ff"))
+            //            {
+            //                tmp_preins = tmp_preins.Replace("%ff", Path.GetFileName(file2));
+            //            }
+            //        }
+
+            //        String dur_secs = dur_rpl.ToString();
+            //        String to_replace = String.Empty;
+            //        Double result2 = 0;
+
+            //        while (tmp_params.Contains("%fdur"))
+            //        {
+
+            //            if (tmp_params.Contains("%fdur"))
+            //            {
+            //                to_replace = "";
+
+            //                int operador = tmp_params.LastIndexOf("%fdur") + 5;
+            //                int length = 0;
+            //                int limit = tmp_params.Length - operador;
+
+            //                for (int ii = 0; ii < limit; ii++)
+            //                {
+            //                    if (IsDigitsOnly(tmp_params.Substring(operador + ii, 1)))
+            //                    {
+            //                        length = ii + 1;
+            //                    }
+            //                    else break;
+            //                }
+
+            //                to_replace = tmp_params.Substring(tmp_params.LastIndexOf("%fdur"), 5 + length);
+            //                result2 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fdur", dur_secs), null));
+            //                tmp_params = ReplaceLastOccurrence(tmp_params, to_replace, Math.Round(result2).ToString());
+            //            }
+            //        }
+
+            //        while (tmp_preins.Contains("%fdur"))
+            //        {
+
+            //            if (tmp_preins.Contains("%fdur"))
+            //            {
+            //                to_replace = "";
+
+            //                int operador = tmp_preins.LastIndexOf("%fdur") + 5;
+            //                int length = 0;
+            //                int limit = tmp_preins.Length - operador;
+
+            //                for (int ii = 0; ii < limit; ii++)
+            //                {
+            //                    if (IsDigitsOnly(tmp_preins.Substring(operador + ii, 1)))
+            //                    {
+            //                        length = ii + 1;
+            //                    }
+            //                    else break;
+            //                }
+
+            //                to_replace = tmp_preins.Substring(tmp_preins.LastIndexOf("%fdur"), 5 + length);
+            //                result2 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fdur", dur_secs), null));
+            //                tmp_preins = ReplaceLastOccurrence(tmp_preins, to_replace, Math.Round(result2).ToString());
+            //            }
+            //        }
+
+            //        //Bitrate variable
+
+            //        dur_secs = get_bitrate(file2, dur_fbit).ToString();
+            //        to_replace = String.Empty;
+
+            //        while (tmp_params.Contains("%fbitr"))
+            //        {
+            //            if (tmp_params.Contains("%fbitr"))
+            //            {
+            //                to_replace = "";
+
+            //                int operador = tmp_params.LastIndexOf("%fbitr") + 6;
+            //                int length = 0;
+            //                int limit = tmp_params.Length - operador;
+
+            //                for (int ii = 0; ii < limit; ii++)
+            //                {
+            //                    if (IsDigitsOnly(tmp_params.Substring(operador + ii, 1)))
+            //                    {
+            //                        length = ii + 1;
+            //                    }
+            //                    else break;
+            //                }
+
+            //                to_replace = tmp_params.Substring(tmp_params.LastIndexOf("%fbitr"), 6 + length);
+
+            //                Double result0 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fbitr", dur_secs), null));
+            //                tmp_params = ReplaceLastOccurrence(tmp_params, to_replace, Math.Round(result0).ToString() + "K");
+            //            }
+            //        }
+
+            //        while (tmp_preins.Contains("%fbitr"))
+            //        {
+            //            if (tmp_preins.Contains("%fbitr"))
+            //            {
+            //                to_replace = "";
+
+            //                int operador = tmp_preins.LastIndexOf("%fbitr") + 6;
+            //                int length = 0;
+            //                int limit = tmp_preins.Length - operador;
+
+            //                for (int ii = 0; ii < limit; ii++)
+            //                {
+            //                    if (IsDigitsOnly(tmp_preins.Substring(operador + ii, 1)))
+            //                    {
+            //                        length = ii + 1;
+            //                    }
+            //                    else break;
+            //                }
+
+            //                to_replace = tmp_preins.Substring(tmp_preins.LastIndexOf("%fbitr"), 6 + length);
+
+            //                Double result0 = Convert.ToDouble(new DataTable().Compute(to_replace.Replace("%fbitr", dur_secs), null));
+            //                tmp_preins = ReplaceLastOccurrence(tmp_preins, to_replace, Math.Round(result0).ToString() + "K");
+            //            }
+            //        }
+
+            //        //End bitrate variable
+
+            //        //Target size
+            //        if (tmp_params.Contains("[[target_size="))
+            //        {
+            //            int f = tmp_params.IndexOf("[[target_size=") + 14;
+            //            int mb = tmp_params.IndexOf("MB");
+            //            int l = tmp_params.IndexOf("Kbps]]");
+            //            Double target_mb = Convert.ToDouble(tmp_params.Substring(f, mb - f));
+            //            String aud_bitr = tmp_params.Substring(mb + 3, l - mb - 3);
+            //            String replaced = get_bitrate_target(target_mb, dur_rpl, Convert.ToDecimal(aud_bitr)).ToString();
+            //            to_replace = tmp_params.Substring(f - 14, l - f + 14 + 6);
+            //            tmp_params = tmp_params.Replace(to_replace, replaced);
+            //        }
+            //        //End target size
+
+            //        if (tmp_params.Contains("%fd"))
+            //        {
+            //            if (tmp_params.Contains("%fd"))
+            //            {
+            //                var dirName = new DirectoryInfo(Path.GetDirectoryName(file2)).Name;
+            //                tmp_params = tmp_params.Replace("%fd", dirName);
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%fd"))
+            //        {
+            //            if (tmp_preins.Contains("%fd"))
+            //            {
+            //                var dirName = new DirectoryInfo(Path.GetDirectoryName(file2)).Name;
+            //                tmp_preins = tmp_preins.Replace("%fd", dirName);
+            //            }
+            //        }
+
+            //        if (tmp_params.Contains("%1"))
+            //        {
+            //            if (tmp_params.Contains("%1"))
+            //            {
+            //                file2 = file2.Replace("\\", "\\\\\\\\");
+            //                file2 = file2.Replace(":", ":" + "\\\\");
+            //                tmp_params = tmp_params.Replace("%1", '\u0022' + file2 + '\u0022');
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%1"))
+            //        {
+            //            if (tmp_preins.Contains("%1"))
+            //            {
+            //                file2 = file2.Replace("\\", "\\\\\\\\");
+            //                file2 = file2.Replace(":", ":" + "\\\\");
+            //                tmp_preins = tmp_preins.Replace("%1", '\u0022' + file2 + '\u0022');
+            //            }
+            //        }
+
+            //        if (tmp_params.Contains("%2"))
+            //        {
+            //            if (tmp_params.Contains("%2"))
+            //            {
+            //                file2 = file2.Replace("\\", "\\\\\\\\");
+            //                file2 = file2.Replace(":", ":" + "\\\\");
+            //                tmp_params = tmp_params.Replace("%2", '\u0022' + Path.Combine(Path.GetDirectoryName(file2), Path.GetFileNameWithoutExtension(file2)) + '\u0022');
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%2"))
+            //        {
+            //            if (tmp_preins.Contains("%2"))
+            //            {
+            //                file2 = file2.Replace("\\", "\\\\\\\\");
+            //                file2 = file2.Replace(":", ":" + "\\\\");
+            //                tmp_preins = tmp_preins.Replace("%2", '\u0022' + Path.Combine(Path.GetDirectoryName(file2), Path.GetFileNameWithoutExtension(file2)) + '\u0022');
+            //            }
+            //        }
+
+            //        //New variables for filters
+
+            //        if (tmp_params.Contains("%pff"))
+            //        {
+            //            if (tmp_params.Contains("%pff"))
+            //            {
+            //                file2 = file2.Replace("\\", "/\\");
+            //                file2 = file2.Replace(":", "\\\\://\\");
+
+            //                tmp_params = tmp_params.Replace("%pff", Path.GetDirectoryName(file2));
+            //            }
+            //        }
+
+            //        if (tmp_params.Contains("%f1"))
+            //        {
+            //            if (tmp_params.Contains("%f1"))
+            //            {
+            //                file2 = file2.Replace("\\", "/\\");
+            //                file2 = file2.Replace(":", "\\\\:");
+
+            //                tmp_params = tmp_params.Replace("%f1", file2);
+            //            }
+            //        }
+
+            //        if (tmp_params.Contains("%f2"))
+            //        {
+            //            if (tmp_params.Contains("%f2"))
+            //            {
+            //                file2 = file2.Replace("\\", "/\\");
+            //                file2 = file2.Replace(":", "\\\\:");
+            //                tmp_params = tmp_params.Replace("%f2", file2.Substring(0, file2.LastIndexOf(".")));
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%pff"))
+            //        {
+            //            if (tmp_preins.Contains("%pff"))
+            //            {
+            //                file2 = file2.Replace("\\", "/\\");
+            //                file2 = file2.Replace(":", "\\\\://\\");
+
+            //                tmp_preins = tmp_preins.Replace("%pff", Path.GetDirectoryName(file2));
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%f1"))
+            //        {
+            //            if (tmp_preins.Contains("%f1"))
+            //            {
+            //                file2 = file2.Replace("\\", "/\\");
+            //                file2 = file2.Replace(":", "\\\\://\\");
+
+            //                tmp_preins = tmp_preins.Replace("%f1", file2);
+            //            }
+            //        }
+
+            //        if (tmp_preins.Contains("%f2"))
+            //        {
+            //            if (tmp_preins.Contains("%f2"))
+            //            {
+            //                file2 = file2.Replace("\\", "/\\");
+            //                file2 = file2.Replace(":", "\\\\:");
+            //                tmp_preins = tmp_preins.Replace("%f2", file2.Substring(0, file2.LastIndexOf(".")));
+            //            }
+            //        }
+
+            //        String file_out = Path.GetFileNameWithoutExtension(fullPath);
+            //        if (fullPath.Substring(fullPath.Length - 3, 3).ToLower() == "avs")
+            //        {
+            //            file_out = Path.GetFileNameWithoutExtension(avs_out);
+            //        }
+
+            //        tmp.StartInfo.Arguments = hw_decode + " " + tmp_preins + " " + pre_ss + " -i " + "" + '\u0022' + fullPath + '\u0022' + " " + shifting + " " + " -y " + tmp_params + " " + change_vol + '\u0022' + destis[file_int] + "\\" + file_out + suffix_l + ext_output1 + '\u0022' + " -hide_banner";
+            //        if (ext_output1 == "nul") tmp.StartInfo.Arguments = hw_decode + " " + tmp_preins + " " + pre_ss + " -i " + "" + '\u0022' + fullPath + '\u0022' + " " + shifting + " " + tmp_params + " " + change_vol + " " + " -hide_banner";
+
+            //        String second_path = "";
+            //        if (ext_output1 == "nul")
+            //        {
+            //            String[] split = txt_parameters.Text.Split(' ');
+            //            for (int i = 0; i < split.Length; i++)
+            //            {
+            //                if (split[i].Contains("\\") == true)
+            //                {
+            //                    String pre_path = split[i].Replace("%fp", Path.GetDirectoryName(file2)).Replace("%fn", Path.GetFileNameWithoutExtension(file2)).Replace("%", "_");
+            //                    second_path = Path.GetDirectoryName(pre_path.Replace('\u0022', ' '));
+
+            //                    if (!Directory.Exists(second_path))
+            //                    {
+            //                        try
+            //                        {
+            //                            Directory.CreateDirectory(second_path);
+            //                        }
+            //                        catch
+            //                        {
+            //                        }
+            //                    }
+            //                }
+            //            }
+            //        }
+
+            //        String current_out = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1;
+            //        Boolean to_overw = false;
+
+            //        if (chk_overw.CheckState == CheckState.Checked)
+            //        {
+            //            if (current_out == fullPath)
+            //            {
+            //                tmp.StartInfo.Arguments = hw_decode + " " + tmp_preins + " " + pre_ss + " -i " + "" + '\u0022' + fullPath + '\u0022' + " " + shifting + " " + " -y " + tmp_params + " " + change_vol + '\u0022' + destis[file_int] + "\\" + file_out + "_fftemp" + suffix_l + ext_output1 + '\u0022' + " -hide_banner";
+            //                to_overw = true;
+            //            }
+            //        }
+
+            //        if (current_out == fullPath && chk_overw.CheckState == CheckState.Unchecked)
+            //        {
+            //            MessageBox.Show(Strings.source_overw + Environment.NewLine + Environment.NewLine + current_out, Strings.overw_not, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //            this.Invoke(new MethodInvoker(delegate { TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress); }));
+            //            working = false;
+            //            time_est_size = 0;
+            //            cts.Cancel();
+            //            Enable_Controls();
+            //            cancelados_paralelos = true;
+            //        }
+
+            //        //Monitor available space
+
+            //        DriveInfo dest_drive2 = new DriveInfo(Application.StartupPath);
+
+            //        FileInfo f_root2 = new FileInfo(current_out);
+            //        try
+            //        {
+            //            dest_drive2 = new DriveInfo(f_root2.Directory.Root.FullName);
+            //        }
+            //        catch { warn_space = false; }
+
+            //        if (warn_space == true && dest_drive2.IsReady)
+            //        {
+            //            lock (lockSpace)   // un solo diálogo a la vez; los demás workers esperan aquí
+            //            {
+            //                if (warn_space == true)   // otro worker pudo contestar mientras esperábamos
+            //                {
+            //                    if (dest_drive2.AvailableFreeSpace <= 500000000)
+            //                    {
+            //                        DialogResult a = DialogResult.Cancel;
+
+            //                        long free_now2 = dest_drive2.AvailableFreeSpace;
+            //                        this.Invoke(new MethodInvoker(delegate
+            //                        {
+            //                            a = MessageBox.Show(this, Strings.warn_sp, Strings.low_sp + " (" + (free_now2 / 1000000).ToString() + "MB)", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            //                        }));
+            //                        if (a == DialogResult.Yes)
+            //                        {
+            //                            aborted = true;
+            //                            this.Invoke(new MethodInvoker(delegate
+            //                            {
+            //                                lbl_est_size.Text = "";
+            //                                lbl_bitrate.Text = "";
+            //                            }));
+            //                            cts.Cancel();
+            //                            return;
+            //                        }
+            //                    }
+            //                }
+            //            }
+            //        }
+            //        //End monitor available space
+
+
+            //        DateTime time;
+            //        if (Settings.Default.quick_queue == true && !DateTime.TryParse(pre_file_dur, out time))
+            //        {
+            //            //Duration for quick file listing
+
+            //            Folder rFolder = shell.NameSpace(Path.GetDirectoryName(fullPath));
+            //            FolderItem rFiles = rFolder.ParseName(Path.GetFileName(fullPath));
+            //            String videostype = rFolder.GetDetailsOf(rFiles, 2).Trim();
+            //            String videoSize = rFolder.GetDetailsOf(rFiles, 1).Trim();
+
+            //            String dur_q = rFolder.GetDetailsOf(rFiles, 27).Trim();
+            //            this.Invoke(new MethodInvoker(delegate
+            //            {
+            //                if ((DateTime.TryParse(dur_q, out time)))
+            //                {
+            //                    row_duration = TimeSpan.Parse(dur_q).TotalSeconds;
+            //                    listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text = dur_q;
+
+            //                }
+            //                else
+            //                {
+            //                    String ndur = get_file_dur(fullPath);
+            //                    listView1.Items[Convert.ToInt32(file_int)].SubItems[3].Text = ndur;
+            //                    row_duration = TimeSpan.Parse(ndur).TotalSeconds;
+            //                }
+            //            }));
+            //        }
+
+            //        //End duration quick file listing
+
+            //        if (Settings.Default.no_dest_overw == true && File.Exists(current_out))
+            //        {
+            //            this.Invoke(new MethodInvoker(delegate {
+            //                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
+            //            }));
+
+            //            lock (lockCurrent) { list_successful_m.Add(fullPath); }
+            //            return;
+            //        }
+
+            //        if (verbose_logs == false) tmp.StartInfo.Arguments = tmp.StartInfo.Arguments + " -loglevel warning -stats";
+            //        else tmp.StartInfo.Arguments = tmp.StartInfo.Arguments + " -loglevel info";
+
+            //        FileInfo f_root = new FileInfo(destis[file_int]);
+            //        DriveInfo dest_drive = new DriveInfo(Application.StartupPath);
+
+            //        if (cts.IsCancellationRequested == false)
+            //        {
+            //            if (ignore_encoded == true && status == true)
+            //            {
+            //                Interlocked.Increment(ref current_f);
+            //                this.Invoke(new MethodInvoker(delegate {
+            //                    lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + listView1.Items.Count.ToString();
+            //                }));
+            //                return;
+            //            }
+
+            //            //Split chapters
+
+            //            aborted_url = false;
+            //            skipped = false;
+
+            //            if (tmp_params.Contains("[[split_chapters]]"))
+            //            {
+            //                String prev_params = tmp.StartInfo.Arguments;
+            //                if (list_chaps_m.Count == 0) get_chapters(fullPath);
+            //                else list_chaps = list_chaps_m.ToList();
+            //                List<String[]> tmp_chaps = list_chaps.ToList();
+
+            //                if (tmp_chaps.Count > 0)
+            //                {
+            //                    int ich = 0;
+
+            //                    foreach (String[] chap in tmp_chaps)
+            //                    {
+            //                        ich++;
+            //                        Double new_dur = 0;
+            //                        String rep_out = destis[file_int] + "\\" + file_out + "." + txt_format.Text;
+            //                        try
+            //                        {
+            //                            String start1 = chap[0].Replace("-ss ", "");
+            //                            if (start1.Contains(".")) start1 = start1.Substring(0, start1.LastIndexOf("."));
+
+            //                            String end1 = chap[1].Replace("-to ", "");
+            //                            if (end1.Contains(".")) end1 = end1.Substring(0, end1.LastIndexOf("."));
+
+            //                            int new_dur0 = Convert.ToInt32(end1) - Convert.ToInt32(start1);
+            //                            new_dur = Convert.ToDouble(new_dur0);
+            //                            tmp.StartInfo.Arguments = tmp.StartInfo.Arguments.Replace("[[split_chapters]]", (chap[0] + " " + chap[1]) + " ");
+            //                        }
+            //                        catch
+            //                        {
+            //                            tmp.StartInfo.Arguments = tmp.StartInfo.Arguments.Replace("[[split_chapters]]", "chapter_error ");
+            //                        }
+
+            //                        String new_dest = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "\\" + file_out + "_" + ich.ToString() + "." + txt_format.Text;
+            //                        String padding = String.Empty;
+            //                        if (ich < 10) padding = "0";
+            //                        if (chap[2].Length > 0) new_dest = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "\\" + file_out + "_" + chap[2] + "_" + padding + ich.ToString() + "." + txt_format.Text;
+            //                        if (!Directory.Exists(destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath)))
+            //                        {
+            //                            Directory.CreateDirectory(destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath));
+            //                        }
+            //                        tmp.StartInfo.Arguments = ReplaceLastOccurrence(tmp.StartInfo.Arguments, rep_out, new_dest);
+
+            //                        //Process every chapter
+
+            //                        tmp.StartInfo.FileName = ffm;
+            //                        tmp.StartInfo.RedirectStandardInput = true;
+            //                        tmp.StartInfo.RedirectStandardError = true;
+            //                        tmp.StartInfo.UseShellExecute = false;
+            //                        tmp.StartInfo.CreateNoWindow = true;
+            //                        tmp.StartInfo.WorkingDirectory = Path.GetDirectoryName(fullPath);
+            //                        tmp.EnableRaisingEvents = true;
+            //                        tmp.Start();
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
+            //                        }));
+
+            //                        combo_prio.Invoke(new MethodInvoker(delegate
+            //                        {
+            //                            if (combo_prio.SelectedIndex != 2)
+            //                            {
+            //                                try
+            //                                {
+            //                                    if (combo_prio.SelectedIndex == 0) tmp.PriorityClass = ProcessPriorityClass.High;
+            //                                    if (combo_prio.SelectedIndex == 1) tmp.PriorityClass = ProcessPriorityClass.AboveNormal;
+            //                                    if (combo_prio.SelectedIndex == 2) tmp.PriorityClass = ProcessPriorityClass.Normal;
+            //                                    if (combo_prio.SelectedIndex == 3) tmp.PriorityClass = ProcessPriorityClass.BelowNormal;
+            //                                    if (combo_prio.SelectedIndex == 4) tmp.PriorityClass = ProcessPriorityClass.Idle;
+            //                                    Process[] localByName = Process.GetProcessesByName("FFBatch");
+            //                                    if (localByName.Length == 1)
+            //                                    {
+            //                                        foreach (Process proc1 in localByName)
+            //                                        {
+            //                                            if (combo_prio.SelectedIndex >= 2) proc1.PriorityClass = ProcessPriorityClass.Normal;
+            //                                            else proc1.PriorityClass = tmp.PriorityClass;
+            //                                        }
+            //                                    }
+            //                                }
+            //                                catch { }
+            //                            }
+            //                        }));
+
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
+            //                        }));
+
+            //                        FileInfo f_root0 = new FileInfo(destis[file_int]);
+            //                        DriveInfo dest_drive0 = new DriveInfo(Application.StartupPath);
+            //                        try
+            //                        {
+            //                            dest_drive0 = new DriveInfo(f_root0.Directory.Root.FullName);
+            //                        }
+            //                        catch { warn_space = false; }
+
+            //                        String err_txt2 = "";
+            //                        Double interval2 = 0;
+            //                        Double durat_n22 = 0;
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            multi_logs["log_n_" + file_int.ToString()] = Strings.logging_f + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + Environment.NewLine;
+            //                        }));
+            //                        if (paused == true)
+            //                        {
+            //                            try
+            //                            {
+            //                                tmp.Suspend();
+            //                            }
+            //                            catch { Thread.Sleep(200); tmp.Suspend(); }
+            //                        }
+            //                        else
+            //                        {
+            //                            try
+            //                            {
+            //                                tmp.Resume();
+            //                            }
+            //                            catch { Thread.Sleep(200); tmp.Resume(); }
+            //                        }
+
+            //                        //REVIEW
+            //                        var sb_log_ch = new System.Text.StringBuilder();   // log de ESTE archivo (sustituye a la concatenación de strings por línea)
+            //                        try
+            //                        {
+            //                            while (!tmp.StandardError.EndOfStream)
+            //                            {
+            //                                err_txt2 = tmp.StandardError.ReadLine();
+            //                                err_txt2 = err_txt2.Replace("fps= ", "fps=").Replace("size= ", "size=");
+            //                                space_timer++;
+            //                                sb_log_ch.Append(Environment.NewLine).Append(n_logs).Append(err_txt2);
+
+            //                                if (err_txt2.Contains("time=") && err_txt2.Contains("time=-") == false && !err_txt2.Contains("time=N/A"))
+            //                                {
+            //                                    if (valid_prog2 == true)
+            //                                    {
+            //                                        this.Invoke(new MethodInvoker(delegate {
+            //                                            txt_remain.Refresh();
+            //                                            durat_n22 = new_dur;
+            //                                        }));
+            //                                        durat_n22 = durat_n22 / atemp;
+            //                                        int start_time_index = err_txt2.IndexOf("time=") + 5;
+            //                                        Double sec_prog = TimeSpan.Parse(err_txt2.Substring(start_time_index, 8)).TotalSeconds;
+            //                                        Double percent = (sec_prog * 100 / durat_n22);
+
+            //                                        total_prog = total_prog + (sec_prog - interval2);
+            //                                        interval2 = sec_prog;
+            //                                        int percent2 = 0;
+            //                                        try
+            //                                        {
+            //                                            percent2 = Convert.ToInt32(percent);
+            //                                        }
+            //                                        catch
+            //                                        {
+            //                                        }
+
+            //                                        if (percent2 <= 100)
+            //                                        {
+            //                                            this.Invoke(new MethodInvoker(delegate {
+            //                                                if (Math.Round(percent, 1).ToString().Contains(".") || Math.Round(percent, 1).ToString().Contains(","))
+            //                                                {
+            //                                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + "%";
+            //                                                }
+            //                                                else
+            //                                                {
+            //                                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + ".0" + "%";
+            //                                                }
+            //                                            }));
+            //                                        }
+            //                                    }
+
+            //                                    try
+            //                                    {
+            //                                        if (err_txt2.Contains("fps="))
+            //                                        {
+            //                                            multi_fps[file_int] = (err_txt2.Substring(err_txt2.LastIndexOf("fps=") + 4, 4)).TrimStart();
+            //                                        }
+            //                                        else
+            //                                        {
+            //                                            multi_fps[file_int] = "0";
+            //                                        }
+            //                                    }
+            //                                    catch { multi_fps[file_int] = "0"; }
+            //                                    try
+            //                                    {
+            //                                        if (err_txt2.ToLower().Contains("speed="))
+            //                                        {
+            //                                            double? speed = ParseSpeed(err_txt2);
+            //                                            if (speed.HasValue) multi_speeds[file_int] = speed.ToString();
+            //                                        }
+            //                                        else
+            //                                        {
+            //                                            multi_speeds[file_int] = "0";
+            //                                        }
+            //                                    }
+            //                                    catch { multi_speeds[file_int] = "0"; }
+            //                                }
+
+            //                                //Monitor available space
+            //                                if (space_timer % 30 == 0 && dest_drive.AvailableFreeSpace <= 500000000 && warn_space == true)
+            //                                {
+            //                                    lock (lockSpace)   // un solo diálogo a la vez
+            //                                    {
+            //                                        if (warn_space == true)
+            //                                        {
+            //                                            foreach (Process proc in procs.Values)
+            //                                            {
+            //                                                try
+            //                                                {
+            //                                                    proc.Suspend();
+            //                                                }
+            //                                                catch
+            //                                                {
+            //                                                }
+            //                                            }
+            //                                            DialogResult a = DialogResult.No;
+            //                                            long free_now = dest_drive.AvailableFreeSpace;   // la unidad que disparó el aviso (antes se mostraba dest_drive2)
+            //                                            this.Invoke(new MethodInvoker(delegate
+            //                                            {
+            //                                                a = MessageBox.Show(this, Strings.warn_sp, Strings.low_sp + " (" + (free_now / 1000000).ToString() + "MB)", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            //                                            }));
+            //                                            foreach (Process proc in procs.Values)
+            //                                            {
+            //                                                try
+            //                                                {
+            //                                                    proc.Resume();
+            //                                                }
+            //                                                catch
+            //                                                {
+
+            //                                                }
+            //                                            }
+
+            //                                            if (a == DialogResult.Yes)
+            //                                            {
+            //                                                cts.Cancel();
+            //                                                aborted = true;
+            //                                                cancelados_paralelos = true;
+
+            //                                                foreach (Process proc in procs.Values)
+            //                                                {
+            //                                                    cancelados_paralelos = true;
+            //                                                    if (proc.StartInfo.Arguments != String.Empty)
+
+            //                                                    {
+            //                                                        try
+            //                                                        {
+            //                                                            StreamWriter write_q = proc.StandardInput;
+            //                                                            write_q.Write("q");
+            //                                                        }
+            //                                                        catch { }
+            //                                                    }
+            //                                                }
+            //                                            }
+
+            //                                            warn_space = false;
+            //                                        }
+            //                                    }
+            //                                }
+            //                                //End monitor space
+            //                            }
+            //                        }
+            //                        finally
+            //                        {
+            //                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + sb_log_ch.ToString();   // se vuelca aunque el bucle termine por excepción
+            //                        }
+            //                        tmp.WaitForExit();
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //                            lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + (listView1.Items.Count * tmp_chaps.Count).ToString();
+            //                        }));
+
+            //                        tmp.StartInfo.Arguments = String.Empty;
+            //                        multi_speeds[file_int] = "0";
+            //                        multi_fps[file_int] = "0";
+            //                        Interlocked.Increment(ref current_f);
+
+            //                        //if (Settings.Default.quick_queue == true)
+            //                        //{
+            //                        //    Double perc = (double)current_f * 100 / (double)listView1.Items.Count;
+            //                        //    this.Invoke(new MethodInvoker(delegate
+            //                        //    {
+            //                        //        Pg1.Value = current_f * 100;
+            //                        //        Pg1.Text = Math.Round(perc, 0) + "%";
+            //                        //        TaskbarProgress.SetValue(this.Handle, Pg1.Value, Pg1.Maximum);
+            //                        //        txt_remain.Text = Strings.remain_time + " " + Strings.n_a;
+            //                        //    }));
+            //                        //}
+            //                        if (tmp.ExitCode == 0)
+            //                        {
+            //                            this.Invoke(new MethodInvoker(delegate {
+            //                                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " " + Strings.success + " (OK)";
+            //                                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //                            }));
+
+            //                            lock (lockCurrent) { list_successful_m.Add(fullPath); }
+            //                            if (cancelados_paralelos == false && cts.IsCancellationRequested == false)
+            //                            {
+            //                                if (aborted_url == false)
+            //                                {
+            //                                    this.Invoke(new MethodInvoker(delegate {
+
+            //                                        if (File.Exists(fullPath) == true)
+            //                                        {
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.success;
+
+            //                                            if (chk_delete_source.CheckState == CheckState.Checked && delete_def == false && delete_one == true)
+            //                                            {
+            //                                                try
+            //                                                {
+            //                                                    FileSystem.DeleteFile(fullPath, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
+            //                                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.recycled;
+            //                                                }
+            //                                                catch (Exception exc)
+            //                                                {
+            //                                                    MessageBox.Show(exc.Message);
+            //                                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_recycled;
+            //                                                    lock (lockCurrent) { warn_enc++; }
+            //                                                }
+            //                                            }
+            //                                            if (chk_delete_source.CheckState == CheckState.Checked && delete_def == true && delete_one == true)
+            //                                            {
+            //                                                try
+            //                                                {
+            //                                                    FileInfo fs = new FileInfo(fullPath);
+            //                                                    if (fs.IsReadOnly == true) fs.IsReadOnly = false;
+            //                                                    File.Delete(fullPath);
+            //                                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.deleted;
+            //                                                }
+            //                                                catch
+            //                                                {
+            //                                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_deleted;
+            //                                                    lock (lockCurrent) { warn_enc++; }
+            //                                                }
+            //                                            }
+
+            //                                            if (chk_overw.CheckState == CheckState.Checked)
+            //                                            {
+            //                                                if (current_out == fullPath)
+            //                                                {
+            //                                                    String sourc = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "_fftemp" + suffix_l + ext_output1;
+
+            //                                                    try
+            //                                                    {
+            //                                                        if (File.Exists(sourc))
+            //                                                        {
+            //                                                            File.Delete(fullPath);
+            //                                                            FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
+            //                                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
+            //                                                        }
+            //                                                        else
+            //                                                        {
+            //                                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_replaced;
+            //                                                            lock (lockCurrent) { warn_enc++; }
+            //                                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
+            //                                                        }
+            //                                                    }
+            //                                                    catch (Exception excpt)
+            //                                                    {
+            //                                                        try
+            //                                                        {
+            //                                                            FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
+            //                                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
+            //                                                        }
+            //                                                        catch
+            //                                                        {
+            //                                                            try
+            //                                                            {
+            //                                                                FileSystem.RenameFile('\u0022' + sourc + '\u0022', '\u0022' + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022');
+            //                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
+            //                                                            }
+            //                                                            catch
+            //                                                            {
+            //                                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.renamed;
+            //                                                                lock (lockCurrent) { warn_enc++; }
+            //                                                                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
+            //                                                            }
+            //                                                        }
+            //                                                    }
+            //                                                }
+            //                                            }
+            //                                        }
+            //                                    }));
+            //                                }
+            //                                if (aborted_url == true)
+            //                                {
+            //                                    this.Invoke(new MethodInvoker(delegate {
+
+            //                                        if (skipped == false)
+            //                                        {
+            //                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.aborted.ToUpper() + ")";
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
+            //                                        }
+            //                                        else
+            //                                        {
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
+            //                                            try
+            //                                            {
+            //                                                File.Delete(current_out);
+            //                                            }
+            //                                            catch { }
+            //                                        }
+            //                                    }));
+            //                                    aborted_url = false;
+            //                                    skipped = false;
+            //                                }
+
+            //                                if (row_duration >= 30) save_queue();
+
+            //                                //Run on each file
+            //                                int index = 0;
+            //                                Boolean sh_check = false;
+            //                                combo_shut.Invoke(new MethodInvoker(delegate
+            //                                {
+            //                                    index = combo_shut.SelectedIndex;
+            //                                }));
+
+            //                                chkshut.Invoke(new MethodInvoker(delegate
+            //                                {
+            //                                    if (chkshut.Checked == true) sh_check = true;
+            //                                }));
+
+            //                                if (index == 4 && cancel_queue == false && sh_check == true)
+            //                                {
+            //                                    this.Invoke(new MethodInvoker(delegate { this.Enabled = false; }));
+
+            //                                    Form14 frm_run = new Form14();
+            //                                    frm_run.txt_path.Text = run_command;
+            //                                    String dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022';
+            //                                    if (ext_output1 == "nul") dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + Path.GetExtension(fullPath).Replace(".", "") + '\u0022';
+
+            //                                    frm_run.args = dest_f + " " + run_command_args;
+            //                                    frm_run.timer1.Interval = 100;
+            //                                    frm_run.ShowDialog();
+            //                                    this.Invoke(new MethodInvoker(delegate {
+            //                                        this.Enabled = true;
+            //                                    }));
+
+            //                                    Enable_Controls();
+            //                                    this.Invoke(new MethodInvoker(delegate {
+
+            //                                        if (frm_run.proc.ExitCode == 0)
+            //                                        {
+
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Run";
+            //                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_ok + " " + dest_f + Environment.NewLine;
+            //                                        }
+            //                                        else
+            //                                        {
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Error";
+            //                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_err + " " + dest_f + Environment.NewLine;
+            //                                        }
+            //                                    }));
+
+            //                                    this.Invoke(new MethodInvoker(delegate
+            //                                    {
+            //                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //                                        this.TopMost = true;
+            //                                        this.TopMost = false;
+            //                                    }));
+            //                                }
+
+            //                                //End run on each file
+            //                            }
+            //                            else
+            //                            {
+            //                                this.Invoke(new MethodInvoker(delegate {
+            //                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
+            //                                }));
+
+            //                                if (cancelados_paralelos == false)
+            //                                {
+            //                                    aborted_url = false;
+            //                                }
+            //                            }
+
+            //                            if (keep_dates == true)
+            //                            {
+            //                                try
+            //                                {
+            //                                    File.SetCreationTime(current_out, file_crea);
+            //                                    File.SetLastWriteTime(current_out, file_written);
+            //                                    File.SetLastAccessTime(current_out, file_modif);
+            //                                }
+            //                                catch { }
+            //                            }
+            //                        }
+            //                        else
+            //                        {
+            //                            lock (lockCurrent) { list_failed_m.Add(fullPath); }
+            //                            lock (lockCurrent) { errors_enc++; }
+            //                            this.Invoke(new MethodInvoker(delegate {
+            //                                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.exit_code + ": " + tmp.ExitCode.ToString();
+            //                                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.failed.ToUpper() + ")";
+            //                                if (File.Exists(fullPath)) listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.failed;
+            //                                else listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.file_not_f;
+            //                            }));
+
+
+            //                        }
+
+            //                        this.Invoke(new MethodInvoker(delegate
+            //                        {
+            //                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + "--------End of " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.log + "--------" + Environment.NewLine;
+            //                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //                        }));
+
+            //                        //End chapter loop item
+            //                        tmp.StartInfo.Arguments = prev_params;
+            //                        continue;
+
+            //                    }
+            //                    // End process severy chapter                        
+            //                }
+            //                else
+            //                {
+            //                    this.Invoke(new MethodInvoker(delegate {
+            //                        listView1.Items[file_int].SubItems[5].Text = Strings.skipped;
+            //                    }));
+            //                    tmp.StartInfo.Arguments = tmp.StartInfo.Arguments.Replace("[[split_chapters]]", "");
+            //                }
+            //            }
+
+
+            //            // END split chapters
+
+            //            tmp.StartInfo.FileName = ffm;
+            //            tmp.StartInfo.RedirectStandardInput = true;
+            //            tmp.StartInfo.RedirectStandardError = true;
+            //            tmp.StartInfo.StandardErrorEncoding = Encoding.UTF8;
+            //            tmp.StartInfo.UseShellExecute = false;
+            //            tmp.StartInfo.CreateNoWindow = true;
+            //            if (use_curr_dir == true) tmp.StartInfo.WorkingDirectory = Path.GetDirectoryName(fullPath);
+            //            else tmp.StartInfo.WorkingDirectory = Application.StartupPath;
+            //            tmp.EnableRaisingEvents = true;
+
+
+            //            if (!tmp.StartInfo.Arguments.Contains("[[split_chapters]]"))
+            //            {
+            //                tmp.Start();
+            //            }
+            //            this.Invoke(new MethodInvoker(delegate {
+            //                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
+            //            }));
+
+            //            combo_prio.Invoke(new MethodInvoker(delegate
+            //            {
+            //                if (combo_prio.SelectedIndex != 2)
+            //                {
+            //                    try
+            //                    {
+            //                        if (combo_prio.SelectedIndex == 0) tmp.PriorityClass = ProcessPriorityClass.High;
+            //                        if (combo_prio.SelectedIndex == 1) tmp.PriorityClass = ProcessPriorityClass.AboveNormal;
+            //                        if (combo_prio.SelectedIndex == 2) tmp.PriorityClass = ProcessPriorityClass.Normal;
+            //                        if (combo_prio.SelectedIndex == 3) tmp.PriorityClass = ProcessPriorityClass.BelowNormal;
+            //                        if (combo_prio.SelectedIndex == 4) tmp.PriorityClass = ProcessPriorityClass.Idle;
+            //                        Process[] localByName = Process.GetProcessesByName("FFBatch");
+            //                        if (localByName.Length == 1)
+            //                        {
+            //                            foreach (Process proc1 in localByName)
+            //                            {
+            //                                if (combo_prio.SelectedIndex >= 2) proc1.PriorityClass = ProcessPriorityClass.Normal;
+            //                                else proc1.PriorityClass = tmp.PriorityClass;
+            //                            }
+            //                        }
+            //                    }
+            //                    catch { }
+            //                }
+            //            }));
+
+            //        }
+            //        else
+            //        {
+            //            timer1.Stop();
+            //            this.Invoke(new MethodInvoker(delegate { listView1.Enabled = true; }));
+            //            working = false;
+            //            multi_running = false;
+            //            Enable_Controls();
+            //            cancelados_paralelos = false;
+            //            return;
+            //        }
+            //        this.Invoke(new MethodInvoker(delegate {
+            //            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
+            //        }));
+            //        try
+            //        {
+            //            dest_drive = new DriveInfo(f_root.Directory.Root.FullName);
+            //        }
+            //        catch { warn_space = false; }
+
+            //        String err_txt = "";
+            //        Double interval = 0;
+            //        Double durat_n2 = 0;
+            //        this.Invoke(new MethodInvoker(delegate {
+            //            multi_logs["log_n_" + file_int.ToString()] = Strings.logging_f + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + Environment.NewLine;
+            //        }));
+
+            //        if (paused == true)
+            //        {
+            //            try
+            //            {
+            //                tmp.Suspend();
+            //            }
+            //            catch { Thread.Sleep(200); tmp.Suspend(); }
+            //        }
+            //        else
+            //        {
+            //            try
+            //            {
+            //                tmp.Resume();
+            //            }
+            //            catch { Thread.Sleep(200); tmp.Resume(); }
+            //        }
+
+            //        //REVIEW
+            //        var sb_log = new System.Text.StringBuilder();   // replace logs concatenation by line
+            //        try
+            //        {
+            //            while (!tmp.StandardError.EndOfStream)
+            //            {
+            //                err_txt = tmp.StandardError.ReadLine();
+            //                err_txt = clean_ff_err(err_txt);
+            //                space_timer++;
+            //                sb_log.Append(Environment.NewLine).Append(n_logs).Append(err_txt);
+
+            //                if (err_txt.Contains("time=") && err_txt.Contains("time=-") == false && !err_txt.Contains("time=N/A"))
+            //                {
+            //                    this.Invoke(new MethodInvoker(delegate
+            //                    {
+            //                        txt_remain.Refresh();
+            //                        durat_n2 = row_duration;
+            //                    }));
+            //                    int percent2 = 0;
+            //                    Double percent = 0;
+            //                    if (durat_n2 > 0)
+            //                    {
+            //                        durat_n2 = durat_n2 / atemp;
+
+            //                        int start_time_index = err_txt.IndexOf("time=") + 5;
+            //                        Double sec_prog = 0;
+            //                        try
+            //                        {
+            //                            sec_prog = TimeSpan.Parse(err_txt.Substring(start_time_index, 8)).TotalSeconds;
+            //                        }
+            //                        catch { sec_prog = 0; }
+            //                        percent = (sec_prog * 100 / durat_n2);
+
+            //                        total_prog = total_prog + (sec_prog - interval);
+            //                        interval = sec_prog;
+
+            //                        try
+            //                        {
+            //                            percent2 = Convert.ToInt32(percent);
+            //                        }
+            //                        catch { }
+            //                    }
+            //                    else
+            //                    {
+            //                        percent2 = 0;
+            //                        this.Invoke(new MethodInvoker(delegate
+            //                        {
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.processing;
+            //                        }));
+            //                    }
                            
-                            if (percent2 > 0 && percent2 <= 100)
-                                {
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        if (Math.Round(percent, 1).ToString().Contains(".") || Math.Round(percent, 1).ToString().Contains(","))
-                                        {
-                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + "%";
-                                        }
-                                        else
-                                        {
-                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + ".0" + "%";
-                                        }
-                                    }));
-                                }
-
-                                //Speed for individual not available or cero duration files
-
-                                if (err_txt.ToLower().Contains("time=n/a") || percent2 == 0)
-                                {
-                                    this.Invoke(new MethodInvoker(delegate
-                                    {
-                                        String[] split = err_txt.Split(' ');
-                                        String prog_txt = String.Empty;
-                                        var m = SpeedRx.Matches(err_txt);
-                                        if (m.Count > 0)
-                                        {
-                                            string val = m[m.Count - 1].Groups[1].Value;
-
-                                            if (val.Equals("N/A", StringComparison.OrdinalIgnoreCase))
-                                            {
-                                                txt_remain.Text = Strings.remain_time + " " + Strings.unknown;
-                                                this.Text = Pg1.Text + " / " + Strings.remain_time + " " + Strings.unknown;
-                                            }
-                                            else if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double sp))
-                                            {
-                                                _spinnerFrame = (_spinnerFrame + 1) % SpinnerFrames.Length;
-                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = sp.ToString("0.##") + "x";
-                                                //listView1.Invalidate(listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Bounds);
-                                            }
-                                        }
-                                    }));
-                                }
-
-                                //
-
-                                try
-                                {
-                                    if (err_txt.Contains("fps="))
-                                    {
-                                        multi_fps[file_int] = (err_txt.Substring(err_txt.LastIndexOf("fps=") + 4, 4)).TrimStart();
-                                    }
-                                    else
-                                    {
-                                        multi_fps[file_int] = "0";
-                                    }
-                                }
-                                catch { multi_fps[file_int] = "0"; }
-                                try
-                                {
-                                    if (err_txt.ToLower().Contains("speed="))
-                                    {
-                                        double? speed = ParseSpeed(err_txt);
-                                        if (speed.HasValue) multi_speeds[file_int] = speed.ToString();
-                                    }
-                                    else
-                                    {
-                                        multi_speeds[file_int] = "0";
-                                    }
-                                }
-                                catch { multi_speeds[file_int] = "0"; }
-                            }
-
-                            //Monitor available space
-                            if (space_timer % 30 == 0 && dest_drive.AvailableFreeSpace <= 500000000 && warn_space == true)
-                            {
-                                lock (lockSpace)   // un solo diálogo a la vez
-                                {
-                                    if (warn_space == true)
-                                    {
-                                        foreach (Process proc in procs.Values)
-                                        {
-                                            try
-                                            {
-                                                proc.Suspend();
-                                            }
-                                            catch
-                                            {
-                                            }
-                                        }
-                                        DialogResult a = DialogResult.No;
-                                        long free_now = dest_drive.AvailableFreeSpace;   // la unidad que disparó el aviso (antes se mostraba dest_drive2)
-                                        this.Invoke(new MethodInvoker(delegate
-                                        {
-                                            a = MessageBox.Show(this, Strings.warn_sp, Strings.low_sp + " (" + (free_now / 1000000).ToString() + "MB)", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-                                        }));
-                                        foreach (Process proc in procs.Values)
-                                        {
-                                            try
-                                            {
-                                                proc.Resume();
-                                            }
-                                            catch
-                                            {
-
-                                            }
-                                        }
-
-                                        if (a == DialogResult.Yes)
-                                        {
-                                            cts.Cancel();
-                                            aborted = true;
-                                            cancelados_paralelos = true;
-
-                                            foreach (Process proc in procs.Values)
-                                            {
-                                                cancelados_paralelos = true;
-                                                if (proc.StartInfo.Arguments != String.Empty)
-
-                                                {
-                                                    try
-                                                    {
-                                                        StreamWriter write_q = proc.StandardInput;
-                                                        write_q.Write("q");
-                                                    }
-                                                    catch { }
-                                                }
-                                            }
-                                        }
-
-                                        warn_space = false;
-                                    }
-                                }
-                            }
-                            //End monitor space
-                        }
-                    }
-                    finally
-                    {
-                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + sb_log.ToString();   // se vuelca aunque el bucle termine por excepción
-                    }
-                    tmp.WaitForExit();
-                    this.Invoke(new MethodInvoker(delegate {
-                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                        lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + listView1.Items.Count.ToString();
-                    }));
-                    tmp.StartInfo.Arguments = String.Empty;
-                    multi_speeds[file_int] = "0";
-                    multi_fps[file_int] = "0";
-                    Interlocked.Increment(ref current_f);
-
-                    //if (Settings.Default.quick_queue == true)
-                    //{
-                    //    Double perc = (double)current_f * 100 / (double)listView1.Items.Count;
-                    //    this.Invoke(new MethodInvoker(delegate
-                    //    {
-                    //        Pg1.Value = current_f * 100;
-                    //        Pg1.Text = Math.Round(perc, 0) + "%";
-                    //        TaskbarProgress.SetValue(this.Handle, Pg1.Value, Pg1.Maximum);
-                    //        txt_remain.Text = Strings.remain_time + " " + Strings.n_a;
-                    //    }));
-
-                    //}
-
-                    if (tmp.ExitCode == 0 && aborted_url == false)
-                    {
-                        this.Invoke(new MethodInvoker(delegate
-                        {
-                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " " + Strings.success + " (OK)";
-                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                        }));
-                        lock (lockCurrent) { list_successful_m.Add(fullPath); }
-                        if (cancelados_paralelos == false && cts.IsCancellationRequested == false)
-                        {
-                            if (aborted_url == false)
-                            {
-                                if (File.Exists(fullPath) == true)
-                                {
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.success;
-                                    }));
-
-                                    if (chk_delete_source.CheckState == CheckState.Checked && delete_def == false && delete_one == true)
-                                    {
-                                        try
-                                        {
-                                            FileSystem.DeleteFile(fullPath, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
-                                            this.Invoke(new MethodInvoker(delegate {
-                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.recycled;
-                                            }));
-                                        }
-                                        catch (Exception exc)
-                                        {
-                                            this.Invoke(new MethodInvoker(delegate {
-                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_recycled;
-                                            }));
-                                            lock (lockCurrent) { warn_enc++; }
-                                            MessageBox.Show(exc.Message);
-                                        }
-                                    }
-                                    if (chk_delete_source.CheckState == CheckState.Checked && delete_def == true && delete_one == true)
-                                    {
-                                        try
-                                        {
-                                            FileInfo fs = new FileInfo(fullPath);
-                                            if (fs.IsReadOnly == true) fs.IsReadOnly = false;
-                                            File.Delete(fullPath);
-                                            this.Invoke(new MethodInvoker(delegate {
-                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.deleted;
-                                            }));
-                                        }
-                                        catch
-                                        {
-                                            this.Invoke(new MethodInvoker(delegate {
-                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_deleted;
-                                            }));
-                                            lock (lockCurrent) { warn_enc++; }
-                                        }
-                                    }
-
-                                    if (chk_overw.CheckState == CheckState.Checked)
-                                    {
-                                        if (current_out == fullPath)
-                                        {
-                                            String sourc = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "_fftemp" + suffix_l + ext_output1;
-
-                                            try
-                                            {
-                                                if (File.Exists(sourc))
-                                                {
-                                                    File.Delete(fullPath);
-                                                    FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
-                                                    this.Invoke(new MethodInvoker(delegate {
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
-                                                    }));
-                                                }
-                                                else
-                                                {
-                                                    this.Invoke(new MethodInvoker(delegate {
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_replaced;
-                                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
-                                                    }));
-                                                    lock (lockCurrent) { warn_enc++; }
-                                                }
-                                            }
-                                            catch (Exception excpt)
-                                            {
-                                                try
-                                                {
-                                                    FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
-                                                    this.Invoke(new MethodInvoker(delegate {
-                                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
-                                                    }));
-                                                }
-                                                catch
-                                                {
-                                                    try
-                                                    {
-                                                        FileSystem.RenameFile('\u0022' + sourc + '\u0022', '\u0022' + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022');
-                                                        this.Invoke(new MethodInvoker(delegate {
-                                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
-                                                        }));
-                                                    }
-                                                    catch
-                                                    {
-                                                        this.Invoke(new MethodInvoker(delegate {
-                                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.renamed;
-                                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
-                                                        }));
-                                                        lock (lockCurrent) { warn_enc++; }
-
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            if (aborted_url == true)
-                            {
-                                if (skipped == false)
-                                {
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.aborted.ToUpper() + ")";
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
-                                    }));
-                                }
-                                else
-                                {
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
-                                    }));
-
-                                    try
-                                    {
-                                        File.Delete(current_out);
-                                    }
-                                    catch { }
-                                }
-                                aborted_url = false;
-                                skipped = false;
-                            }
-
-                            if (row_duration >= 30) save_queue();
-
-                            //Run on each file
-                            int index = 0;
-                            Boolean sh_check = false;
-                            combo_shut.Invoke(new MethodInvoker(delegate
-                            {
-                                index = combo_shut.SelectedIndex;
-                            }));
-
-                            chkshut.Invoke(new MethodInvoker(delegate
-                            {
-                                if (chkshut.Checked == true) sh_check = true;
-                            }));
-
-                            if (index == 4 && cancel_queue == false && sh_check == true)
-                            {
-                                this.Invoke(new MethodInvoker(delegate {
-                                    this.Enabled = false;
-                                }));
-
-                                Form14 frm_run = new Form14();
-                                frm_run.txt_path.Text = run_command;
-                                String dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022';
-                                if (ext_output1 == "nul") dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + Path.GetExtension(fullPath).Replace(".", "") + '\u0022';
-
-                                frm_run.args = dest_f + " " + run_command_args;
-                                frm_run.timer1.Interval = 100;
-                                frm_run.ShowDialog();
-                                this.Invoke(new MethodInvoker(delegate {
-                                    this.Enabled = true;
-                                }));
-
-                                Enable_Controls();
-
-                                if (frm_run.proc.ExitCode == 0)
-                                {
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Run";
-                                    }));
-                                    multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_ok + " " + dest_f + Environment.NewLine;
-                                }
-                                else
-                                {
-                                    this.Invoke(new MethodInvoker(delegate {
-                                        listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Error";
-                                    }));
-
-                                    multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_err + " " + dest_f + Environment.NewLine;
-                                }
-                                this.Invoke(new MethodInvoker(delegate
-                                {
-                                    multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                                    this.TopMost = true;
-                                    this.TopMost = false;
-                                }));
-
-                            }
-
-                            //End run on each file
-                        }
-                        else
-                        {
-                            this.Invoke(new MethodInvoker(delegate {
-                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
-                            }));
-
-                            if (cancelados_paralelos == false)
-                            {
-                                aborted_url = false;
-                            }
-                        }
-
-                        if (keep_dates == true)
-                        {
-                            try
-                            {
-                                File.SetCreationTime(current_out, file_crea);
-                                File.SetLastWriteTime(current_out, file_written);
-                                File.SetLastAccessTime(current_out, file_modif);
-                            }
-                            catch { }
-                        }
-                    }
-                    else
-                    {
-                        lock (lockCurrent) { list_failed_m.Add(fullPath); }
-                        lock (lockCurrent) { errors_enc++; }
-                        this.Invoke(new MethodInvoker(delegate
-                        {
-                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.exit_code + ": " + tmp.ExitCode.ToString();
-                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.failed.ToUpper() + ")";
-
-                            if (aborted_url == true || skipped == true) listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
-                            else if (File.Exists(fullPath)) listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.failed;
-                            else listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.file_not_f;
-                        }));
-                    }
-
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + "--------End of " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.log + "--------" + Environment.NewLine;
-                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
-                    }));
-
-                    //file_int++;
-                });
-            }
-
-            catch (Exception exc)
-            {
-                fatal_parallel_msg = exc.Message;
-                fatal_parallel = true;
-            }
-
-            if (result.IsCompleted == true) fatal_parallel = false;
-            else
-            {
-                if (cts.IsCancellationRequested == false) fatal_parallel = true;
-                else fatal_parallel = false;
-            }
-            String avgs = "";
-            //Averages
-
-            if (start_total_time == 0) start_total_time = 1;
-            Double avg_enc = Math.Round((total_multi_duration / start_total_time), 1);
-
-            try
-            {
-                //if (cancelados_paralelos == false)
-                //{
-                if (tot_frames2 != 0)
-                {
-                    avgs = Environment.NewLine + (Strings.avg_perf + " " + avg_enc.ToString() + "x" + "  |  " + Math.Round(tot_frames2 / (decimal)start_total_time, 0)).ToString() + " fps";
-                    this.Invoke(new MethodInvoker(delegate {
-                        lbl_speed.Text = (Strings.avgs + " " + avg_enc.ToString() + "x" + "  |  " + Math.Round(tot_frames2 / (decimal)start_total_time, 0)).ToString() + " fps";
-                    }));
-                }
-                else
-                {
-                    avgs = Environment.NewLine + (Strings.avg_perf + " " + avg_enc.ToString() + "x");
-                    this.Invoke(new MethodInvoker(delegate {
-                        lbl_speed.Text = Strings.avgs + " " + avg_enc.ToString() + "x";
-                    }));
-                }
-                //}
-            }
-            catch
-            {
-                this.Invoke(new MethodInvoker(delegate {
-                    lbl_speed.Text = String.Empty;
-                }));
-            }
-
-            //End averages
-
-            if (no_save_logs == false)
-            {
-                String[] array_err = list_lines.ToArray();
-
-                String path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
-                if (is_portable == true) path = port_path + "ff_batch_portable.log";
-                try
-                {
-                    StreamWriter SaveFile = new StreamWriter(path);
-                    SaveFile.WriteLine("FFmpeg " + Strings.log + ":" + System.DateTime.Now + " (" + Strings.multi_file + ")");
-                    SaveFile.WriteLine(sep_1);
-                    SaveFile.Write(string.Join(Environment.NewLine, multi_logs.Select(a => $"{a.Value}")));
-                    SaveFile.Close();
-                    File.AppendAllText(path, avgs + Environment.NewLine + Environment.NewLine);
-                    int count = 0;
-                    this.Invoke(new MethodInvoker(delegate {
-                        count = listView1.Items.Count;
-                    }));
-                    File.AppendAllText(path, count.ToString() + " " + Strings.files + " " + Strings.queued.ToLower() + Environment.NewLine);
-                    count = count - errors_enc;
-                    File.AppendAllText(path, count.ToString() + " " + Strings.files + " " + Strings.encoded2.ToLower() + Environment.NewLine);
-                    File.AppendAllText(path, errors_enc.ToString() + " " + Strings.errors1 + Environment.NewLine);
-                    File.AppendAllText(path, warn_enc.ToString() + " " + Strings.warn1 + Environment.NewLine + Environment.NewLine);
-                    File.AppendAllText(path, "-------------------------------------------------------");
-                    File.AppendAllText(path, Environment.NewLine + Strings.end_log + Environment.NewLine);
-                    File.AppendAllText(path, "------------------------------------------------------");
-                    File.AppendAllText(path, Environment.NewLine);                    
-                    String size = format_size_string(path);
-                    //End Format size view
-                    File.AppendAllText(path, Environment.NewLine + Strings.log_size + " " + size);
-                    File.AppendAllText(path, Environment.NewLine + DateTime.Now.ToString());
-                }
-                catch { }
-                //End save log
-            }
-        }
-
-        private void BG_Multi_M_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-        {
-            if (Settings.Default.store_logs == true) preserve_log();
-
-            Settings.Default.quick_queue = pre_quick_queue;
-            timer_queue.Enabled = false;
-            aborted_url = false;
-            skipped = false;
-            del_queue();
-
-            //lbl_items.Text = listView1.Items.Count.ToString() + " " + Strings.files;
-            listView1.SelectedIndices.Clear();
-
-            try { clean_ffb_test(); } catch { }
-
-            Boolean pending_item = false;
-            foreach (ListViewItem item in listView1.Items)
-            {
-                if (item.SubItems[5].Text == Strings.queued)
-                {
-                    pending_item = true;
-                    break;
-                }
-            }
-            if (pending_item == true && aborted == false)
-            {
-                ignore_encoded = true;
-                BG_Multi_M.RunWorkerAsync();
-                return;
-            }
-            else ignore_encoded = get_ingnorenc();
-
-            this.Text = "FFmpeg Batch AV Converter";
-
-            if (is_portable == true) this.Text = "FFmpeg Batch AV Converter Portable";
-            timer_aborting.Stop();
-
-            // Close abort form
-            for (int i = Application.OpenForms.Count - 1; i >= 0; i--)
-            {
-                if (Application.OpenForms[i].Name == "Form12")
-                {
-                    this.Invoke(new MethodInvoker(delegate {
-                        Application.OpenForms[i].Close();
-                    }));
-                    break;
-                }
-            }
-            //End close abort form
-            listView1.SelectedItems.Clear();
-            TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
-            timer1.Stop();
-            timer_tasks.Stop();
-            Pg1.Value = Pg1.Maximum;
-            Pg1.Text = "100%";
-            Pg1.Refresh();
-            listView1.Enabled = true;
-            working = false;
-            multi_running = false;
-            Enable_Controls();
-            if (Settings.Default.quick_queue == true)
-            {
-                calc_list_dur();
-                calc_list_size();
-            }
-
-            if (cancelados_paralelos == false && fatal_parallel == false)
-            {
-                //Open on completion
-                String primero_lista = listView1.Items[0].SubItems[1].Text + "\\" + listView1.Items[0].Text;
-                String destino2 = String.Empty;
-                if (chk_open_compl.Checked == true)
-                {
-                    if (txt_path_main.Text.Contains(".\\"))
-                    {
-                        destino2 = destino2 = primero_lista.Substring(0, primero_lista.LastIndexOf('\\')) + txt_path_main.Text.Replace(".", String.Empty); ;
-                    }
-                    else
-                    {
-                        destino2 = txt_path_main.Text;
-                    }
-                }
-
-                if (chk_delete_source.CheckState == CheckState.Checked && delete_def == false && delete_one == false)
-                {
-                    Disable_Controls();
-
-                    Label prog_txt = new Label();
-                    prog_txt.Parent = panel1;
-                    prog_txt.Top = 95;
-                    prog_txt.Left = 80;
-                    prog_txt.Width = 250;
-                    prog_txt.TabIndex = 1;
-                    prog_txt.BackColor = panel1.BackColor;
-                    prog_txt.BorderStyle = BorderStyle.None;
-                    prog_txt.TextAlign = ContentAlignment.MiddleLeft;
-                    prog_txt.BringToFront();
-                    prog_txt.Text = Strings.to_recycle;
-
-
-                    int i = 0;
-                    int err = 0;
-
-                    if (list_successful_m.Count > 0)
-                    {
-                        try
-                        {
-                            FileOperationAPIWrapper.SendToRecycleBin(list_successful_m, FileOperationAPIWrapper.FileOperationFlags.FOF_WANTNUKEWARNING);
-
-                            foreach (ListViewItem item in listView1.Items)
-                            {
-                                String fullpath = item.SubItems[1].Text + "\\" + item.Text;
-                                if (!File.Exists(fullpath)) item.SubItems[5].Text = Strings.recycled;
-                            }
-                        }
-                        catch
-                        {
-                            MessageBox.Show(Strings.not_recycled3, Strings.warning, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        }
-                    }
-
-                    prog_txt.Visible = false;
-                    prog_txt.Dispose();
-
-                    Enable_Controls();
-                    //if (err > 0) MessageBox.Show(err.ToString() + " " + Strings.not_recycled2 + Strings.check_log, Strings.not_recycled3, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-
-                    if (list_failed_m.Count > 0)
-                    {
-                        String path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
-                        if (is_portable == true) path = port_path + "ff_batch_portable.log";
-
-                        File.AppendAllText(path, Environment.NewLine + Environment.NewLine + Strings.source_not_deleted);
-                        File.AppendAllText(path, Environment.NewLine + "-------------------------------");
-                        foreach (String item in list_failed_m)
-                        {
-                            File.AppendAllText(path, Environment.NewLine + item);
-                        }
-                    }
-
-                    //End delete source
-                }
-
-                if (chk_delete_source.CheckState == CheckState.Checked && delete_def == true && delete_one == false)
-                {
-                    Disable_Controls();
-
-                    Label prog_txt = new Label();
-                    prog_txt.Parent = panel1;
-                    prog_txt.Top = 95;
-                    prog_txt.Left = 80;
-                    prog_txt.Width = 250;
-                    prog_txt.TabIndex = 1;
-                    prog_txt.BackColor = panel1.BackColor;
-                    prog_txt.BorderStyle = BorderStyle.None;
-                    prog_txt.TextAlign = ContentAlignment.MiddleLeft;
-                    prog_txt.BringToFront();
-                    prog_txt.Text = Strings.deleting_files;
-
-                    ProgressBar pg_del = new ProgressBar();
-                    pg_del.Parent = panel1;
-                    pg_del.Top = 98;
-                    pg_del.Left = 315;
-                    pg_del.Width = 152;
-                    pg_del.Height = 15;
-                    pg_del.TabIndex = 0;
-                    pg_del.BackColor = this.BackColor;
-                    pg_del.Minimum = 0;
-                    pg_del.BringToFront();
-                    pg_del.Maximum = listView1.Items.Count;
-                    pg_del.Show();
-                    pg_del.Refresh();
-                    int i = 0;
-                    int err = 0;
-
-                    foreach (String item in list_successful_m)
-                    {
-                        try
-                        {
-                            FileInfo fs = new FileInfo(item);
-                            if (fs.IsReadOnly == true) fs.IsReadOnly = false;
-                            File.Delete(item);
-                            pg_del.Value = i;
-                            i = i + 1;
-
-                            foreach (ListViewItem item2 in listView1.Items)
-                            {
-                                if (item2.Text == Path.GetFileName(item))
-                                {
-                                    item2.SubItems[5].Text = Strings.deleted;
-                                }
-                            }
-                        }
-                        catch
-                        {
-                            err = err + 1;
-
-                            foreach (ListViewItem item2 in listView1.Items)
-                            {
-                                if (item2.Text == Path.GetFileName(item))
-                                {
-                                    item2.SubItems[5].Text = Strings.not_deleted;
-                                }
-                            }
-                        }
-                        prog_txt.Text = Strings.deleting_f + " " + i.ToString() + " " + Strings.of1 + " " + list_global_proc.Items.Count;
-                        prog_txt.Refresh();
-                    }
-                    prog_txt.Visible = false;
-                    prog_txt.Dispose();
-                    pg_del.Visible = false;
-                    pg_del.Dispose();
-                    Enable_Controls();
-
-                    if (err > 0) MessageBox.Show(err.ToString() + " " + Strings.not_recycled2 + " " + Strings.check_log, Strings.not_recycled3, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-
-                    if (list_failed_m.Count > 0)
-                    {
-                        String path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
-                        if (is_portable == true) path = port_path + "ff_batch_portable.log";
-
-                        File.AppendAllText(path, Environment.NewLine + Environment.NewLine + Strings.source_not_deleted);
-                        File.AppendAllText(path, Environment.NewLine + "-------------------------------");
-                        foreach (String item in list_failed_m)
-                        {
-                            File.AppendAllText(path, Environment.NewLine + item);
-                        }
-                    }
-
-                    //End delete source
-                }
-                toolT002.RemoveAll();
-
-                if (errors_enc == 0)
-                {
-                    pic_no_errors.Visible = true;
-                    //Delete source
-
-                    //Automatic shutdown check
-                    if (chkshut.Checked)
-                    {
-                        auto_shut();
-                        return;
-                    }
-
-                    if (warn_enc > 0)
-                    {
-                        pic_no_errors.Visible = false;
-                        pic_recording.Visible = false;
-                        toolT002.SetToolTip(this.pic_warnings, Strings.there_w + " " + warn_enc.ToString() + " " + Strings.warnings_last_s);
-                        pic_warnings.Visible = true;
-                    }
-                }
-                else
-                {
-                    pic_no_errors.Visible = false;
-                    pic_recording.Visible = false;
-                    toolT002.SetToolTip(this.pic_warnings, Strings.there_w + " " + errors_enc.ToString() + " " + Strings.errors_se);
-                    pic_warnings.Visible = true;
-                }
-
-                if (errors_enc == 0)
-                {
-                    if (play_on_end == true) play_end();
-                }
-                else if (play_on_end == true) System.Media.SystemSounds.Asterisk.Play();
-
-                if (this.ContainsFocus == false)
-                {
-                    if (errors_enc == 0 && warn_enc == 0)
-                    {
-                        notifyIcon1.BalloonTipText = Strings.enc_comp + ". " + Environment.NewLine + procs.Count.ToString() + " " + Strings.files + " " + Strings.encoded + ".";
-                        notifyIcon1.BalloonTipIcon = ToolTipIcon.Info;
-                        notifyIcon1.BalloonTipTitle = Strings.enc_comp2;
-                        notifyIcon1.ShowBalloonTip(0);
-                    }
-                    if (errors_enc > 0)
-                    {
-                        notifyIcon1.BalloonTipText = Strings.enc_comp3 + " " + errors_enc.ToString() + " " + Strings.errors1;
-                        notifyIcon1.BalloonTipIcon = ToolTipIcon.Warning;
-                        notifyIcon1.BalloonTipTitle = Strings.enc_comp2;
-                        notifyIcon1.ShowBalloonTip(0);
-                    }
-                    if (errors_enc == 0 && warn_enc > 0)
-                    {
-                        if (errors_enc == 0 && warn_enc > 0)
-                        {
-                            notifyIcon1.BalloonTipText = Strings.enc_warns;
-                            notifyIcon1.BalloonTipIcon = ToolTipIcon.Warning;
-                            notifyIcon1.BalloonTipTitle = Strings.enc_comp2;
-                            notifyIcon1.ShowBalloonTip(0);
-                        }
-                    }
-                }
-
-                if (chk_open_compl.Checked == true && opened_m == false)
-                {
-                    opened_m = true;
-                    try
-                    {
-                        if (Directory.GetFiles(destino2).Length != 0)
-                        {
-                            Process open_processed = new Process();
-                            open_processed.StartInfo.FileName = "explorer.exe";
-                            open_processed.StartInfo.Arguments = '\u0022' + multi_dest + '\u0022';
-                            open_processed.Start();
-                        }
-                        else
-                        {
-                            if (Directory.Exists(destino2))
-                            {
-                                Directory.Delete(destino2);
-                            }
-                        }
-                    }
-                    catch
-                    {
-                    }
-                }
-
-                return;
-            }
-            else
-            {
-                if (aborted == true)
-                {
-                    aborted = false;
-                    MessageBox.Show(Strings.queue_abort, Strings.task_abort, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                }
-                cancelados_paralelos = false;
-            }
-        }
+            //                if (percent2 > 0 && percent2 <= 100)
+            //                    {
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            if (Math.Round(percent, 1).ToString().Contains(".") || Math.Round(percent, 1).ToString().Contains(","))
+            //                            {
+            //                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + "%";
+            //                            }
+            //                            else
+            //                            {
+            //                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Math.Round(percent, 1).ToString() + ".0" + "%";
+            //                            }
+            //                        }));
+            //                    }
+
+            //                    //Speed for individual not available or cero duration files
+
+            //                    if (err_txt.ToLower().Contains("time=n/a") || percent2 == 0)
+            //                    {
+            //                        this.Invoke(new MethodInvoker(delegate
+            //                        {
+            //                            String[] split = err_txt.Split(' ');
+            //                            String prog_txt = String.Empty;
+            //                            var m = SpeedRx.Matches(err_txt);
+            //                            if (m.Count > 0)
+            //                            {
+            //                                string val = m[m.Count - 1].Groups[1].Value;
+
+            //                                if (val.Equals("N/A", StringComparison.OrdinalIgnoreCase))
+            //                                {
+            //                                    txt_remain.Text = Strings.remain_time + " " + Strings.unknown;                                                
+            //                                }
+            //                                else if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double sp))
+            //                                {
+            //                                    _spinnerFrame = (_spinnerFrame + 1) % SpinnerFrames.Length;
+            //                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = sp.ToString("0.##") + "x";
+            //                                    //listView1.Invalidate(listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Bounds);
+            //                                }
+            //                            }
+            //                        }));
+            //                    }
+
+            //                    //
+
+            //                    try
+            //                    {
+            //                        if (err_txt.Contains("fps="))
+            //                        {
+            //                            multi_fps[file_int] = (err_txt.Substring(err_txt.LastIndexOf("fps=") + 4, 4)).TrimStart();
+            //                        }
+            //                        else
+            //                        {
+            //                            multi_fps[file_int] = "0";
+            //                        }
+            //                    }
+            //                    catch { multi_fps[file_int] = "0"; }
+            //                    try
+            //                    {
+            //                        if (err_txt.ToLower().Contains("speed="))
+            //                        {
+            //                            double? speed = ParseSpeed(err_txt);
+            //                            if (speed.HasValue) multi_speeds[file_int] = speed.ToString();
+            //                        }
+            //                        else
+            //                        {
+            //                            multi_speeds[file_int] = "0";
+            //                        }
+            //                    }
+            //                    catch { multi_speeds[file_int] = "0"; }
+            //                }
+
+            //                //Monitor available space
+            //                if (space_timer % 30 == 0 && dest_drive.AvailableFreeSpace <= 500000000 && warn_space == true)
+            //                {
+            //                    lock (lockSpace)   // un solo diálogo a la vez
+            //                    {
+            //                        if (warn_space == true)
+            //                        {
+            //                            foreach (Process proc in procs.Values)
+            //                            {
+            //                                try
+            //                                {
+            //                                    proc.Suspend();
+            //                                }
+            //                                catch
+            //                                {
+            //                                }
+            //                            }
+            //                            DialogResult a = DialogResult.No;
+            //                            long free_now = dest_drive.AvailableFreeSpace;   // la unidad que disparó el aviso (antes se mostraba dest_drive2)
+            //                            this.Invoke(new MethodInvoker(delegate
+            //                            {
+            //                                a = MessageBox.Show(this, Strings.warn_sp, Strings.low_sp + " (" + (free_now / 1000000).ToString() + "MB)", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            //                            }));
+            //                            foreach (Process proc in procs.Values)
+            //                            {
+            //                                try
+            //                                {
+            //                                    proc.Resume();
+            //                                }
+            //                                catch
+            //                                {
+
+            //                                }
+            //                            }
+
+            //                            if (a == DialogResult.Yes)
+            //                            {
+            //                                cts.Cancel();
+            //                                aborted = true;
+            //                                cancelados_paralelos = true;
+
+            //                                foreach (Process proc in procs.Values)
+            //                                {
+            //                                    cancelados_paralelos = true;
+            //                                    if (proc.StartInfo.Arguments != String.Empty)
+
+            //                                    {
+            //                                        try
+            //                                        {
+            //                                            StreamWriter write_q = proc.StandardInput;
+            //                                            write_q.Write("q");
+            //                                        }
+            //                                        catch { }
+            //                                    }
+            //                                }
+            //                            }
+
+            //                            warn_space = false;
+            //                        }
+            //                    }
+            //                }
+            //                //End monitor space
+            //            }
+            //        }
+            //        finally
+            //        {
+            //            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + sb_log.ToString();   // se vuelca aunque el bucle termine por excepción
+            //        }
+            //        tmp.WaitForExit();
+            //        this.Invoke(new MethodInvoker(delegate {
+            //            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //            lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + listView1.Items.Count.ToString();
+            //        }));
+            //        tmp.StartInfo.Arguments = String.Empty;
+            //        multi_speeds[file_int] = "0";
+            //        multi_fps[file_int] = "0";
+            //        Interlocked.Increment(ref current_f);
+
+            //        //if (Settings.Default.quick_queue == true)
+            //        //{
+            //        //    Double perc = (double)current_f * 100 / (double)listView1.Items.Count;
+            //        //    this.Invoke(new MethodInvoker(delegate
+            //        //    {
+            //        //        Pg1.Value = current_f * 100;
+            //        //        Pg1.Text = Math.Round(perc, 0) + "%";
+            //        //        TaskbarProgress.SetValue(this.Handle, Pg1.Value, Pg1.Maximum);
+            //        //        txt_remain.Text = Strings.remain_time + " " + Strings.n_a;
+            //        //    }));
+
+            //        //}
+
+            //        if (tmp.ExitCode == 0 && aborted_url == false)
+            //        {
+            //            this.Invoke(new MethodInvoker(delegate
+            //            {
+            //                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " " + Strings.success + " (OK)";
+            //                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //            }));
+            //            lock (lockCurrent) { list_successful_m.Add(fullPath); }
+            //            if (cancelados_paralelos == false && cts.IsCancellationRequested == false)
+            //            {
+            //                if (aborted_url == false)
+            //                {
+            //                    if (File.Exists(fullPath) == true)
+            //                    {
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.success;
+            //                        }));
+
+            //                        if (chk_delete_source.CheckState == CheckState.Checked && delete_def == false && delete_one == true)
+            //                        {
+            //                            try
+            //                            {
+            //                                FileSystem.DeleteFile(fullPath, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
+            //                                this.Invoke(new MethodInvoker(delegate {
+            //                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.recycled;
+            //                                }));
+            //                            }
+            //                            catch (Exception exc)
+            //                            {
+            //                                this.Invoke(new MethodInvoker(delegate {
+            //                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_recycled;
+            //                                }));
+            //                                lock (lockCurrent) { warn_enc++; }
+            //                                MessageBox.Show(exc.Message);
+            //                            }
+            //                        }
+            //                        if (chk_delete_source.CheckState == CheckState.Checked && delete_def == true && delete_one == true)
+            //                        {
+            //                            try
+            //                            {
+            //                                FileInfo fs = new FileInfo(fullPath);
+            //                                if (fs.IsReadOnly == true) fs.IsReadOnly = false;
+            //                                File.Delete(fullPath);
+            //                                this.Invoke(new MethodInvoker(delegate {
+            //                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.deleted;
+            //                                }));
+            //                            }
+            //                            catch
+            //                            {
+            //                                this.Invoke(new MethodInvoker(delegate {
+            //                                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_deleted;
+            //                                }));
+            //                                lock (lockCurrent) { warn_enc++; }
+            //                            }
+            //                        }
+
+            //                        if (chk_overw.CheckState == CheckState.Checked)
+            //                        {
+            //                            if (current_out == fullPath)
+            //                            {
+            //                                String sourc = destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + "_fftemp" + suffix_l + ext_output1;
+
+            //                                try
+            //                                {
+            //                                    if (File.Exists(sourc))
+            //                                    {
+            //                                        File.Delete(fullPath);
+            //                                        FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
+            //                                        this.Invoke(new MethodInvoker(delegate {
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
+            //                                        }));
+            //                                    }
+            //                                    else
+            //                                    {
+            //                                        this.Invoke(new MethodInvoker(delegate {
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.not_replaced;
+            //                                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
+            //                                        }));
+            //                                        lock (lockCurrent) { warn_enc++; }
+            //                                    }
+            //                                }
+            //                                catch (Exception excpt)
+            //                                {
+            //                                    try
+            //                                    {
+            //                                        FileSystem.RenameFile(sourc, Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1);
+            //                                        this.Invoke(new MethodInvoker(delegate {
+            //                                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
+            //                                        }));
+            //                                    }
+            //                                    catch
+            //                                    {
+            //                                        try
+            //                                        {
+            //                                            FileSystem.RenameFile('\u0022' + sourc + '\u0022', '\u0022' + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022');
+            //                                            this.Invoke(new MethodInvoker(delegate {
+            //                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.replaced;
+            //                                            }));
+            //                                        }
+            //                                        catch
+            //                                        {
+            //                                            this.Invoke(new MethodInvoker(delegate {
+            //                                                listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.renamed;
+            //                                                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.warning_file + " " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.warning_not_rep + " " + "(_fftemp)." + Environment.NewLine;
+            //                                            }));
+            //                                            lock (lockCurrent) { warn_enc++; }
+
+            //                                        }
+            //                                    }
+            //                                }
+            //                            }
+            //                        }
+            //                    }
+            //                }
+            //                if (aborted_url == true)
+            //                {
+            //                    if (skipped == false)
+            //                    {
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.aborted.ToUpper() + ")";
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
+            //                        }));
+            //                    }
+            //                    else
+            //                    {
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
+            //                        }));
+
+            //                        try
+            //                        {
+            //                            File.Delete(current_out);
+            //                        }
+            //                        catch { }
+            //                    }
+            //                    aborted_url = false;
+            //                    skipped = false;
+            //                }
+
+            //                if (row_duration >= 30) save_queue();
+
+            //                //Run on each file
+            //                int index = 0;
+            //                Boolean sh_check = false;
+            //                combo_shut.Invoke(new MethodInvoker(delegate
+            //                {
+            //                    index = combo_shut.SelectedIndex;
+            //                }));
+
+            //                chkshut.Invoke(new MethodInvoker(delegate
+            //                {
+            //                    if (chkshut.Checked == true) sh_check = true;
+            //                }));
+
+            //                if (index == 4 && cancel_queue == false && sh_check == true)
+            //                {
+            //                    this.Invoke(new MethodInvoker(delegate {
+            //                        this.Enabled = false;
+            //                    }));
+
+            //                    Form14 frm_run = new Form14();
+            //                    frm_run.txt_path.Text = run_command;
+            //                    String dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + ext_output1 + '\u0022';
+            //                    if (ext_output1 == "nul") dest_f = '\u0022' + destis[file_int] + "\\" + Path.GetFileNameWithoutExtension(fullPath) + suffix_l + Path.GetExtension(fullPath).Replace(".", "") + '\u0022';
+
+            //                    frm_run.args = dest_f + " " + run_command_args;
+            //                    frm_run.timer1.Interval = 100;
+            //                    frm_run.ShowDialog();
+            //                    this.Invoke(new MethodInvoker(delegate {
+            //                        this.Enabled = true;
+            //                    }));
+
+            //                    Enable_Controls();
+
+            //                    if (frm_run.proc.ExitCode == 0)
+            //                    {
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Run";
+            //                        }));
+            //                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_ok + " " + dest_f + Environment.NewLine;
+            //                    }
+            //                    else
+            //                    {
+            //                        this.Invoke(new MethodInvoker(delegate {
+            //                            listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = "OK & Error";
+            //                        }));
+
+            //                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + n_logs + Strings.ext_com_err + " " + dest_f + Environment.NewLine;
+            //                    }
+            //                    this.Invoke(new MethodInvoker(delegate
+            //                    {
+            //                        multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //                        this.TopMost = true;
+            //                        this.TopMost = false;
+            //                    }));
+
+            //                }
+
+            //                //End run on each file
+            //            }
+            //            else
+            //            {
+            //                this.Invoke(new MethodInvoker(delegate {
+            //                    listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
+            //                }));
+
+            //                if (cancelados_paralelos == false)
+            //                {
+            //                    aborted_url = false;
+            //                }
+            //            }
+
+            //            if (keep_dates == true)
+            //            {
+            //                try
+            //                {
+            //                    File.SetCreationTime(current_out, file_crea);
+            //                    File.SetLastWriteTime(current_out, file_written);
+            //                    File.SetLastAccessTime(current_out, file_modif);
+            //                }
+            //                catch { }
+            //            }
+            //        }
+            //        else
+            //        {
+            //            lock (lockCurrent) { list_failed_m.Add(fullPath); }
+            //            lock (lockCurrent) { errors_enc++; }
+            //            this.Invoke(new MethodInvoker(delegate
+            //            {
+            //                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.exit_code + ": " + tmp.ExitCode.ToString();
+            //                multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.failed.ToUpper() + ")";
+
+            //                if (aborted_url == false)
+            //                {
+            //                    if (skipped == true) listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;                                
+            //                }
+            //                if (aborted_url == true)
+            //                {
+            //                     if (skipped == true) listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.skipped;
+            //                    else listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.aborted;
+            //                }                            
+            //                else if (File.Exists(fullPath)) listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.failed;
+            //                else listView1.Items[Convert.ToInt32(file_int)].SubItems[5].Text = Strings.file_not_f;
+            //            }));
+            //        }
+
+            //        this.Invoke(new MethodInvoker(delegate
+            //        {
+            //            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + "--------End of " + '\u0022' + listView1.Items[Convert.ToInt32(file_int)].Text + '\u0022' + " " + Strings.log + "--------" + Environment.NewLine;
+            //            multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
+            //        }));
+
+            //        //file_int++;
+            //    });
+            //}
+
+            //catch (Exception exc)
+            //{
+            //    fatal_parallel_msg = exc.Message;
+            //    fatal_parallel = true;
+            //}
+
+            //if (result.IsCompleted == true) fatal_parallel = false;
+            //else
+            //{
+            //    if (cts.IsCancellationRequested == false) fatal_parallel = true;
+            //    else fatal_parallel = false;
+            //}
+            //String avgs = "";
+            ////Averages
+
+            //if (start_total_time == 0) start_total_time = 1;
+            //Double avg_enc = Math.Round((total_multi_duration / start_total_time), 1);
+
+            //try
+            //{
+            //    //if (cancelados_paralelos == false)
+            //    //{
+            //    if (tot_frames2 != 0)
+            //    {
+            //        avgs = Environment.NewLine + (Strings.avg_perf + " " + avg_enc.ToString() + "x" + "  |  " + Math.Round(tot_frames2 / (decimal)start_total_time, 0)).ToString() + " fps";
+            //        this.Invoke(new MethodInvoker(delegate {
+            //            lbl_speed.Text = (Strings.avgs + " " + avg_enc.ToString() + "x" + "  |  " + Math.Round(tot_frames2 / (decimal)start_total_time, 0)).ToString() + " fps";
+            //        }));
+            //    }
+            //    else
+            //    {
+            //        avgs = Environment.NewLine + (Strings.avg_perf + " " + avg_enc.ToString() + "x");
+            //        this.Invoke(new MethodInvoker(delegate {
+            //            lbl_speed.Text = Strings.avgs + " " + avg_enc.ToString() + "x";
+            //        }));
+            //    }
+            //    //}
+            //}
+            //catch
+            //{
+            //    this.Invoke(new MethodInvoker(delegate {
+            //        lbl_speed.Text = String.Empty;
+            //    }));
+            //}
+
+            ////End averages
+
+            //if (no_save_logs == false)
+            //{
+            //    String[] array_err = list_lines.ToArray();
+
+            //    String path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
+            //    if (is_portable == true) path = port_path + "ff_batch_portable.log";
+            //    try
+            //    {
+            //        StreamWriter SaveFile = new StreamWriter(path);
+            //        SaveFile.WriteLine("FFmpeg " + Strings.log + ": " + session_start + " - " + System.DateTime.Now + " (" + Strings.multi_file + ")");
+            //        SaveFile.WriteLine(sep_1);
+            //        SaveFile.Write(string.Join(Environment.NewLine, multi_logs.Select(a => $"{a.Value}")));
+            //        SaveFile.Close();
+            //        File.AppendAllText(path, avgs + Environment.NewLine + Environment.NewLine);
+            //        int count = 0;
+            //        this.Invoke(new MethodInvoker(delegate {
+            //            count = listView1.Items.Count;
+            //        }));
+            //        File.AppendAllText(path, count.ToString() + " " + Strings.files + " " + Strings.queued.ToLower() + Environment.NewLine);
+            //        count = count - errors_enc;
+            //        File.AppendAllText(path, count.ToString() + " " + Strings.files + " " + Strings.encoded2.ToLower() + Environment.NewLine);
+            //        File.AppendAllText(path, errors_enc.ToString() + " " + Strings.errors1 + Environment.NewLine);
+            //        File.AppendAllText(path, warn_enc.ToString() + " " + Strings.warn1 + Environment.NewLine + Environment.NewLine);
+            //        File.AppendAllText(path, "-------------------------------------------------------");
+            //        File.AppendAllText(path, Environment.NewLine + Strings.end_log + Environment.NewLine);
+            //        File.AppendAllText(path, "------------------------------------------------------");
+            //        File.AppendAllText(path, Environment.NewLine);                    
+            //        String size = format_size_string(path);
+            //        //End Format size view
+            //        File.AppendAllText(path, Environment.NewLine + Strings.log_size + " " + size);
+            //        File.AppendAllText(path, Environment.NewLine + DateTime.Now.ToString());
+            //    }
+            //    catch { }
+            //    //End save log
+            //}
+        //}
+
+        //private void BG_Multi_M_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        //{
+            //if (Settings.Default.store_logs == true) preserve_log();
+
+            //Settings.Default.quick_queue = pre_quick_queue;
+            //timer_queue.Enabled = false;
+            //aborted_url = false;
+            //skipped = false;
+            //del_queue();            
+
+            ////lbl_items.Text = listView1.Items.Count.ToString() + " " + Strings.files;
+            //listView1.SelectedIndices.Clear();
+
+            //try { clean_ffb_test(); } catch { }
+
+            //Boolean pending_item = false;
+            //foreach (ListViewItem item in listView1.Items)
+            //{
+            //    if (item.SubItems[5].Text == Strings.queued)
+            //    {
+            //        pending_item = true;
+            //        break;
+            //    }
+            //}
+            //if (pending_item == true && aborted == false)
+            //{
+            //    ignore_encoded = true;
+            //    BG_Multi_M.RunWorkerAsync();
+            //    return;
+            //}
+            //else ignore_encoded = get_ingnorenc();
+
+            //this.Text = "FFmpeg Batch AV Converter";
+
+            //if (is_portable == true) this.Text = "FFmpeg Batch AV Converter Portable";
+            //timer_aborting.Stop();
+
+            //// Close abort form
+            //for (int i = Application.OpenForms.Count - 1; i >= 0; i--)
+            //{
+            //    if (Application.OpenForms[i].Name == "Form12")
+            //    {
+            //        this.Invoke(new MethodInvoker(delegate {
+            //            Application.OpenForms[i].Close();
+            //        }));
+            //        break;
+            //    }
+            //}
+            ////End close abort form
+            //listView1.SelectedItems.Clear();
+            //TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
+            //timer1.Stop();
+            //timer_tasks.Stop();
+            //Pg1.Value = Pg1.Maximum;
+            //Pg1.Text = "100%";
+            //Pg1.Refresh();
+            //listView1.Enabled = true;
+            //working = false;
+            //multi_running = false;
+            //Enable_Controls();
+            //if (Settings.Default.quick_queue == true)
+            //{
+            //    calc_list_dur();
+            //    calc_list_size();
+            //}
+
+            //if (cancelados_paralelos == false && fatal_parallel == false)
+            //{
+            //    //Open on completion
+            //    String primero_lista = listView1.Items[0].SubItems[1].Text + "\\" + listView1.Items[0].Text;
+            //    String destino2 = String.Empty;
+            //    if (chk_open_compl.Checked == true)
+            //    {
+            //        if (txt_path_main.Text.Contains(".\\"))
+            //        {
+            //            destino2 = destino2 = primero_lista.Substring(0, primero_lista.LastIndexOf('\\')) + txt_path_main.Text.Replace(".", String.Empty); ;
+            //        }
+            //        else
+            //        {
+            //            destino2 = txt_path_main.Text;
+            //        }
+            //    }
+
+            //    if (chk_delete_source.CheckState == CheckState.Checked && delete_def == false && delete_one == false)
+            //    {
+            //        Disable_Controls();
+
+            //        Label prog_txt = new Label();
+            //        prog_txt.Parent = panel1;
+            //        prog_txt.Top = 95;
+            //        prog_txt.Left = 80;
+            //        prog_txt.Width = 250;
+            //        prog_txt.TabIndex = 1;
+            //        prog_txt.BackColor = panel1.BackColor;
+            //        prog_txt.BorderStyle = BorderStyle.None;
+            //        prog_txt.TextAlign = ContentAlignment.MiddleLeft;
+            //        prog_txt.BringToFront();
+            //        prog_txt.Text = Strings.to_recycle;
+
+
+            //        int i = 0;
+            //        int err = 0;
+
+            //        if (list_successful_m.Count > 0)
+            //        {
+            //            try
+            //            {
+            //                FileOperationAPIWrapper.SendToRecycleBin(list_successful_m, FileOperationAPIWrapper.FileOperationFlags.FOF_WANTNUKEWARNING);
+
+            //                foreach (ListViewItem item in listView1.Items)
+            //                {
+            //                    String fullpath = item.SubItems[1].Text + "\\" + item.Text;
+            //                    if (!File.Exists(fullpath)) item.SubItems[5].Text = Strings.recycled;
+            //                }
+            //            }
+            //            catch
+            //            {
+            //                MessageBox.Show(Strings.not_recycled3, Strings.warning, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //            }
+            //        }
+
+            //        prog_txt.Visible = false;
+            //        prog_txt.Dispose();
+
+            //        Enable_Controls();
+            //        //if (err > 0) MessageBox.Show(err.ToString() + " " + Strings.not_recycled2 + Strings.check_log, Strings.not_recycled3, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+
+            //        if (list_failed_m.Count > 0)
+            //        {
+            //            String path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
+            //            if (is_portable == true) path = port_path + "ff_batch_portable.log";
+
+            //            File.AppendAllText(path, Environment.NewLine + Environment.NewLine + Strings.source_not_deleted);
+            //            File.AppendAllText(path, Environment.NewLine + "-------------------------------");
+            //            foreach (String item in list_failed_m)
+            //            {
+            //                File.AppendAllText(path, Environment.NewLine + item);
+            //            }
+            //        }
+
+            //        //End delete source
+            //    }
+
+            //    if (chk_delete_source.CheckState == CheckState.Checked && delete_def == true && delete_one == false)
+            //    {
+            //        Disable_Controls();
+
+            //        Label prog_txt = new Label();
+            //        prog_txt.Parent = panel1;
+            //        prog_txt.Top = 95;
+            //        prog_txt.Left = 80;
+            //        prog_txt.Width = 250;
+            //        prog_txt.TabIndex = 1;
+            //        prog_txt.BackColor = panel1.BackColor;
+            //        prog_txt.BorderStyle = BorderStyle.None;
+            //        prog_txt.TextAlign = ContentAlignment.MiddleLeft;
+            //        prog_txt.BringToFront();
+            //        prog_txt.Text = Strings.deleting_files;
+
+            //        ProgressBar pg_del = new ProgressBar();
+            //        pg_del.Parent = panel1;
+            //        pg_del.Top = 98;
+            //        pg_del.Left = 315;
+            //        pg_del.Width = 152;
+            //        pg_del.Height = 15;
+            //        pg_del.TabIndex = 0;
+            //        pg_del.BackColor = this.BackColor;
+            //        pg_del.Minimum = 0;
+            //        pg_del.BringToFront();
+            //        pg_del.Maximum = listView1.Items.Count;
+            //        pg_del.Show();
+            //        pg_del.Refresh();
+            //        int i = 0;
+            //        int err = 0;
+
+            //        foreach (String item in list_successful_m)
+            //        {
+            //            try
+            //            {
+            //                FileInfo fs = new FileInfo(item);
+            //                if (fs.IsReadOnly == true) fs.IsReadOnly = false;
+            //                File.Delete(item);
+            //                pg_del.Value = i;
+            //                i = i + 1;
+
+            //                foreach (ListViewItem item2 in listView1.Items)
+            //                {
+            //                    if (item2.Text == Path.GetFileName(item))
+            //                    {
+            //                        item2.SubItems[5].Text = Strings.deleted;
+            //                    }
+            //                }
+            //            }
+            //            catch
+            //            {
+            //                err = err + 1;
+
+            //                foreach (ListViewItem item2 in listView1.Items)
+            //                {
+            //                    if (item2.Text == Path.GetFileName(item))
+            //                    {
+            //                        item2.SubItems[5].Text = Strings.not_deleted;
+            //                    }
+            //                }
+            //            }
+            //            prog_txt.Text = Strings.deleting_f + " " + i.ToString() + " " + Strings.of1 + " " + list_global_proc.Items.Count;
+            //            prog_txt.Refresh();
+            //        }
+            //        prog_txt.Visible = false;
+            //        prog_txt.Dispose();
+            //        pg_del.Visible = false;
+            //        pg_del.Dispose();
+            //        Enable_Controls();
+
+            //        if (err > 0) MessageBox.Show(err.ToString() + " " + Strings.not_recycled2 + " " + Strings.check_log, Strings.not_recycled3, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+
+            //        if (list_failed_m.Count > 0)
+            //        {
+            //            String path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
+            //            if (is_portable == true) path = port_path + "ff_batch_portable.log";
+
+            //            File.AppendAllText(path, Environment.NewLine + Environment.NewLine + Strings.source_not_deleted);
+            //            File.AppendAllText(path, Environment.NewLine + "-------------------------------");
+            //            foreach (String item in list_failed_m)
+            //            {
+            //                File.AppendAllText(path, Environment.NewLine + item);
+            //            }
+            //        }
+
+            //        //End delete source
+            //    }
+            //    toolT002.RemoveAll();
+
+            //    if (errors_enc == 0)
+            //    {
+            //        pic_no_errors.Visible = true;
+            //        //Delete source
+
+            //        //Automatic shutdown check
+            //        if (chkshut.Checked)
+            //        {
+            //            auto_shut();
+            //            return;
+            //        }
+
+            //        if (warn_enc > 0)
+            //        {
+            //            pic_no_errors.Visible = false;
+            //            pic_recording.Visible = false;
+            //            toolT002.SetToolTip(this.pic_warnings, Strings.there_w + " " + warn_enc.ToString() + " " + Strings.warnings_last_s);
+            //            pic_warnings.Visible = true;
+            //        }
+            //    }
+            //    else
+            //    {
+            //        pic_no_errors.Visible = false;
+            //        pic_recording.Visible = false;
+            //        toolT002.SetToolTip(this.pic_warnings, Strings.there_w + " " + errors_enc.ToString() + " " + Strings.errors_se);
+            //        pic_warnings.Visible = true;
+            //    }
+
+            //    if (errors_enc == 0)
+            //    {
+            //        if (play_on_end == true) play_end();
+            //    }
+            //    else if (play_on_end == true) System.Media.SystemSounds.Asterisk.Play();
+
+            //    if (this.ContainsFocus == false)
+            //    {
+            //        if (errors_enc == 0 && warn_enc == 0)
+            //        {
+            //            notifyIcon1.BalloonTipText = Strings.enc_comp + ". " + Environment.NewLine + procs.Count.ToString() + " " + Strings.files + " " + Strings.encoded + ".";
+            //            notifyIcon1.BalloonTipIcon = ToolTipIcon.Info;
+            //            notifyIcon1.BalloonTipTitle = Strings.enc_comp2;
+            //            notifyIcon1.ShowBalloonTip(0);
+            //        }
+            //        if (errors_enc > 0)
+            //        {
+            //            notifyIcon1.BalloonTipText = Strings.enc_comp3 + " " + errors_enc.ToString() + " " + Strings.errors1;
+            //            notifyIcon1.BalloonTipIcon = ToolTipIcon.Warning;
+            //            notifyIcon1.BalloonTipTitle = Strings.enc_comp2;
+            //            notifyIcon1.ShowBalloonTip(0);
+            //        }
+            //        if (errors_enc == 0 && warn_enc > 0)
+            //        {
+            //            if (errors_enc == 0 && warn_enc > 0)
+            //            {
+            //                notifyIcon1.BalloonTipText = Strings.enc_warns;
+            //                notifyIcon1.BalloonTipIcon = ToolTipIcon.Warning;
+            //                notifyIcon1.BalloonTipTitle = Strings.enc_comp2;
+            //                notifyIcon1.ShowBalloonTip(0);
+            //            }
+            //        }
+            //    }
+
+            //    if (chk_open_compl.Checked == true && opened_m == false)
+            //    {
+            //        opened_m = true;
+            //        try
+            //        {
+            //            if (Directory.GetFiles(destino2).Length != 0)
+            //            {
+            //                Process open_processed = new Process();
+            //                open_processed.StartInfo.FileName = "explorer.exe";
+            //                open_processed.StartInfo.Arguments = '\u0022' + multi_dest + '\u0022';
+            //                open_processed.Start();
+            //            }
+            //            else
+            //            {
+            //                if (Directory.Exists(destino2))
+            //                {
+            //                    Directory.Delete(destino2);
+            //                }
+            //            }
+            //        }
+            //        catch
+            //        {
+            //        }
+            //    }
+
+            //    return;
+            //}
+            //else
+            //{
+            //    if (aborted == true)
+            //    {
+            //        aborted = false;
+            //        MessageBox.Show(Strings.queue_abort, Strings.task_abort, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            //    }
+            //    cancelados_paralelos = false;
+            //}
+        //}
 
         private void clean_ffb_test()
         {
@@ -39302,7 +39043,7 @@ namespace FFBatch
                 Thread.CurrentThread.IsBackground = true;
 
                 form_prog2.progressBar1.Visible = false;
-                form_prog2.pictureBox2.Visible = true;
+                form_prog2.pic_wait.Visible = true;
                 form_prog2.label1.Text = Strings.pl_contents;
                 form_prog2.lab_count.Text = "";
                 form_prog2.lab_count.Refresh();
@@ -39361,7 +39102,7 @@ namespace FFBatch
                         {
                             line = probe.StandardOutput.ReadLine();
 
-                            if (line != null && line != "") dg1_temp.Rows.Add(pic_noimg.Image, line, "-", "-", "", "");
+                            if (line != null && line != "") dg1_temp.Rows.Add(Resources.pic_noimg, line, "-", "-", "", "");
                         }
                     }
                     probe.WaitForExit();
@@ -39430,7 +39171,7 @@ namespace FFBatch
         private void timer_aborting_Tick(object sender, EventArgs e)
         {
             timer_aborting.Stop();
-            Form12 frm_abort = new Form12();
+            Form12 frm_abort = new Form12();            
             try
             {
                 this.Invoke(new MethodInvoker(delegate
@@ -39445,6 +39186,8 @@ namespace FFBatch
 
         private void BG_Multi_Down_DoWork(object sender, DoWorkEventArgs e)
         {
+            String session_start = DateTime.Now.ToString();
+
             Disable_Controls();
             this.Invoke(new MethodInvoker(delegate
             {
@@ -39968,7 +39711,7 @@ namespace FFBatch
                 {
                     using (StreamWriter SaveFile = new StreamWriter(path))
                     {
-                        SaveFile.WriteLine("Multiple downloads log sesion: " + System.DateTime.Now);
+                        SaveFile.WriteLine("Multiple downloads log sesion: " + session_start + " - " + System.DateTime.Now);
                         SaveFile.WriteLine(sep_1);
                         SaveFile.Write(string.Join(Environment.NewLine, multi_logs.Select(a => $"{a.Value}")));
                     }
@@ -40152,7 +39895,65 @@ namespace FFBatch
             }
         }
 
+
+        private void DrawMultiplierCustom(DrawListViewSubItemEventArgs e)
+        {
+            Rectangle b = e.Bounds;
+            var box = new Rectangle(b.X + 1, b.Y, b.Width - 2, b.Height - 2);
+
+            e.DrawDefault = false;
+            e.DrawBackground();
+
+            bool hasMultiplier = e.SubItem.Text.Contains("x") ||
+                                 e.SubItem.Text.Contains("X");
+
+            if (hasMultiplier)
+            {
+                using (var brush = new LinearGradientBrush(
+    box,
+    AclararColor(progressColor, 0.65f),
+    AclararColor(progressColor, 0.25f),
+    LinearGradientMode.Vertical))
+                {
+                    e.Graphics.FillRectangle(brush, box);
+                }
+
+                // Brillo superior muy sutil
+                using (var pen = new Pen(Color.FromArgb(65, Color.White)))
+                {
+                    e.Graphics.DrawLine(pen, box.Left, box.Top,
+                        box.Right - 1, box.Top);
+                }
+            }
+
+            e.Graphics.DrawRectangle(Pens.LightGray, box);
+
+            var spinRect = new Rectangle(box.Right - 20, b.Y + 1, 18, b.Height);
+
+            TextRenderer.DrawText(e.Graphics, SpinnerFrames[_spinnerFrame],
+                e.SubItem.Font, spinRect, Color.Gray,
+                TextFormatFlags.HorizontalCenter |
+                TextFormatFlags.Top | TextFormatFlags.NoPrefix);
+
+            Rectangle r = b;
+            r.Y += 1;
+
+            TextRenderer.DrawText(e.Graphics, e.SubItem.Text.Trim(),
+                e.SubItem.Font, r, e.SubItem.ForeColor,
+                TextFormatFlags.HorizontalCenter |
+                TextFormatFlags.Top | TextFormatFlags.NoPrefix);
+        }
+
         private void DrawMultiplier(DrawListViewSubItemEventArgs e)
+        {
+            if (Settings.Default.cust_prog_col == true)
+                DrawMultiplierCustom(e);
+            else
+                DrawMultiplierOriginal(e);
+        }
+
+        //Original with x
+        private void DrawMultiplierOriginal(DrawListViewSubItemEventArgs e)
         {
             Rectangle b = e.Bounds;
             var box = new Rectangle(b.X + 1, b.Y, b.Width - 2, b.Height - 2);
@@ -40210,18 +40011,58 @@ namespace FFBatch
             }
 
             string text = e.SubItem.Text;
-
-            // Barra de progreso
-            if (text.Contains("%"))
+            // Barra de progreso            
+            if (text == Strings.success)
             {
+                if (Settings.Default.cust_prog_col)
+                {
+                    DrawProgressCust(e);
+                }
+                else
+                {
+                    e.DrawDefault = false;
+                    e.DrawBackground();
+
+                    var iconRect = new Rectangle(
+                        e.Bounds.Right - 18, e.Bounds.Y, 16, 16);
+
+                    Rectangle b = e.Bounds;
+                    var borderRect = new Rectangle(b.X + 1, b.Y,
+                        b.Width - 2, b.Height - 2);
+                    e.Graphics.DrawRectangle(Pens.LightGray, borderRect);
+                    using (LinearGradientBrush brush = new LinearGradientBrush(
+ borderRect,
+ AclararColor(Color.AliceBlue, 0f),
+ AclararColor(Color.AliceBlue, 0.28f),
+ LinearGradientMode.Vertical))
+                    {
+                        e.Graphics.FillRectangle(brush, borderRect);
+                    }
+
+                    e.Graphics.DrawImage(
+                        img_icons.Images[SuccessIconIndex], iconRect);
+                    DrawCenteredText(e);
+                }
+
+                return;
+            }
+            if (text.Contains("%"))
+                {
                 if (Settings.Default.cust_prog_col == true) DrawProgressCust(e);
                 else DrawProgress(e);
+
+                // Icono de éxito al llegar al 100%
+                if (IsComplete(text) && Settings.Default.cust_prog_col == false)
+                {
+                    var iconRect = new Rectangle(e.Bounds.Right - 18, e.Bounds.Y, 16, 16);
+                    e.Graphics.DrawImage(img_icons.Images[SuccessIconIndex], iconRect);
+                }
+
                 return;
             }
 
             int icon = GetStatusIcon(text);
-            bool isProcessing = text.Contains(Strings.processing);
-
+            bool isProcessing = text.Contains(Strings.processing);            
             // "queued" o estado desconocido: dibujo por defecto
             if (icon < 0 && !isProcessing)
             {
@@ -40233,9 +40074,9 @@ namespace FFBatch
             e.DrawBackground();
 
             if (icon >= 0)
-            {
-                var iconRect = new Rectangle(e.Bounds.Right - 18, e.Bounds.Y, 16, 16);
-                e.Graphics.DrawImage(img_icons.Images[icon], iconRect);
+            {                
+                 var iconRect = new Rectangle(e.Bounds.Right - 18, e.Bounds.Y, 16, 16);
+                 e.Graphics.DrawImage(img_icons.Images[icon], iconRect);
             }
 
             DrawCenteredText(e);
@@ -40251,7 +40092,6 @@ namespace FFBatch
 
             return brightness < 145;
         }
-
         private void DrawProgressCust(DrawListViewSubItemEventArgs e)
         {
             string raw = e.SubItem.Text.Replace("%", "").Trim().Replace(',', '.');
@@ -40272,10 +40112,26 @@ namespace FFBatch
 
             if (prog > 0)
             {
-                using (LinearGradientBrush brush = new LinearGradientBrush(barRect, ControlPaint.Light(progressColor, 0.35f), ControlPaint.Dark(progressColor, 0.20f),LinearGradientMode.Vertical))
+                //using (LinearGradientBrush brush = new LinearGradientBrush(
+                //    barRect,
+                //    ControlPaint.Light(progressColor, 0.08f),
+                //    ControlPaint.Dark(progressColor, 0.03f),
+                //    LinearGradientMode.Vertical))
+                //{
+                //    e.Graphics.FillRectangle(brush, barRect);
+                //}
+                using (LinearGradientBrush brush = new LinearGradientBrush(
+    barRect,
+    Color.FromArgb(255,
+        Math.Min(255, progressColor.R + 18),
+        Math.Min(255, progressColor.G + 18),
+        Math.Min(255, progressColor.B + 18)),
+    progressColor,
+    LinearGradientMode.Vertical))
                 {
                     e.Graphics.FillRectangle(brush, barRect);
                 }
+
             }
             using (Pen pen = new Pen(Color.FromArgb(100, Color.White))) { e.Graphics.DrawLine(pen, barRect.Left, barRect.Top,barRect.Right - 1, barRect.Top); }
 
@@ -40318,6 +40174,7 @@ namespace FFBatch
         private void DrawProgress(DrawListViewSubItemEventArgs e)
         {
             // "45%" -> 45, "45,5%" -> 45
+            if (e.SubItem.Text == Strings.success) return;
             string raw = e.SubItem.Text.Replace("%", "").Trim().Replace(',', '.');
             decimal value;
             decimal.TryParse(raw, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out value);
@@ -40329,7 +40186,17 @@ namespace FFBatch
 
             e.DrawDefault = false;
             e.DrawBackground();
-            if (prog > 0) e.Graphics.DrawImage(img_prog.Image, barRect);
+            if (prog > 0)
+            {
+                //e.Graphics.DrawImage(img_prog.Image, barRect);
+                using (LinearGradientBrush brush = new LinearGradientBrush(
+    barRect,
+    AclararColor(Color.AliceBlue, 0.3f), AclararColor(Color.AliceBlue, 0.1f),
+    LinearGradientMode.Vertical))
+                {
+                    e.Graphics.FillRectangle(brush, barRect);
+                }
+            }
             e.Graphics.DrawRectangle(Pens.LightGray, borderRect);
             DrawCenteredText(e);
         }
@@ -40386,57 +40253,88 @@ namespace FFBatch
 
         private void dg1_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
         {
-            if (e.ColumnIndex == 5 && e.RowIndex > -1)
+            if (e.ColumnIndex != 5 || e.RowIndex < 0) return;
+
+            string text = Convert.ToString(e.Value) ?? string.Empty;
+            Rectangle rect = Rectangle.Empty;
+            Image img = null;
+            bool isProgress = false;
+
+            if (text.Contains(Strings.success))
             {
-                Image img = pic_ok.Image;
-                Rectangle rect = new Rectangle();
+                rect = new Rectangle(e.CellBounds.Right - 19, e.CellBounds.Y + e.CellBounds.Height / 2 - 8, 16, 16);
+                img = pic_ok.Image;
+            }
+            else if (text.Contains("%"))
+            {
+                decimal pct;
+                if (decimal.TryParse(text.Replace("%", "").Trim(), NumberStyles.Number,
+                                     CultureInfo.CurrentCulture, out pct))
+                {
+                    pct = Math.Max(0m, Math.Min(100m, pct));
+                    int w = (int)(e.CellBounds.Width * pct / 100m);
+                    rect = new Rectangle(e.CellBounds.X + 1, e.CellBounds.Y + 1,
+                                         w, e.CellBounds.Height - 2);
+                    isProgress = true;
+                }
+            }
+            else if (text.Contains(Strings.success))
+            {
+                rect = new Rectangle(e.CellBounds.Right - 19, e.CellBounds.Y + e.CellBounds.Height / 2 - 8, 16, 16);
+                img = pic_ok.Image;
+            }
+            else if (text.Contains(Strings.failed) || text.Contains(Strings.error) ||
+                     text.Contains(Strings.aborting) || text.Contains(Strings.aborted))
+            {
+                rect = new Rectangle(e.CellBounds.Right - 19, e.CellBounds.Y + e.CellBounds.Height / 2 - 8, 16, 16);
+                img = img_icons.Images[6];
+            }
+            else if (text.Contains(Strings.recording1))
+            {
+                rect = new Rectangle(e.CellBounds.Right - 16, e.CellBounds.Y + e.CellBounds.Height / 2 - 5, 12, 12);
+                img = img_icons.Images[3];
+            }
+            
+            else
+            {
+                rect = new Rectangle(e.CellBounds.Right - 19, e.CellBounds.Y + e.CellBounds.Height / 2 - 8, 16, 16);
+                // img = null: sin icono para estados no reconocidos
+            }
 
-                if (e.Value.ToString().Contains("%"))
-                {
-                    Decimal dec_prog = Convert.ToDecimal(dg1.Rows[e.RowIndex].Cells[5].Value.ToString().Replace("%", ""));
-                    int prog = (int)(dec_prog);
+            using (var backBrush = new SolidBrush(e.CellStyle.BackColor))
+            using (var gridPen = new Pen(dg1.GridColor))
+            {
+                // Borrar la celda
+                e.Graphics.FillRectangle(backBrush, e.CellBounds);
 
-                    rect = new Rectangle(e.CellBounds.X + 1, e.CellBounds.Y + 1, e.CellBounds.Width * prog / 100,
-                    e.CellBounds.Height - 2);
-                    img = img_prog.Image;
-                }
-                if (e.Value.ToString().Contains(Strings.success))
-                {
-                    rect = new Rectangle(e.CellBounds.X + e.CellBounds.Width - 19, e.CellBounds.Y + e.CellBounds.Height / 2 - 8, 16, 16);
-                    img = pic_ok.Image;
-                }
-                if (e.Value.ToString().Contains(Strings.failed) || e.Value.ToString().Contains(Strings.error) || e.Value.ToString().Contains(Strings.aborting) || e.Value.ToString().Contains(Strings.aborted))
-                {
-                    rect = new Rectangle(e.CellBounds.X + e.CellBounds.Width - 19, e.CellBounds.Y + e.CellBounds.Height / 2 - 8, 16, 16);
-                    img = img_icons.Images[6];
-                }
-                if (e.Value.ToString().Contains(Strings.recording1))
-                {
-                    rect = new Rectangle(e.CellBounds.X + e.CellBounds.Width - 16, e.CellBounds.Y + e.CellBounds.Height / 2 - 5, 12, 12);
-                    img = img_icons.Images[3];
-                }
+                // Líneas inferior y derecha
+                e.Graphics.DrawLine(gridPen, e.CellBounds.Left, e.CellBounds.Bottom - 1,
+                                    e.CellBounds.Right - 1, e.CellBounds.Bottom - 1);
+                e.Graphics.DrawLine(gridPen, e.CellBounds.Right - 1, e.CellBounds.Top,
+                                    e.CellBounds.Right - 1, e.CellBounds.Bottom);
+            }
 
-                using (Brush gridBrush = new SolidBrush(this.dg1.GridColor), backColorBrush = new SolidBrush(e.CellStyle.BackColor))
+            // Guarda imprescindible: el pincel degradado no admite ancho/alto 0
+            if (rect.Width > 0 && rect.Height > 0)
+            {
+                if (isProgress)
                 {
-                    using (Pen gridLinePen = new Pen(gridBrush))
+                    using (var brush = new LinearGradientBrush(rect,
+                        AclararColor(Color.LightBlue, 0.3f),
+                        AclararColor(Color.LightBlue, 0.1f),
+                        LinearGradientMode.Vertical))
                     {
-                        // Erase the cell.
-                        e.Graphics.FillRectangle(backColorBrush, e.CellBounds);
-
-                        // Draw the grid lines (only the right and bottom lines;
-                        // DataGridView takes care of the others).
-                        e.Graphics.DrawLine(gridLinePen, e.CellBounds.Left,
-                            e.CellBounds.Bottom - 1, e.CellBounds.Right - 1,
-                            e.CellBounds.Bottom - 1);
-                        e.Graphics.DrawLine(gridLinePen, e.CellBounds.Right - 1,
-                            e.CellBounds.Top, e.CellBounds.Right - 1,
-                            e.CellBounds.Bottom);
+                        e.Graphics.FillRectangle(brush, rect);
                     }
                 }
-                e.Graphics.DrawImage(img, rect);
-                e.PaintContent(e.ClipBounds);
-                e.Handled = true;
+                else if (img != null)
+                {
+                    e.Graphics.DrawImage(img, rect);
+                }
             }
+
+            e.PaintContent(e.ClipBounds);
+            e.Handled = true;
         }
 
         private void listView3_DrawColumnHeader(object sender, DrawListViewColumnHeaderEventArgs e)
@@ -40446,79 +40344,90 @@ namespace FFBatch
 
         private void listView3_DrawSubItem(object sender, DrawListViewSubItemEventArgs e)
         {
-            int prog = 0;
-            if (e.SubItem.Text.Contains("%"))
+            // Nuevo: número + x
+            if (e.ColumnIndex == MultiplierColumn && MultiplierRegex.IsMatch(e.SubItem.Text))
             {
-                prog = int.Parse(e.SubItem.Text.Replace("%", "").Replace(",", "").Replace(".", ""));
-                if (e.SubItem.Text.Contains(",") || e.SubItem.Text.Contains(".")) prog = prog / 10;
-                if (prog < 0) prog = 0;
-                Rectangle rect = new Rectangle();
-                rect.X = e.Bounds.X;
-                rect.Y = e.Bounds.Y;
-                rect.Width = e.Bounds.Width * prog / 100;
-                rect.Height = e.Bounds.Height;
-
-                Rectangle newRect = new Rectangle(e.Bounds.X + 1,
-            e.Bounds.Y, e.Bounds.Width - 2,
-            e.Bounds.Height - 2);
-                using (
-           Brush gridBrush = new SolidBrush(Color.LightGray),
-           backColorBrush = new SolidBrush(Color.White))
-                {
-                    using (Pen gridLinePen = new Pen(gridBrush))
-                    { // Erase the subitem.
-                        e.Graphics.FillRectangle(backColorBrush, e.Bounds);
-                    }
-                }
-                e.DrawDefault = false;
-                e.DrawBackground();
-                e.Graphics.DrawRectangle(Pens.LightGray, newRect);
-                e.Graphics.DrawImage(img_prog.Image, rect);
-                e.Graphics.DrawString(e.SubItem.Text, e.SubItem.Font, new SolidBrush(e.SubItem.ForeColor), e.SubItem.Bounds.Location.X + (e.Bounds.Width / 2) - e.SubItem.Text.Length * 3, e.SubItem.Bounds.Location.Y + 1);
+                DrawMultiplier(e);
+                return;
             }
-            else
+
+            // Todas las ramas originales terminaban en DrawDefault = true si no era la columna 5
+            if (e.ColumnIndex != StatusColumn)
             {
-                if (e.SubItem.Text.Contains(Strings.success))
+                e.DrawDefault = true;
+                return;
+            }
+
+            string text = e.SubItem.Text;
+            // Barra de progreso            
+            if (text == Strings.success)
+            {
+                if (Settings.Default.cust_prog_col)
                 {
-                    Rectangle rect = new Rectangle();
-                    rect.X = e.Bounds.X + e.Bounds.Width - 18;
-                    rect.Y = e.Bounds.Y;
-                    rect.Width = 16;
-                    rect.Height = 16;
-                    e.DrawDefault = false;
-                    e.DrawBackground();
-                    e.Graphics.DrawImage(img_icons.Images[2], rect);
-                    e.Graphics.DrawString(e.SubItem.Text, e.SubItem.Font, new SolidBrush(e.SubItem.ForeColor), e.SubItem.Bounds.Location.X + (e.Bounds.Width / 2) - e.SubItem.Text.Length * 3 - 2, e.SubItem.Bounds.Location.Y + 1);
+                    DrawProgressCust(e);
                 }
                 else
                 {
-                    if (e.SubItem.Text.Contains(Strings.aborted) || e.SubItem.Text.Contains(Strings.error) || e.SubItem.Text.Contains("No Sub"))
+                    e.DrawDefault = false;
+                    e.DrawBackground();
+
+                    var iconRect = new Rectangle(
+                        e.Bounds.Right - 18, e.Bounds.Y, 16, 16);
+
+                    Rectangle b = e.Bounds;
+                    var borderRect = new Rectangle(b.X + 1, b.Y,
+                        b.Width - 2, b.Height - 2);
+                    e.Graphics.DrawRectangle(Pens.LightGray, borderRect);
+                    using (LinearGradientBrush brush = new LinearGradientBrush(
+ borderRect,
+ AclararColor(Color.AliceBlue, 0f),
+ AclararColor(Color.AliceBlue, 0.28f),
+ LinearGradientMode.Vertical))
                     {
-                        Rectangle rect = new Rectangle();
-                        rect.X = e.Bounds.X + e.Bounds.Width - 18;
-                        rect.Y = e.Bounds.Y + 1;
-                        rect.Width = 14;
-                        rect.Height = 14;
-                        e.DrawDefault = false;
-                        e.DrawBackground();
-                        e.Graphics.DrawImage(img_icons.Images[6], rect);
-                        e.Graphics.DrawString(e.SubItem.Text, e.SubItem.Font, new SolidBrush(e.SubItem.ForeColor), e.SubItem.Bounds.Location.X + (e.Bounds.Width / 2) - e.SubItem.Text.Length * 3 - 2, e.SubItem.Bounds.Location.Y + 1);
+                        e.Graphics.FillRectangle(brush, borderRect);
                     }
-                    else
-                    {
-                        if (e.SubItem.Text.Contains(Strings.queued) || e.SubItem.Text.Contains(Strings.processing))
-                        {
-                            e.DrawDefault = false;
-                            e.DrawBackground();
-                            e.Graphics.DrawString(e.SubItem.Text, e.SubItem.Font, new SolidBrush(e.SubItem.ForeColor), e.SubItem.Bounds.Location.X + (e.Bounds.Width / 2) - e.SubItem.Text.Length * 3 - 2, e.SubItem.Bounds.Location.Y + 1);
-                        }
-                        else
-                        {
-                            e.DrawDefault = true;
-                        }
-                    }
+
+                    e.Graphics.DrawImage(
+                        img_icons.Images[SuccessIconIndex], iconRect);
+                    DrawCenteredText(e);
                 }
+
+                return;
             }
+            if (text.Contains("%"))
+            {
+                if (Settings.Default.cust_prog_col == true) DrawProgressCust(e);
+                else DrawProgress(e);
+
+                // Icono de éxito al llegar al 100%
+                if (IsComplete(text) && Settings.Default.cust_prog_col == false)
+                {
+                    var iconRect = new Rectangle(e.Bounds.Right - 18, e.Bounds.Y, 16, 16);
+                    e.Graphics.DrawImage(img_icons.Images[SuccessIconIndex], iconRect);
+                }
+
+                return;
+            }
+
+            int icon = GetStatusIcon(text);
+            bool isProcessing = text.Contains(Strings.processing);
+            // "queued" o estado desconocido: dibujo por defecto
+            if (icon < 0 && !isProcessing)
+            {
+                e.DrawDefault = true;
+                return;
+            }
+
+            e.DrawDefault = false;
+            e.DrawBackground();
+
+            if (icon >= 0)
+            {
+                var iconRect = new Rectangle(e.Bounds.Right - 18, e.Bounds.Y, 16, 16);
+                e.Graphics.DrawImage(img_icons.Images[icon], iconRect);
+            }
+
+            DrawCenteredText(e);
         }
 
 
@@ -40764,18 +40673,18 @@ namespace FFBatch
                                 release_datagrid();
                                 return;
                             }
-                            else dg1.Rows[dg1.RowCount - 1].Cells[0].Value = pic_noimg.Image;
+                            else dg1.Rows[dg1.RowCount - 1].Cells[0].Value = Resources.pic_noimg;
                         }
                     }).Start();
                 }
                 catch
                 {
-                    dg_thumbs[dg1.RowCount - 1] = pic_noimg.Image;
+                    dg_thumbs[dg1.RowCount - 1] = Resources.pic_noimg;
                 }
             }
             else
             {
-                dg_thumbs[dg1.RowCount - 1] = pic_noimg.Image;
+                dg_thumbs[dg1.RowCount - 1] = Resources.pic_noimg;
             }
             //cell_stretch();
 
@@ -40866,6 +40775,10 @@ namespace FFBatch
             frm_pr.ctm_move.Items[0].Image = ct_move_top.Image;
             frm_pr.ctm_move.Items[1].Image = ct_move_bottom.Image;
             frm_pr.btn_cancel.Image = btn_exit.Image;
+            frm_pr.btn_inc_font.Image = btn_inc_font.Image;
+            frm_pr.btn_decr_font.Image = btn_decr_font.Image;
+            frm_pr.item_down.Image = item_down.Image;
+            frm_pr.item_up.Image = item_up.Image;
             frm_pr.ShowDialog();
             if (frm_pr.saved == true) btn_load_config.PerformClick();
             if (frm_pr.online_pr == true)
@@ -40873,6 +40786,8 @@ namespace FFBatch
                 Form27 frm27 = new Form27();
                 frm27.StartPosition = FormStartPosition.CenterParent;
                 frm27.btn_cancel.Image = btn_exit.Image;
+                frm27.btn_decr_font.Image = btn_decr_font.Image;
+                frm27.btn_inc_font.Image = btn_inc_font.Image;
                 frm27.ShowDialog();
                 if (frm27.desc_pr.Length > 0)
                 {
@@ -41863,6 +41778,8 @@ namespace FFBatch
 
         private void btn_mux_job_Click(object sender, EventArgs e)
         {
+            if (ff_exists() == false) return;
+
             if (list_tracks.Items.Count == 0)
             {
                 if (listView2.Items.Count > 1 && listView2.SelectedItems.Count > 1)
@@ -41876,12 +41793,6 @@ namespace FFBatch
                 }
             }
 
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            
             if (list_tracks.Items.Count == 1) add_single_stream_job();
             if (list_tracks.Items.Count > 1) add_video_mux_job();
         }
@@ -41889,6 +41800,7 @@ namespace FFBatch
         private void btn_mux_show_jobs_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
+            load_frm_jobs_pic();
             frm_mux_jobs.ShowDialog();
 
             if (frm_mux_jobs.dg_pr.RowCount > 0) lbl_mux_jobs.Text = Strings.jobs + " " + frm_mux_jobs.dg_pr.RowCount;
@@ -41907,110 +41819,19 @@ namespace FFBatch
 
         private void show_mux_logs()
         {
-            //Pg1.Focus();
             String path_log_file = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
-            if (!File.Exists(path_log_file))
-            {
-                if (no_save_logs == true) MessageBox.Show(Strings.no_log_f, Strings.file_not_f, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                else
-                if (no_save_logs == false) MessageBox.Show(Strings.no_log1, Strings.file_not_f, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            long length = new FileInfo(path_log_file).Length;
-            if (length > 20000000)
-            {
-                DialogResult a = MessageBox.Show(Strings.log_siz + " " + (length / 1024).ToString() + " KB " + Strings.time_load, Strings.warning, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (a == DialogResult.No) return;
-            }
-
-            //Form frm_output = new Form();
-            frm_log.Name = Strings.last_log1;
-            frm_log.Text = "FFmpeg Batch AV Converter";
-            frm_log.Icon = this.Icon;
-
-            frm_log.Height = 675;
-            frm_log.Width = 977;
-            frm_log.FormBorderStyle = FormBorderStyle.Fixed3D;
-            frm_log.MaximizeBox = false;
-            frm_log.MinimizeBox = false;
-
-            var fuente_list = new System.Drawing.Font("Microsoft Sans Serif", 9, FontStyle.Regular);
-
-            Rtxt.Parent = frm_log;
-            Rtxt.Left = 20;
-            Rtxt.Top = 65;
-            Rtxt.Height = 525;
-            Rtxt.Width = 920;
-            Rtxt.Font = fuente_list;
-
-            ContextMenu Rtxt_menu = new ContextMenu();
-            Rtxt.ContextMenu = Rtxt_menu;
-            MenuItem CopyItem = new MenuItem(Strings.copy);
-            Rtxt_menu.MenuItems.Add(CopyItem);
-            CopyItem.Click += new EventHandler(CopyAction);
-
-            TextBox titulo = new TextBox();
-            titulo.Parent = frm_log;
-            titulo.Top = 15;
-            titulo.Left = 20;
-            titulo.Width = 921;
-            titulo.TabIndex = 0;
-            var fuente = new System.Drawing.Font("Microsoft Sans Serif", 11, FontStyle.Bold);
-
-            titulo.Font = fuente;
-            titulo.BorderStyle = BorderStyle.Fixed3D;
-            titulo.TextAlign = HorizontalAlignment.Center;
-            titulo.ReadOnly = true;
-
-            titulo.Text = Strings.last_b_l;
-
-            Button boton_ok_ff = new Button();
-            boton_ok_ff.Parent = frm_log;
-            boton_ok_ff.Left = 20;
-            boton_ok_ff.Top = 595;
-            boton_ok_ff.Width = 920;
-            boton_ok_ff.Height = 27;
-            boton_ok_ff.Text = Strings.last_b_l;
-            boton_ok_ff.Click += new EventHandler(boton_ok_ff_Click);
-
-            TextBox titulo2 = new TextBox();
-            titulo2.Parent = frm_log;
-            titulo2.Top = 42;
-            titulo2.Left = 47;
-            titulo2.Width = 867;
-
-            var fuente2 = new System.Drawing.Font("Microsoft Sans Serif", 10, FontStyle.Regular);
-
-            titulo2.Font = fuente2;
-            titulo2.BorderStyle = BorderStyle.None;
-            titulo2.TextAlign = HorizontalAlignment.Center;
-            titulo2.ReadOnly = true;
-
-            titulo2.Text = "ff_batch.log";
-
-            frm_log.StartPosition = FormStartPosition.CenterScreen;
-            Rtxt.Text = File.ReadAllText(path_log_file);
-            boton_ok_ff.Text = Strings.close_win;
-            String path_logs = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch", "logs");
-            if (is_portable == true) path_logs = port_path + "logs";
-            if (!Directory.Exists(path_logs)) boton_clear_log.Enabled = false;
-            else boton_clear_log.Enabled = true;
-            frm_log.ShowDialog();
-            frm_log.Refresh();
+            if (is_portable == true) path_log_file = port_path + "ff_batch_portable.log";
+            display_log(path_log_file);
         }
 
         private void start_mux_jobs()
         {
             //Pg1.Focus();
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
-
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            clear_lbls();
+            String session_start = DateTime.Now.ToString();
             
+            if (ff_exists() == false) return;
+
             cancel_queue = false;
             Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
             Disable_Controls();
@@ -42529,6 +42350,7 @@ namespace FFBatch
                         listView1.Invoke(new MethodInvoker(delegate
                         {
                             this.Enabled = true;
+                            load_frm_jobs_pic();
                             frm_mux_jobs.ShowDialog();
                             if (frm_mux_jobs.view_logs == true)
                             {
@@ -42603,6 +42425,7 @@ namespace FFBatch
             //Pg1.Focus();
             if (LB_Wait.Text == Strings.add_col1) return;
             Form17 frm_add_col = new Form17();
+            frm_add_col.btn_add_col.Image = btn_add_col.Image;
             frm_add_col.cb_col.Items.Clear();
             Boolean has_res = false;
             Boolean has_vid = false;
@@ -42923,23 +42746,6 @@ namespace FFBatch
             }
 
             list_cols();
-
-            if (listView1.Columns.Count >= 16)
-            {
-                cti1_cols.Enabled = false;
-            }
-            if (listView1.Columns.Count <= 17 && listView1.Columns.Count >= 6)
-            {
-                cti1_cols.Enabled = true;
-            }
-            if (listView1.Columns.Count > 6)
-            {
-                cti_remove_col.Enabled = true;
-            }
-            else
-            {
-                cti_remove_col.Enabled = false;
-            }
         }
 
         private void list_cols()
@@ -43338,11 +43144,7 @@ namespace FFBatch
         public void add_paste_folder(string path1)
         {
             //Pg1.Focus();
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            if (ff_exists() == false) return;
 
             if (listView1.Items.Count == 0)
             {
@@ -43699,8 +43501,7 @@ namespace FFBatch
 
         private void btn_all_yt_Click(object sender, EventArgs e)
         {
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
+            clear_lbls();
 
             String paramet = "";
             String params1 = "";
@@ -43962,9 +43763,7 @@ namespace FFBatch
             ctm1_queue.Text = Strings.Reset_item_status_to_queue;
             ct1_minfo.Text = Strings.Display_multimedia_file_info;
             ct1_streams.Text = Strings.Display_file_streams;
-            ct1_total_frames.Text = Strings.Get_total_seconds_frames;
-            cti1_cols.Text = Strings.Add_custom_column;
-            cti_remove_col.Text = Strings.Remove_last_custom_column;
+            ct1_total_frames.Text = Strings.Get_total_seconds_frames;            
             cti4_2.Text = Strings.Show_hide_grid;
             cti5.Text = Strings.Set_as_trim_end_time;
             ct_abort_task.Text = Strings.Stop_task;
@@ -44390,6 +44189,7 @@ namespace FFBatch
             this.Cursor = Cursors.Arrow;
 
             list_tracks.Items.Clear();
+            load_frm_jobs_pic();
             frm_mux_jobs.ShowDialog();
             if (frm_mux_jobs.view_logs == true)
             {
@@ -44397,6 +44197,15 @@ namespace FFBatch
                 return;
             }
             if (frm_mux_jobs.start_jobs == true) start_mux_jobs();
+        }
+
+        private void load_frm_jobs_pic()
+        {
+            frm_mux_jobs.btn_inc_font.Image = btn_inc_font.Image;
+            frm_mux_jobs.btn_decr_font.Image = btn_decr_font.Image;
+            frm_mux_jobs.requeue.Image = requeue.Image;
+            frm_mux_jobs.item_down.Image = item_down.Image;
+            frm_mux_jobs.item_up.Image = item_up.Image;
         }
 
         private void listView1_SelectedIndexChanged(object sender, EventArgs e)
@@ -45515,6 +45324,7 @@ namespace FFBatch
             }));
 
             procs.Clear();
+            procs_code.Clear();
             multi_logs.Clear();
             multi_params.Clear();
             multi_preins.Clear();
@@ -45535,6 +45345,7 @@ namespace FFBatch
             for (int ii = 0; ii < selecs.Count; ii++)
             {
                 procs.Add("proc_urls_" + ii.ToString(), new Process());
+                procs_code.Add("proc_code_" + ii.ToString(), "");
                 destis.Add("destis_" + ii.ToString());
                 multi_logs.Add("log_n_" + ii.ToString(), "");
                 multi_params.Add("path_n_" + ii.ToString(), "");
@@ -45543,10 +45354,21 @@ namespace FFBatch
 
             listView1.Invoke(new MethodInvoker(delegate
             {
-                foreach (ListViewItem item in listView1.SelectedItems)
+                if (all_sel_multis == true)
                 {
-                    multi_speeds.Add("0");
-                    multi_fps.Add("0");
+                    foreach (ListViewItem item in listView1.Items)
+                    {
+                        multi_speeds.Add("0");
+                        multi_fps.Add("0");
+                    }
+                }
+                else
+                {
+                    foreach (ListViewItem item in listView1.SelectedItems)
+                    {
+                        multi_speeds.Add("0");
+                        multi_fps.Add("0");
+                    }
                 }
                 Pg1.Text = "0%";
             }));
@@ -45596,8 +45418,8 @@ namespace FFBatch
                     if (cancelados_paralelos == true || aborted == true)
                     {
                         cts.Cancel();
-                        timer1.Stop();
-                        timer_tasks.Stop();
+                        timer_selecs.Enabled = false;
+                        timer_tasks.Enabled = false;
                         working = false;
                         multi_running = false;
                         return;
@@ -45718,9 +45540,9 @@ namespace FFBatch
                             Double ss_secs = 0;
                             this.Invoke(new MethodInvoker(delegate
                             {
-                                if (DateTime.TryParse(ss_time_input.Text, out time0) && Settings.Default.quick_queue == false && listView1.Items[file_int].SubItems[3].Text != Strings.n_a)
+                                if (DateTime.TryParse(ss_time_input.Text, out time0) && listView1.Items[selecs[file_int]].SubItems[3].Text != Strings.n_a)
                                 {
-                                    ss_secs = TimeSpan.Parse(ss_time_input.Text).TotalSeconds / TimeSpan.Parse(listView1.Items[file_int].SubItems[3].Text).TotalSeconds;
+                                    ss_secs = TimeSpan.Parse(ss_time_input.Text).TotalSeconds / TimeSpan.Parse(listView1.Items[selecs[file_int]].SubItems[3].Text).TotalSeconds;
                                 }
                                 lock (lockCurrent)
                                 { 
@@ -45811,6 +45633,7 @@ namespace FFBatch
                     if (txt_format.Text == "nul") ext_output1 = "nul";
 
                     var tmp = procs["proc_urls_" + file_int.ToString()];
+                    var excode = procs_code["proc_code_" + file_int.ToString()];
                     var n_logs = multi_logs["log_n_" + file_int.ToString()];
                     var tmp_params = multi_params["path_n_" + file_int.ToString()];
                     tmp_params = txt_parameters.Text;
@@ -46258,7 +46081,7 @@ namespace FFBatch
 
 
                     DateTime time;
-                    if (Settings.Default.quick_queue == true && !DateTime.TryParse(pre_file_dur, out time))
+                    if (!DateTime.TryParse(pre_file_dur, out time))
                     {
                         //Duration for quick file listing
 
@@ -46891,7 +46714,7 @@ namespace FFBatch
                     }
                     else
                     {
-                        timer1.Stop();
+                        //timer1.Stop();
                         this.Invoke(new MethodInvoker(delegate { listView1.Enabled = true; }));
                         working = false;
                         multi_running = false;
@@ -47009,8 +46832,7 @@ namespace FFBatch
 
                                             if (val.Equals("N/A", StringComparison.OrdinalIgnoreCase))
                                             {   
-                                                txt_remain.Text = Strings.remain_time + " " + Strings.unknown;
-                                                this.Text = Pg1.Text + " / " + Strings.remain_time + " " + Strings.unknown;                                                
+                                                txt_remain.Text = Strings.remain_time + " " + Strings.unknown;                                                
                                             }
                                             else if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double sp))
                                             {   
@@ -47124,7 +46946,7 @@ namespace FFBatch
                         multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine;
                         lbl_items.Text = current_f.ToString() + " " + Strings.of1 + " " + listView1.Items.Count.ToString();
                     }));
-                    tmp.StartInfo.Arguments = String.Empty;
+                    tmp.StartInfo.Arguments = String.Empty;                    
                     multi_speeds[file_int] = "0";
                     multi_fps[file_int] = "0";
                     Interlocked.Increment(ref current_f);
@@ -47141,8 +46963,9 @@ namespace FFBatch
                     //    }));
                     //}
 
-                    if (tmp.ExitCode == 0 && aborted_url == false)
+                    if (tmp.ExitCode == 0) 
                     {
+                        //MessageBox.Show(procs_code["proc_code_" + file_int.ToString()]);
                         this.Invoke(new MethodInvoker(delegate
                         {
                             multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " " + Strings.success + " (OK)";
@@ -47151,7 +46974,7 @@ namespace FFBatch
                         lock (lockCurrent) { list_successful_m.Add(fullPath); }
                         if (cancelados_paralelos == false && cts.IsCancellationRequested == false)
                         {
-                            if (aborted_url == false)
+                            if (excode != Strings.aborted)
                             {
                                 if (File.Exists(fullPath) == true)
                                 {
@@ -47255,9 +47078,9 @@ namespace FFBatch
                                     }
                                 }
                             }
-                            if (aborted_url == true)
+                            if (procs_code["proc_code_" + file_int.ToString()] == Strings.skipped || procs_code["proc_code_" + file_int.ToString()] == Strings.aborted)
                             {
-                                if (skipped == false)
+                                if (excode == Strings.skipped)
                                 {
                                     this.Invoke(new MethodInvoker(delegate {
                                         multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.aborted.ToUpper() + ")";
@@ -47276,10 +47099,8 @@ namespace FFBatch
                                     }
                                     catch { }
                                 }
-                                aborted_url = false;
-                                skipped = false;
                             }
-
+                            
                             if (row_duration >= 30) save_queue();
 
                             //Run on each file
@@ -47373,7 +47194,7 @@ namespace FFBatch
                             multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.exit_code + ": " + tmp.ExitCode.ToString();
                             multi_logs["log_n_" + file_int.ToString()] = multi_logs["log_n_" + file_int.ToString()] + Environment.NewLine + Strings.output + " " + current_out + " (" + Strings.failed.ToUpper() + ")";
 
-                            if (aborted_url == true || skipped == true) listView1.Items[selecs[file_int]].SubItems[5].Text = Strings.skipped;
+                            if (procs_code["proc_code_" + file_int.ToString()] == Strings.skipped) listView1.Items[selecs[file_int]].SubItems[5].Text = Strings.skipped;
                             else if (File.Exists(fullPath)) listView1.Items[selecs[file_int]].SubItems[5].Text = Strings.failed;
                             else listView1.Items[selecs[file_int]].SubItems[5].Text = Strings.file_not_f;
                         }));
@@ -47478,7 +47299,10 @@ namespace FFBatch
 
         private void BG_Selected_items_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
+            if (Settings.Default.store_logs == true) preserve_log();
+            
             timer_queue.Enabled = false;
+
 
             listView1.SelectedIndices.Clear();
             try { clean_ffb_test(); } catch { }
@@ -47502,11 +47326,11 @@ namespace FFBatch
             //End close abort form
             listView1.SelectedItems.Clear();
             TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
-            timer_selecs.Stop();
-            timer_tasks.Stop();
+            timer_selecs.Enabled = false;
+            timer_tasks.Enabled = false;            
             Pg1.Value = Pg1.Maximum;
             Pg1.Text = "100%";
-            Pg1.Refresh();
+            
             listView1.Enabled = true;
             working = false;
             multi_running = false;
@@ -47810,41 +47634,59 @@ namespace FFBatch
             }
         }
 
+        private Boolean is_timed(String item)
+        {
+            if (item == Strings.queued) return true;
+            else if (item == Strings.processing) return true;
+            else if (item.Contains("%")) return true;            
+            else if (item == Strings.aborting) return true;            
+            else if (item == Strings.success) return false;
+            else if (item == Strings.failed) return false;
+            else if (item == Strings.aborted) return false;
+            else if (item == Strings.skipped) return false;
+            else return false;
+        }
+
         private void timer_selecs_Tick(object sender, EventArgs e)
         {
             Double weight = 0;
             Double dg_multi_prog = 0;
             total_multi_duration = 0;
 
-            var durations = new List<FileData>();
-            foreach (int i in selecs)
-            {
-                TimeSpan duration;
-                String dur1 = listView1.Items[i].SubItems[3].Text;
-                String stat = listView1.Items[i].SubItems[5].Text;
-                if (TimeSpan.TryParse(dur1, out duration))
-                {
-                    durations.Add(new FileData
-                    {
-                        Duration = duration.TotalSeconds,
-                        Value1 = dur1,
-                        Value2 = stat,
-                    });                    
-                }
-                else
-                {
-                    dur1 = "00:00:00";
-                    durations.Add(new FileData
-                    {
-                        Duration = duration.TotalSeconds,
-                        Value1 = dur1,
-                        Value2 = stat,
-                    });
-                }
-                total_multi_duration = total_multi_duration + TimeSpan.Parse(dur1).TotalSeconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
-            }
+            int nitems = selecs.Count;
 
-            Pg1.Maximum = selecs.Count * 100;
+            var durations = new List<FileData>();            
+                foreach (int i in selecs)
+                {
+                    TimeSpan duration;
+                    String dur1 = listView1.Items[i].SubItems[3].Text;
+                    String stat = listView1.Items[i].SubItems[5].Text;
+                                
+                if (TimeSpan.TryParse(dur1, out duration))
+                    {
+                    if (is_timed(listView1.Items[i].SubItems[5].Text) == false) dur1 = "00:00:00";
+                    durations.Add(new FileData
+                        {
+                            Duration = duration.TotalSeconds,
+                            Value1 = dur1,
+                            Value2 = stat,
+                        });
+                    }
+                    else
+                    {
+                        dur1 = "00:00:00";
+                        durations.Add(new FileData
+                        {
+                            Duration = duration.TotalSeconds,
+                            Value1 = dur1,
+                            Value2 = stat,
+                        });
+                    }
+                    total_multi_duration = total_multi_duration + TimeSpan.Parse(dur1).TotalSeconds - TimeSpan.Parse(ss_time_input.Text).TotalSeconds;
+                }
+            
+            if (all_sel_multis == true) nitems = listView1.Items.Count;
+            Pg1.Maximum = nitems * 100;
             start_total_time = start_total_time + 0.5;
 
             try
@@ -47867,7 +47709,7 @@ namespace FFBatch
                     {
                         if (value1 == Strings.n_a || value1 == "00:00:00")
                         {
-                            weight = 1 / selecs.Count;
+                            weight = 0;
                         }
                         else
                         {
@@ -47881,53 +47723,46 @@ namespace FFBatch
                             {
                                 if (value2.Contains(".0") || value2.Contains(",0"))
                                 {
-                                    dg_multi_prog = dg_multi_prog + Convert.ToDouble(value2.Replace("%", "")) / 10 * weight * selecs.Count;
+                                    dg_multi_prog = dg_multi_prog + Convert.ToDouble(value2.Replace("%", "")) / 10 * weight * nitems;
                                 }
                                 else
                                 {
-                                    dg_multi_prog = dg_multi_prog + Convert.ToDouble(value2.Replace("%", "")) * weight * selecs.Count;
+                                    dg_multi_prog = dg_multi_prog + Convert.ToDouble(value2.Replace("%", "")) * weight * nitems;
                                 }
                             }
                         }
 
-                        if (value2 == Strings.success || value2 == Strings.failed || value2 == Strings.aborted || value2 == Strings.aborting || value2 == Strings.skipped || value2 == Strings.replaced || value2 == Strings.not_replaced || value2 == Strings.recycled || value2 == Strings.not_recycled || value2 == Strings.deleted || value2 == Strings.not_deleted || value2 == "OK & Run" || value2 == "OK & Error")
-                        {
-                            dg_multi_prog = dg_multi_prog + (100 * weight * selecs.Count);
-                        }
+                        //if (value2 == Strings.success || value2 == Strings.failed || value2 == Strings.aborted || value2 == Strings.aborting || value2 == Strings.skipped || value2 == Strings.replaced || value2 == Strings.not_replaced || value2 == Strings.recycled || value2 == Strings.not_recycled || value2 == Strings.deleted || value2 == Strings.not_deleted || value2 == "OK & Run" || value2 == "OK & Error")
+                        //{
+                        //    dg_multi_prog = dg_multi_prog + (100 * weight * nitems);
+                        //}
                     }
                 }
 
                 if (time_n_tasks > 1)
-                {
-                    if (Math.Round(dg_multi_prog / selecs.Count, 1).ToString().Contains(".") || Math.Round(dg_multi_prog / selecs.Count, 1).ToString().Contains(","))
+                {                    
+                    if (Math.Round(dg_multi_prog / nitems, 1).ToString().Contains(".") || Math.Round(dg_multi_prog / nitems, 1).ToString().Contains(","))
                     {
-                        Pg1.Text = Math.Round(dg_multi_prog / selecs.Count, 1).ToString() + "%";
+                        Pg1.Text = Math.Round(dg_multi_prog / nitems, 1).ToString() + "%";
                     }
                     else
                     {
-                        Pg1.Text = Math.Round(dg_multi_prog / selecs.Count, 1).ToString() + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
+                        Pg1.Text = Math.Round(dg_multi_prog / nitems, 1).ToString() + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
                     }
 
-                    Pg1.Value = (int)(dg_multi_prog);
+                    Pg1.Value = (int)(dg_multi_prog);                    
                     TaskbarProgress.SetValue(this.Handle, Convert.ToInt32(dg_multi_prog), Pg1.Maximum);
-                }
-                else
-                {
-                    
-                }
+                }               
 
-                if (Pg1.Value / selecs.Count > 0 && start_total_time > 2)
+                if (Pg1.Value / nitems > 0 && start_total_time > 2)
                 {
-                    Double remain_secs = time_n_tasks * 100 / (Pg1.Value / selecs.Count) - start_total_time;
+                    Double remain_secs = time_n_tasks * 100 / (Pg1.Value / nitems) - start_total_time;
                     String remain_string = String.Empty;
 
                     TimeSpan t = TimeSpan.FromSeconds(remain_secs);
                     remain_string = string.Format("{0:D2}h:{1:D2}",
                     t.Hours,
                     t.Minutes);
-
-                    this.Invoke(new MethodInvoker(delegate
-                    {
 
                         if (remain_secs >= 43200)
                         {
@@ -47969,7 +47804,7 @@ namespace FFBatch
                             this.Text = Pg1.Text + " / " + Strings.almost_done;
                         }
                         txt_remain.Refresh();
-                    }));
+                    
                     Decimal speeds = 0;
                     Decimal fps = 0;
                     String sep = CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator;
@@ -48038,7 +47873,7 @@ namespace FFBatch
                 }
                 if (cancelados_paralelos == true)
                 {
-                    this.Invoke(new MethodInvoker(delegate { TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress); }));
+                    TaskbarProgress.SetState(this.Handle, TaskbarProgress.TaskbarStates.NoProgress);
                 }
             }
             catch
@@ -48063,6 +47898,8 @@ namespace FFBatch
 
         private void ctm1_encode_Click(object sender, EventArgs e)
         {
+            clear_lbls();
+            pre_quick_queue = Settings.Default.quick_queue;
             if (listView1.Items[0].SubItems[2].Text == "Bluray")
             {
                 bluray_drive = true;
@@ -48070,8 +47907,6 @@ namespace FFBatch
                 return;
             }
             
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
-
             was_started.Text = btn_multi_m.Text;
 
             cancelados_paralelos = false;
@@ -48095,22 +47930,22 @@ namespace FFBatch
                 return;
             }
 
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            
+            if (ff_exists() == false) return;
+
             if (ss_time_input.Text != "0:00:00")
             {
+                TimeSpan testt;
                 foreach (ListViewItem item in listView1.SelectedItems)
                 {
-                    if (item.SubItems[3].Text != Strings.n_a && item.SubItems[3].Text != "0:00:00" && item.SubItems[3].Text != "00:00:00" && item.SubItems[3].Text != Strings.pending && Settings.Default.quick_queue == false)
+                    if (!TimeSpan.TryParse(item.SubItems[3].Text, out testt))
                     {
-                        if (TimeSpan.Parse(item.SubItems[3].Text).TotalSeconds <= TimeSpan.Parse(ss_time_input.Text).TotalSeconds)
+                        if (item.SubItems[3].Text != Strings.n_a && item.SubItems[3].Text != "0:00:00" && item.SubItems[3].Text != "00:00:00" && item.SubItems[3].Text != Strings.pending)
                         {
-                            MessageBox.Show(Strings.pre_input3 + " " + '\u0022' + Path.GetFileName(item.Text) + '\u0022', Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            return;
+                            if (TimeSpan.Parse(item.SubItems[3].Text).TotalSeconds <= TimeSpan.Parse(ss_time_input.Text).TotalSeconds)
+                            {
+                                MessageBox.Show(Strings.pre_input3 + " " + '\u0022' + Path.GetFileName(item.Text) + '\u0022', Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                return;
+                            }
                         }
                     }
                 }
@@ -48366,10 +48201,7 @@ namespace FFBatch
             txt_adding_p.Text = String.Empty;
             multi_dest = destino;
 
-            notifyIcon1.Visible = true;
-            Pg1.Value = 0;
-            Pg1.Maximum = listView1.SelectedItems.Count * 100;
-            Pg1.Text = "";
+            notifyIcon1.Visible = true;            
             lbl_elapsed.Text = Strings.time_elapsed + " " + "00h:00m:00s";
 
             start_total_time = 0;
@@ -48392,14 +48224,13 @@ namespace FFBatch
                     selecs.Add(item.Index);
                 }
             }
-
             //Custom item params
             custom_m_params.Clear();
             if (cust_p_col != 0)
             {
                 try
                 {
-                    foreach (ListViewItem it in listView1.Items)
+                    foreach (ListViewItem it in listView1.SelectedItems)
                     {
                         custom_m_params.Add(it.SubItems[cust_p_col].Text);
                     }
@@ -48411,7 +48242,10 @@ namespace FFBatch
 
             lbl_items.Text = "0 " + Strings.of1 + " " + listView1.SelectedItems.Count.ToString();
             timer_queue.Enabled = true;
-            BG_Selected_items.RunWorkerAsync();
+            
+            all_sel_multis = false;
+
+            if (!BG_Selected_items.IsBusy) BG_Selected_items.RunWorkerAsync();
         }
 
         void filter_chars()
@@ -48491,7 +48325,7 @@ namespace FFBatch
         {
             Boolean filter = false;
             if (txt_parameters.Text.Contains("-vf") || txt_parameters.Text.Contains("-af") || txt_parameters.Text.Contains("-vflter") || txt_parameters.Text.Contains("-afilterf") || txt_parameters.Text.Contains("-filter:v") || txt_parameters.Text.Contains("-filter:a")) filter = true;
-            if (filter = false) return false;
+            if (filter == false) return false;
 
             foreach (ListViewItem file2 in listView1.Items)
             {
@@ -48546,8 +48380,10 @@ namespace FFBatch
                 if (Path.GetExtension(item.Text).ToLower() == "." + txt_format.Text)
                 {
                     if (Path.GetExtension(item.Text) != "." + txt_format.Text)
+                    {
                         match_case = true;
-                    break;
+                        break;
+                    }
                 }
             }
 
@@ -48589,14 +48425,11 @@ namespace FFBatch
 
         private void btn_seq_Click(object sender, EventArgs e)
         {
+            clear_lbls();
             pre_quick_queue = Settings.Default.quick_queue;
-
-            lbl_est_size.Text = "";
-            lbl_bitrate.Text = "";
             current_out = "";
 
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
-            LB_Wait.Visible = false;
+            if (ff_exists() == false) return;
 
             was_started.Text = btn_seq.Text;
             cancel_queue = false;
@@ -48608,11 +48441,6 @@ namespace FFBatch
                 return;
             }
 
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
             
             if (listView1.SelectedIndices.Count == 0)
             {
@@ -48965,6 +48793,8 @@ namespace FFBatch
 
         private void BG_Seq_DoWork(object sender, DoWorkEventArgs e)
         {
+            String session_start = DateTime.Now.ToString();
+
             String path = Path.Combine(Environment.GetEnvironmentVariable("appdata"), "FFBatch") + "\\" + "ff_batch.log";
             if (is_portable == true) path = port_path + "ff_batch_portable.log";
 
@@ -48987,7 +48817,7 @@ namespace FFBatch
                 pic_warnings.Visible = false;
                 pic_recording.Visible = false;
                 btn_skip_main.Enabled = true;
-                btn_try_pr.Image = img_try.Images[1];
+                btn_try_pr.Image = Resources.try_ok_40_png;
                 if (listView1.Items[0].SubItems[2].Text == "Bluray") bluray_drive = true;
             }));
 
@@ -51490,7 +51320,7 @@ namespace FFBatch
                         if (is_portable == true) path = port_path + "ff_batch_portable.log";
 
                         StreamWriter SaveFile = new StreamWriter(path);
-                        SaveFile.WriteLine("FFmpeg " + Strings.log + ": " + System.DateTime.Now + " (" + Strings.sequential +  ")");
+                        SaveFile.WriteLine("FFmpeg " + Strings.log + ": " + session_start + " - " + System.DateTime.Now + " (" + Strings.sequential +  ")");
                         SaveFile.WriteLine(sep_1);
                         foreach (String item in array_err)
                         {
@@ -52030,15 +51860,9 @@ namespace FFBatch
         private void btn_trim_Click(object sender, EventArgs e)
         {
             //Pg1.Focus();
-            lbl_est_size.Text = String.Empty;
-            lbl_bitrate.Text = String.Empty;
-            lbl_speed.Text = String.Empty;
-            Pg1.Text = "0" + CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + "0%";
-            if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe")))
-            {
-                MessageBox.Show(Strings.no_ffmpeg, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            clear_lbls();
+
+            if (ff_exists() == false) return;
 
             was_started.Text = btn_trim.Text;
             foreach (ListViewItem file in listView1.Items)
@@ -52194,20 +52018,24 @@ namespace FFBatch
 
             foreach (ListViewItem file in listView1.Items)
             {
-                if (Settings.Default.quick_queue == true) file.SubItems[3].Text = get_file_dur(element1);
-                if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds < (TimeSpan.Parse(txt_fin.Text).TotalSeconds - TimeSpan.Parse(txt_ini.Text).TotalSeconds))
+                // (Settings.Default.quick_queue == true) file.SubItems[3].Text = get_file_dur(element1);
+                TimeSpan tmt;
+                if (TimeSpan.TryParse(file.SubItems[3].Text, out tmt))
                 {
-                    MessageBox.Show(Strings.trim_ex, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    foreach (Control p in groupBox1.Controls)
+                    if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds > 0 && (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds < (TimeSpan.Parse(txt_fin.Text).TotalSeconds - TimeSpan.Parse(txt_ini.Text).TotalSeconds)))
                     {
-                        p.Enabled = true;
-                    }
+                        MessageBox.Show(Strings.trim_ex, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        foreach (Control p in groupBox1.Controls)
+                        {
+                            p.Enabled = true;
+                        }
 
-                    Enable_Controls();
-                    return;
+                        Enable_Controls();
+                        return;
+                    }
                 }
 
-                if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds == (TimeSpan.Parse(txt_fin.Text).TotalSeconds - TimeSpan.Parse(txt_ini.Text).TotalSeconds))
+                if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds > 0 && (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds == (TimeSpan.Parse(txt_fin.Text).TotalSeconds - TimeSpan.Parse(txt_ini.Text).TotalSeconds)))
                 {
                     MessageBox.Show(Strings.trim_z, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     foreach (Control p in groupBox1.Controls)
@@ -52219,7 +52047,7 @@ namespace FFBatch
                     return;
                 }
 
-                if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds < TimeSpan.Parse(txt_fin.Text).TotalSeconds)
+                if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds > 0 && TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds < TimeSpan.Parse(txt_fin.Text).TotalSeconds)
                 {
                     MessageBox.Show(Strings.trim_f, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     foreach (Control p in groupBox1.Controls)
@@ -52231,7 +52059,7 @@ namespace FFBatch
                     return;
                 }
 
-                if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds < TimeSpan.Parse(txt_ini.Text).TotalSeconds)
+                if (TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds > 0 && TimeSpan.Parse(file.SubItems[3].Text).TotalSeconds < TimeSpan.Parse(txt_ini.Text).TotalSeconds)
                 {
                     MessageBox.Show(Strings.trim_i, Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     foreach (Control p in groupBox1.Controls)
@@ -52733,7 +52561,8 @@ namespace FFBatch
                         String trim_end_2 = duracion;
                         DateTime init_trim = Convert.ToDateTime(txt_ini.Text);
                         DateTime final_trim = Convert.ToDateTime(txt_fin.Text);
-                        DateTime dur_date = Convert.ToDateTime(trim_end_2);
+                        DateTime dur_date = Convert.ToDateTime("00:00:00");
+                        if (duracion != "0") dur_date = Convert.ToDateTime(trim_end_2);
                         var trim_to = dur_date.Subtract(final_trim);
 
                         if (txt_fin.Text == "0:00:00.000" || txt_fin.Text == "00:00:00.000")
@@ -53299,6 +53128,8 @@ namespace FFBatch
             Form27 frm27 = new Form27();
             frm27.StartPosition = FormStartPosition.CenterParent;
             frm27.btn_cancel.Image = btn_exit.Image;
+            frm27.btn_decr_font.Image = btn_decr_font.Image;
+            frm27.btn_inc_font.Image = btn_inc_font.Image;
             frm27.ShowDialog();
             if (frm27.desc_pr.Length > 0)
             {
@@ -53656,7 +53487,7 @@ namespace FFBatch
             btn_save_preset.Enabled = true;
             if (just_started5 == true) btn_save_preset.Enabled = false;
             just_started5 = false;
-            btn_try_pr.Image = img_try.Images[0];
+            btn_try_pr.Image = Resources.try_40_3_png;
             if (txt_parameters.Text.Length > 400) txt_parameters.ScrollBars = ScrollBars.Vertical;
             else txt_parameters.ScrollBars = ScrollBars.None;
         }
@@ -53894,6 +53725,7 @@ namespace FFBatch
         private void ctm1_excl_Click(object sender, EventArgs e)
         {
             Form32 frm32 = new Form32();
+            frm32.btn_add.Image = btn_add_col.Image;
             frm32.ShowDialog();
             Settings.Default.excl_list.Clear();
             foreach (DataGridViewRow row in frm32.dg_pr.Rows)
@@ -54753,7 +54585,8 @@ namespace FFBatch
         private void btn_live_preview_Click(object sender, EventArgs e)
         {
             if (working == false) return;
-
+            if (ff_exists() == false) return;
+            
             String target_url = "";
             String target_out = "";
 
@@ -54807,8 +54640,7 @@ namespace FFBatch
                     dur = dur - (double)n_live_secs.Value - 5;
                     param = " -ss " + dur.ToString() + " -i " + '\u0022' + file_out + '\u0022' + " -an -sn -vframes 1" + " -y " + '\u0022' + temp_f + '\u0022' + " -hide_banner";
                 }
-
-                if (!File.Exists(Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe"))) return;
+                                
                 proc.StartInfo.FileName = Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
                 proc.StartInfo.RedirectStandardError = true;
                 proc.StartInfo.UseShellExecute = false;
@@ -56327,39 +56159,56 @@ namespace FFBatch
 
         private void ct_abort(object sender, EventArgs e)
         {
-            if (listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.success && listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.queued && listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.aborted && listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.skipped)
+            if (listView1.SelectedIndices.Count > 0)
             {
-                if (multi_running == false)
+                if (listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.success && listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.queued && listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.aborted && listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text != Strings.skipped)
                 {
-                    foreach (Process proc in procs.Values)
+                    if (multi_running == false)
                     {
-                        try
+                        foreach (Process proc in procs.Values)
                         {
-                            StreamWriter write_q = proc.StandardInput;
-                            write_q.Write("q");
+                            try
+                            {
+                                StreamWriter write_q = proc.StandardInput;
+                                write_q.Write("q");
+                            }
+                            catch { }
                         }
-                        catch { }
-                    }
-                    aborted_url = true;
-                    listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text = Strings.aborting;
-                    skipped = true;
-                    return;
-                }
-                else
-                {
-                    foreach (ListViewItem item in listView1.SelectedItems)
-                    {
-                        skipped = true;
                         aborted_url = true;
-                        item.SubItems[5].Text = Strings.aborting;
-                        try
-                        {
-                            StreamWriter write_q = procs["proc_urls_" + item.Index.ToString()].StandardInput;
-                            write_q.Write("q");
-                        }
-                        catch { }
+                        listView1.Items[listView1.SelectedIndices[0]].SubItems[5].Text = Strings.aborting;
+                        skipped = true;
+                        return;
                     }
-                    return;
+                    else
+                    {
+                        TimeSpan testt;
+                        foreach (int i in selecs)
+                        {                            
+                            if (listView1.Items[i].Selected == true)
+                            {
+                                int valor = selecs.IndexOf(i);                                
+                                //skipped = true;
+                                aborted_url = true;
+
+                                //try
+                                //{
+                                StreamWriter write_q = procs["proc_urls_" + valor.ToString()].StandardInput;
+                                write_q.Write("q");
+                                procs["proc_urls_" + valor.ToString()].StandardInput.Flush();
+                                procs["proc_urls_" + valor.ToString()].WaitForExit();                                
+                                procs_code["proc_code_" + valor.ToString()] = Strings.skipped;
+                                
+                                if (TimeSpan.TryParse(listView1.Items[i].SubItems[3].Text, out testt))
+                                {
+                                    total_duration = total_duration - TimeSpan.Parse(listView1.Items[i].SubItems[3].Text).TotalSeconds;
+                                }
+                                //}
+                                //catch { }
+                            }
+                        }
+                        aborted_url = false;
+                        return;
+                    }
                 }
             }
         }
@@ -56368,6 +56217,20 @@ namespace FFBatch
         {
             aborted = false;
             if (listView1.SelectedItems.Count > 0) get_file_in_logs(listView1.SelectedItems[0].Text);
+        }
+
+        private void btn_clear_sub_l_Click(object sender, EventArgs e)
+        {
+            btn_clear_list.PerformClick();
+        }
+
+        private void cb_cookie_TextChanged(object sender, EventArgs e)
+        {
+            if (cb_cookie.Text.Length > 1)
+            {
+                Settings.Default.yt_cookies = cb_cookie.Text;
+                Settings.Default.Save();
+            }
         }
 
         private void dg1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
@@ -56501,71 +56364,206 @@ namespace FFBatch
     }
 
     //End pause code
-    //Flickering progress bar text
-    public class ProgressBarWithText : ProgressBar
+
+public class ProgressBarWithText : ProgressBar
     {
-        private const int WmPaint = 15;
-        private SizeF TextSize;
-        private PointF TextPos;
+        public Color BorderColor { get; set; } = Color.LightGray;
+        public Color BarColor { get; set; } = Color.DodgerBlue;
+        public Color BarColorEnd { get; set; } = Color.RoyalBlue;
+
+        public Color BackColorBar { get; set; } = Color.LightGray;
+        public Color BackColorBarEnd { get; set; } = Color.White;
+
+        public bool GradientEnabled { get; set; } = true;
+        public bool AutoTextColor { get; set; } = true;
+
+        public Color TextColor { get; set; } = Color.Black;
 
         public ProgressBarWithText()
         {
-            this.DoubleBuffered = true;
-            this.TextChanged += ProgressBarWithText_TextChanged;
-            this.SizeChanged += ProgressBarWithText_SizeChanged;
+            SetStyle(
+                ControlStyles.UserPaint |
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.ResizeRedraw,
+                true
+            );
         }
 
-        public override string Text
+        public new int Value
         {
-            get { return base.Text; }
-            set { base.Text = value; }
-        }
-
-        private void RecalcTextPos()
-        {
-            if (string.IsNullOrEmpty(base.Text))
-                return;
-
-            using (var graphics = Graphics.FromHwnd(this.Handle))
+            get { return base.Value; }
+            set
             {
-                TextSize = graphics.MeasureString(base.Text, this.Font);
-                //if (Properties.Settings.Default.visuals == true)
-                TextPos.X = (this.Width / 2) - (TextSize.Width / 2) + 1;
-                //else TextPos.X = (this.Width) - (TextSize.Width) - 10;
-                TextPos.Y = (this.Height / 2) - (TextSize.Height / 2);
+                if (base.Value != value)
+                {
+                    base.Value = value;
+                    Invalidate();
+                }
             }
         }
 
-        private void ProgressBarWithText_SizeChanged(object sender, EventArgs e)
+        public bool CustomDrawing
         {
-            RecalcTextPos();
+            get { return GetStyle(ControlStyles.UserPaint); }
+            set
+            {
+                if (CustomDrawing == value)
+                    return;
+
+                SetStyle(ControlStyles.UserPaint, value);
+                UpdateStyles();
+                Invalidate();
+                Refresh();
+            }
         }
 
-        private void ProgressBarWithText_TextChanged(object sender, EventArgs e)
+        private Color GetContrastColor(Color color)
         {
-            RecalcTextPos();
+            double luminosidad =
+                (0.299 * color.R) +
+                (0.587 * color.G) +
+                (0.114 * color.B);
+
+            return luminosidad < 150
+                ? Color.White
+                : Color.Black;
         }
 
         protected override void WndProc(ref Message m)
         {
-            base.WndProc(ref m);            
-            switch (m.Msg)
+            const int WM_PAINT = 0x000F;
+
+            base.WndProc(ref m);
+
+            if (m.Msg == WM_PAINT && !CustomDrawing && !string.IsNullOrEmpty(Text))
             {
-                case WmPaint:
-                    using (var graphics = Graphics.FromHwnd(Handle))
-                    graphics.DrawString(base.Text, base.Font, Brushes.Black, TextPos.X, TextPos.Y);                    
-                    break;
+                using (Graphics g = Graphics.FromHwnd(Handle))
+                {
+                    TextRenderer.DrawText(
+                        g,
+                        Text,
+                        Font,
+                        ClientRectangle,
+                        Color.Black,
+                        TextFormatFlags.HorizontalCenter |
+                        TextFormatFlags.VerticalCenter |
+                        TextFormatFlags.NoPrefix);
+                }
             }
         }
 
-        protected override CreateParams CreateParams
-        {
-            get
+        protected override void OnPaint(PaintEventArgs e)
+        {           
+            Graphics g = e.Graphics;
+            Rectangle rect = ClientRectangle;
+
+            if (!CustomDrawing)
             {
-                CreateParams result = base.CreateParams;
-                result.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
-                return result;
+                base.OnPaint(e);
+
+                if (!string.IsNullOrEmpty(Text))
+                {
+                    TextRenderer.DrawText(
+                        e.Graphics,
+                        Text,
+                        Font,
+                        ClientRectangle,
+                        Color.Black,
+                        TextFormatFlags.HorizontalCenter |
+                        TextFormatFlags.VerticalCenter |
+                        TextFormatFlags.NoPrefix |
+                        TextFormatFlags.PreserveGraphicsClipping);
+                }
+
+                return;
             }
+
+
+            if (rect.Width <= 0 || rect.Height <= 0)
+                return;
+
+            float porcentaje = Maximum > Minimum
+                ? (float)(Value - Minimum) / (Maximum - Minimum)
+                : 0f;
+
+            porcentaje = Math.Max(0f, Math.Min(1f, porcentaje));
+
+            int ancho = (int)(rect.Width * porcentaje);
+
+            // FONDO CON DEGRADADO VERTICAL
+            using (Brush fondo = GradientEnabled
+                ? (Brush)new LinearGradientBrush(
+                    rect, BackColorBar, BackColorBarEnd, 90f)
+                : new SolidBrush(BackColorBar))
+            {
+                g.FillRectangle(fondo, rect);
+            }
+
+            // BARRA CON DEGRADADO VERTICAL
+            // BARRA CON DEGRADADO VERTICAL
+            if (ancho > 0)
+            {
+                Rectangle barra = new Rectangle(
+                    rect.X,
+                    rect.Y,
+                    ancho,
+                    rect.Height
+                );
+
+                using (LinearGradientBrush brush = new LinearGradientBrush(
+                    new Point(0, rect.Top),
+                    new Point(0, rect.Bottom),
+                    BarColor,
+                    BarColorEnd))
+                {
+                    g.FillRectangle(brush, barra);
+                }
+            }
+
+            // TEXTO
+            if (!string.IsNullOrEmpty(Text))
+            {
+                Color colorRelleno = GetContrastColor(BarColor);
+
+                using (StringFormat sf = new StringFormat())
+                {
+                    sf.Alignment = StringAlignment.Center;
+                    sf.LineAlignment = StringAlignment.Center;
+
+                    // Texto negro en la zona sin rellenar
+                    using (SolidBrush brush = new SolidBrush(Color.Black))
+                        g.DrawString(Text, Font, brush, rect, sf);
+
+                    // Texto con contraste adecuado en la zona rellenada
+                    if (ancho > 0)
+                    {
+                        GraphicsState state = g.Save();
+                        g.SetClip(new Rectangle(rect.X, rect.Y, ancho, rect.Height));
+
+                        using (SolidBrush brush = new SolidBrush(colorRelleno))
+                            g.DrawString(Text, Font, brush, rect, sf);
+
+                        g.Restore(state);
+                    }
+                }
+            }
+            using (Pen pen = new Pen(BorderColor))
+            {
+                g.DrawRectangle(pen, rect.X, rect.Y, rect.Width - 1, rect.Height - 1);
+            }
+        }
+
+        protected override void OnTextChanged(EventArgs e)
+        {
+            base.OnTextChanged(e);
+            Invalidate();
+        }
+
+        protected override void OnFontChanged(EventArgs e)
+        {
+            base.OnFontChanged(e);
+            Invalidate();
         }
     }
 
@@ -56642,19 +56640,6 @@ namespace FFBatch
         {
             get { return Color.FromArgb(128, 128, 128); }
         }
-               
-        //public override Color ToolStripGradientBegin
-        //{
-        //    get { return Color.FromArgb(128, 128, 128); }
-        //}
-        //public override Color ToolStripGradientEnd
-        //{
-        //    get { return Color.FromArgb(128, 128, 128); }
-        //}
-        //public override Color ToolStripGradientMiddle
-        //{
-        //    get { return Color.FromArgb(128, 128, 128); }
-        //}
     }
 
     //END APP

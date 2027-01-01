@@ -29,12 +29,10 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AeroWizard6));
-            this.fd1 = new System.Windows.Forms.FolderBrowserDialog();
             this.chk_save_pres = new System.Windows.Forms.CheckBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.btn_start_multi = new System.Windows.Forms.Button();
             this.btn_abort = new System.Windows.Forms.Button();
             this.lbl_warn = new System.Windows.Forms.Label();
             this.pic_warn_two = new System.Windows.Forms.PictureBox();
@@ -126,14 +124,6 @@
             resources.ApplyResources(this.label6, "label6");
             this.label6.Name = "label6";
             // 
-            // btn_start_multi
-            // 
-            this.btn_start_multi.FlatAppearance.BorderSize = 0;
-            this.btn_start_multi.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            resources.ApplyResources(this.btn_start_multi, "btn_start_multi");
-            this.btn_start_multi.Name = "btn_start_multi";
-            this.btn_start_multi.UseVisualStyleBackColor = true;
-            // 
             // btn_abort
             // 
             this.btn_abort.FlatAppearance.BorderSize = 0;
@@ -173,7 +163,6 @@
             this.wz_final.Controls.Add(this.pic_warn_two);
             this.wz_final.Controls.Add(this.lbl_warn);
             this.wz_final.Controls.Add(this.btn_abort);
-            this.wz_final.Controls.Add(this.btn_start_multi);
             this.wz_final.Controls.Add(this.label6);
             this.wz_final.Controls.Add(this.label5);
             this.wz_final.Controls.Add(this.label4);
@@ -372,6 +361,7 @@
             this.wiz_split.Pages.Add(this.wz_end);
             this.wiz_split.Pages.Add(this.wz_2);
             this.wiz_split.Cancelling += new System.ComponentModel.CancelEventHandler(this.wizardControl1_Cancelling);
+            this.wiz_split.SelectedPageChanged += new System.EventHandler(this.wiz_split_SelectedPageChanged);
             // 
             // wz0
             // 
@@ -630,12 +620,10 @@
         }
 
         #endregion
-        private System.Windows.Forms.FolderBrowserDialog fd1;
         private System.Windows.Forms.CheckBox chk_save_pres;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button btn_start_multi;
+        private System.Windows.Forms.Label label6;        
         private System.Windows.Forms.Button btn_abort;
         private System.Windows.Forms.Label lbl_warn;
         private System.Windows.Forms.PictureBox pic_warn_two;

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -54,8 +55,10 @@ namespace FFBatch
         }
 
         private void Form28_Load(object sender, EventArgs e)
-        {            
+        {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = Properties.Strings.crop1;
+            btn_cancel.Image = Resources.btn_close_mini;
             var dateStr = "00:00:00";
             var dateTime = DateTime.ParseExact(dateStr, "HH:mm:ss", null, System.Globalization.DateTimeStyles.None);
 

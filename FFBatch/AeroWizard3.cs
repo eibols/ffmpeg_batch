@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -15,8 +16,14 @@ namespace FFBatch
         public AeroWizard3()
         {
             InitializeComponent();
+            wizard3.TitleIcon = Resources.FFbatch_logo_oct_2019;
+            btn_start_multi.Image = Resources.btn_seq;
+            btn_abort.Image = Resources.btn_abort;
+            btn_tips_1.Image = Resources.btn_tips_1;
+            btn_tips.Image = Resources.btn_tips_1;
         }
 
+        private ImageList img_status = new ImageList();
         public Boolean is_target = false;
         private String port_path = System.IO.Path.Combine(Application.StartupPath, "settings") + "\\";
         private Boolean is_portable = false;
@@ -135,7 +142,7 @@ namespace FFBatch
         }
 
         private void wizard3_SelectedPageChanged(object sender, EventArgs e)
-        {
+        {            
             String app_location = Application.StartupPath;
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;
@@ -513,11 +520,16 @@ namespace FFBatch
             }
         }
 
+
         private void BG_Try_1_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
         {
             tried_ok = false;
             valid = false;
+            two_try_fail = false;
 
+            bool unsupported = false;
+
+            // Deshabilitar controles desde el hilo principal.
             this.Invoke(new MethodInvoker(delegate
             {
                 btn_start_multi.Enabled = false;
@@ -525,159 +537,280 @@ namespace FFBatch
                 this.Cursor = Cursors.WaitCursor;
             }));
 
-            two_try_fail = false;
-            ListBox LB1_o = new ListBox();
-            Process consola_pre = new Process();
-            String file_prueba = "";
-            String sel_test = lv1_item;
+            string file_prueba = lv1_item;
+            string destino_test = Path.Combine(Path.GetTempPath(), "FFBatch_test");
 
-            file_prueba = sel_test;
-            String destino_test = Path.GetTempPath() + "\\" + "FFBatch_test";
-            Boolean bad_chars = false;
-            Boolean unsupported = false;
+            string templog = Path.Combine(Path.GetTempPath(), "FF_pass2.log");
+            string tempfile = Path.Combine(Path.GetTempPath(), "FF_pass2");
 
-            Task tt = Task.Run(() =>
+            // Almacenar los mensajes de FFmpeg sin bloquear la interfaz.
+            System.Collections.Concurrent.ConcurrentQueue<string> mensajes =
+                new System.Collections.Concurrent.ConcurrentQueue<string>();
+
+            // Crear directorio temporal.
+            try
             {
-                String fichero = Path.GetFileName(file_prueba);
-
                 if (!Directory.Exists(destino_test))
                 {
-                    try
-                    {
-                        Directory.CreateDirectory(destino_test);
-                    }
-                    catch (System.Exception excpt)
-                    {
-                        MessageBox.Show(FFBatch.Properties.Strings.error + " " + excpt.Message, FFBatch.Properties.Strings.write_error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        this.Invoke(new MethodInvoker(delegate
-                        {
-                            this.Cursor = Cursors.Arrow;
-                        }));                        
-                        return;
-                    }
+                    Directory.CreateDirectory(destino_test);
                 }
-
-                String ext_output = "nul";
-
-                //textbox_params = multi_1st_pass;
-                String templog = Path.GetTempPath() + "\\" + "FF_pass2.log";
-                String tempfile = Path.GetTempPath() + "\\" + "FF_pass2";
-                consola_pre.StartInfo.FileName = Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
-
-                this.Invoke(new MethodInvoker(delegate
-                {
-                    if (is_target == true) consola_pre.StartInfo.Arguments = " -y -i " + '\u0022' + file_prueba + '\u0022' + " -t 00:00:0.100 " + "-c:v " + combo_codec_t.SelectedItem.ToString() + " " + "-b:v 1000K " + "-c:a " + combo_audio_target.SelectedItem.ToString() + " -b:a " + num_aud_target.Value.ToString() + "K " + txt_pr_1.Text + " " + '\u0022' + tempfile + "." + txt_ext_end_2.Text + '\u0022';
-                    else consola_pre.StartInfo.Arguments = " -y -i " + '\u0022' + file_prueba + '\u0022' + " -t 00:00:0.100 " + txt_pr_two_end.Text + " -passlogfile " + '\u0022' + templog + '\u0022' + " " + ext_output;
-                    //MessageBox.Show(consola_pre.StartInfo.Arguments);
-                }));
-                                
-                consola_pre.StartInfo.RedirectStandardOutput = true;
-                consola_pre.StartInfo.RedirectStandardError = true;
-                consola_pre.StartInfo.UseShellExecute = false;
-                consola_pre.StartInfo.CreateNoWindow = true;
-                consola_pre.EnableRaisingEvents = true;
-                consola_pre.Start();
-
-                while (!consola_pre.StandardError.EndOfStream)
-                {
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        LB1_o.Items.Add(consola_pre.StandardError.ReadLine());
-                        LB1_o.TopIndex = LB1_o.Items.Count - 1;
-                        LB1_o.Refresh();
-                    }));                    
-                }
-
-                consola_pre.WaitForExit();
-                consola_pre.StartInfo.Arguments = String.Empty;
-            });
-
-            if (!tt.Wait(1800) && consola_pre.StartInfo.Arguments != String.Empty)
+            }
+            catch (Exception excpt)
             {
-                consola_pre.Kill();
-                tried_ok = true;
-                two_try_fail = false;
-
                 this.Invoke(new MethodInvoker(delegate
                 {
                     this.Cursor = Cursors.Arrow;
+
+                    MessageBox.Show(
+                        FFBatch.Properties.Strings.error + " " + excpt.Message,
+                        FFBatch.Properties.Strings.write_error,
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
                 }));
 
-                if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
+                return;
+            }
+
+            try
+            {
+                using (Process consola_pre = new Process())
                 {
-                    foreach (String file in Directory.GetFiles(destino_test))
+                    string ext_output = "nul";
+
+                    consola_pre.StartInfo.FileName =
+                        Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
+
+                    // Obtener los parámetros desde el hilo de interfaz.
+                    this.Invoke(new MethodInvoker(delegate
+                    {
+                        if (is_target == true)
+                        {
+                            consola_pre.StartInfo.Arguments =
+                                " -y -i " + '\u0022' + file_prueba + '\u0022' +
+                                " -t 00:00:0.100 " +
+                                "-c:v " + combo_codec_t.SelectedItem.ToString() +
+                                " -b:v 1000K " +
+                                "-c:a " + combo_audio_target.SelectedItem.ToString() +
+                                " -b:a " + num_aud_target.Value.ToString() + "K " +
+                                txt_pr_1.Text + " " +
+                                '\u0022' + tempfile + "." + txt_ext_end_2.Text + '\u0022';
+                        }
+                        else
+                        {
+                            consola_pre.StartInfo.Arguments =
+                                " -y -i " + '\u0022' + file_prueba + '\u0022' +
+                                " -t 00:00:0.100 " +
+                                txt_pr_two_end.Text +
+                                " -passlogfile " + '\u0022' + templog + '\u0022' +
+                                " " + ext_output;
+                        }
+                    }));
+
+                    consola_pre.StartInfo.RedirectStandardOutput = true;
+                    consola_pre.StartInfo.RedirectStandardError = true;
+                    consola_pre.StartInfo.UseShellExecute = false;
+                    consola_pre.StartInfo.CreateNoWindow = true;
+
+                    // Leer las dos salidas sin bloquear el proceso.
+                    consola_pre.OutputDataReceived += (s, ev) =>
+                    {
+                        if (ev.Data != null)
+                            mensajes.Enqueue(ev.Data);
+                    };
+
+                    consola_pre.ErrorDataReceived += (s, ev) =>
+                    {
+                        if (ev.Data != null)
+                            mensajes.Enqueue(ev.Data);
+                    };
+
+                    // Iniciar FFmpeg.
+                    consola_pre.Start();
+
+                    consola_pre.BeginOutputReadLine();
+                    consola_pre.BeginErrorReadLine();
+
+                    // Esperar un máximo de 2 segundos.
+                    bool terminado = consola_pre.WaitForExit(2000);
+
+                    // Si no termina en 2 segundos, finalizar FFmpeg.
+                    if (!terminado)
                     {
                         try
                         {
-                            File.Delete(file);
+                            consola_pre.Kill();
+                            consola_pre.WaitForExit();
                         }
                         catch
                         {
                         }
+
+                        // Esperar a que terminen las lecturas asíncronas.
+                        try
+                        {
+                            consola_pre.WaitForExit();
+                        }
+                        catch
+                        {
+                        }
+
+                        tried_ok = true;
+                        two_try_fail = false;
+
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+                        }));
+
+                        // Limpiar archivos temporales.
+                        if (Directory.Exists(destino_test))
+                        {
+                            foreach (string file in Directory.GetFiles(destino_test))
+                            {
+                                try
+                                {
+                                    File.Delete(file);
+                                }
+                                catch
+                                {
+                                }
+                            }
+
+                            if (Directory.GetFiles(destino_test).Length == 0)
+                            {
+                                Directory.Delete(destino_test);
+                            }
+                        }
+
+                        return;
+                    }
+
+                    // Asegurar que han terminado las lecturas de salida.
+                    consola_pre.WaitForExit();
+
+                    // Comprobar resultado de FFmpeg.
+                    if (consola_pre.ExitCode != 0)
+                    {
+                        two_try_fail = true;
+                        tried_ok = false;
+
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            pic_status.Image = img_status.Images[2];
+                        }));
+
+                        // Limpiar archivos temporales.
+                        if (Directory.Exists(destino_test))
+                        {
+                            foreach (string file in Directory.GetFiles(destino_test))
+                            {
+                                try
+                                {
+                                    File.Delete(file);
+                                }
+                                catch
+                                {
+                                }
+                            }
+
+                            if (Directory.GetFiles(destino_test).Length == 0)
+                            {
+                                Directory.Delete(destino_test);
+                            }
+                        }
+
+                        // Comprobar mensajes de error.
+                        string[] lineas = mensajes.ToArray();
+
+                        foreach (string lin in lineas)
+                        {
+                            if (lin.Contains("not load the requested plugin") ||
+                                lin.Contains("Cannot load nvcuda.dll"))
+                            {
+                                unsupported = true;
+                            }
+                        }
+
+                        // Preparar las últimas líneas de FFmpeg.
+                        int inicio = Math.Max(0, lineas.Length - 4);
+
+                        string ultimas_lineas = "";
+
+                        for (int i = inicio; i < lineas.Length; i++)
+                        {
+                            ultimas_lineas += lineas[i] + Environment.NewLine;
+                        }
+
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+
+                            if (unsupported)
+                            {
+                                MessageBox.Show(
+                                    FFBatch.Properties.Strings.enc_fail_first +
+                                    " " + Environment.NewLine +
+                                    Environment.NewLine +
+                                    FFBatch.Properties.Strings.unsup_enc +
+                                    Environment.NewLine +
+                                    Environment.NewLine +
+                                    ultimas_lineas +
+                                    Environment.NewLine +
+                                    FFBatch.Properties.Strings.try_pr,
+                                    FFBatch.Properties.Strings.error,
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
+                            }
+                            else
+                            {
+                                MessageBox.Show(
+                                    FFBatch.Properties.Strings.enc_fail_first +
+                                    " " + Environment.NewLine +
+                                    Environment.NewLine +
+                                    ultimas_lineas +
+                                    Environment.NewLine +
+                                    FFBatch.Properties.Strings.try_pr,
+                                    FFBatch.Properties.Strings.error,
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
+                            }
+                        }));
+
+                        tried_ok = false;
+                        return;
                     }
                 }
 
-                if (Directory.GetFiles(destino_test).Length == 0)
-                {
-                    System.IO.Directory.Delete(destino_test);
-                }
-                LB1_o.Items.Clear();
-                return;
+                // FFmpeg terminó correctamente.
+                tried_ok = false;
+                two_try_fail = false;
             }
-
-            if (bad_chars == false)
+            catch (Exception excpt)
             {
-                if (consola_pre.ExitCode != 0)
+                tried_ok = false;
+                two_try_fail = true;
+
+                this.Invoke(new MethodInvoker(delegate
                 {
-                    two_try_fail = true;
-                    tried_ok = false;
-                    pic_status.Image = img_status.Images[2];
-                    if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
-                    {
-                        foreach (String file in Directory.GetFiles(destino_test))
-                        {
-                            try
-                            {
-                                File.Delete(file);
-                            }
-                            catch
-                            {
-                            }
-                        }
-                    }
+                    this.Cursor = Cursors.Arrow;
 
-                    if (Directory.GetFiles(destino_test).Length == 0)
-                    {
-                        System.IO.Directory.Delete(destino_test);
-                    }
-
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        this.Cursor = Cursors.Arrow;
-                    }));
-                    foreach (String lin in LB1_o.Items)
-                    {
-                        if (lin.Contains("not load the requested plugin") || lin.Contains("Cannot load nvcuda.dll"))
-                        {
-                            unsupported = true;
-                        }
-                    }
-                    if (unsupported == true) MessageBox.Show(FFBatch.Properties.Strings.enc_fail_first + " " + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.unsup_enc + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    else MessageBox.Show(FFBatch.Properties.Strings.enc_fail_first + " " + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        this.Cursor = Cursors.Arrow;
-                    }));
-                    tried_ok = false;
-                    return;
-                }
+                    MessageBox.Show(
+                        excpt.Message,
+                        FFBatch.Properties.Strings.error,
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }));
             }
-            //END try preset
-
-            LB1_o.Items.Clear();
-            consola_pre.Dispose();
+            finally
+            {
+                // Asegurar que el cursor vuelve a su estado normal.
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    this.Cursor = Cursors.Arrow;
+                }));
+            }
         }
+
 
         private void BG_Try_1_RunWorkerCompleted(object sender, System.ComponentModel.RunWorkerCompletedEventArgs e)
         {
@@ -696,258 +829,332 @@ namespace FFBatch
             }
         }
 
+
         private void BG_Try_Two_Final_DoWork(object sender, DoWorkEventArgs e)
         {
             tried_ok = false;
+
+            // Caso especial: codificador target.
             if (is_target == true)
             {
                 tried_ok = true;
+
                 this.Invoke(new MethodInvoker(delegate
                 {
                     this.Cursor = Cursors.Arrow;
                     pic_status.Visible = true;
+                    pic_status.Image = img_status.Images[1];
                     btn_start_multi.Enabled = true;
                 }));
-                
-                pic_status.Image = img_status.Images[1];
+
                 return;
             }
+
             this.Invoke(new MethodInvoker(delegate
             {
                 this.Cursor = Cursors.WaitCursor;
             }));
 
-            ListBox LB1_o = new ListBox();
-            Process consola_pre = new Process();
-            String file_prueba = "";
-            String sel_test = lv1_item;
+            string file_prueba = lv1_item;
+            string destino_test = Path.Combine(
+                Path.GetTempPath(), "FFBatch_test");
 
-            file_prueba = sel_test;
-            String destino_test = Path.GetTempPath() + "\\" + "FFBatch_test";
-            Boolean bad_chars = false;
-            Boolean unsupported = false;
-            String textbox_params = String.Empty;
+            string textbox_params = string.Empty;
+            string extension = string.Empty;
 
-            Task tt = Task.Run(() =>
+            bool unsupported = false;
+
+            System.Collections.Concurrent.ConcurrentQueue<string> mensajes =
+                new System.Collections.Concurrent.ConcurrentQueue<string>();
+
+            // Función para limpiar los archivos temporales.
+            Action limpiar_temporales = () =>
             {
-                String fichero = Path.GetFileName(file_prueba);
-
-                if (!Directory.Exists(destino_test))
+                try
                 {
-                    try
+                    if (Directory.Exists(destino_test))
                     {
-                        Directory.CreateDirectory(destino_test);
-                    }
-                    catch (System.Exception excpt)
-                    {                        
-                        this.Invoke(new MethodInvoker(delegate
+                        foreach (string file in Directory.GetFiles(destino_test))
                         {
-                            this.Cursor = Cursors.Arrow;
-                        }));
-                        MessageBox.Show(FFBatch.Properties.Strings.error + " " + excpt.Message, FFBatch.Properties.Strings.write_error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
+                            try
+                            {
+                                File.Delete(file);
+                            }
+                            catch
+                            {
+                            }
+                        }
+
+                        if (Directory.GetFiles(destino_test).Length == 0)
+                        {
+                            Directory.Delete(destino_test);
+                        }
                     }
                 }
-
-                String ext_output = txt_ext_end_2.Text;
-                if (txt_ext_end_2.Text == String.Empty)
+                catch
                 {
-                    ext_output = Path.GetExtension(file_prueba);
                 }
-                else
-                {
-                    ext_output = "." + txt_ext_end_2.Text;
-                }
+            };
 
-                textbox_params = txt_pr_end_2.Text;
-                String file_prueba2 = file_prueba;
+            try
+            {
+                // Obtener los valores de los controles desde el hilo principal.
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    textbox_params = txt_pr_end_2.Text;
+
+                    if (string.IsNullOrEmpty(txt_ext_end_2.Text))
+                    {
+                        extension = Path.GetExtension(file_prueba);
+                    }
+                    else
+                    {
+                        extension = "." + txt_ext_end_2.Text;
+                    }
+                }));
+
+                // Preparar el parámetro %1.
+                string file_prueba2 = file_prueba;
 
                 if (textbox_params.Contains("%1"))
                 {
-                    if (file_prueba2.Contains("[") || file_prueba2.Contains("]"))
+                    if (file_prueba2.Contains("[") ||
+                        file_prueba2.Contains("]"))
                     {
-                        MessageBox.Show(FFBatch.Properties.Strings.conflict_char, FFBatch.Properties.Strings.conflict_char2, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        tried_ok = false;
+                        valid = false;
+
                         this.Invoke(new MethodInvoker(delegate
                         {
                             this.Cursor = Cursors.Arrow;
+
+                            pic_status.Image = img_status.Images[2];
+
+                            MessageBox.Show(
+                                FFBatch.Properties.Strings.conflict_char,
+                                FFBatch.Properties.Strings.conflict_char2,
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
                         }));
 
-                        tried_ok = false;
-                        bad_chars = true;
-                        pic_status.Image = img_status.Images[2];
                         return;
                     }
+
                     file_prueba2 = file_prueba2.Replace("\\", "\\\\\\\\");
                     file_prueba2 = file_prueba2.Replace(":", "\\\\" + ":");
+
                     textbox_params = textbox_params.Replace("%1", file_prueba2);
                 }
 
-                String templog = Path.GetTempPath() + "\\" + "FF_pass2.log";
-                consola_pre.StartInfo.FileName = Path.Combine(Properties.Settings.Default.ffm_path, "ffmpeg.exe");
-                consola_pre.StartInfo.Arguments = " -y -i " + "" + '\u0022' + file_prueba + '\u0022' + " -t 00:00:0.100 " + "-y " + textbox_params + " -passlogfile " + '\u0022' + templog + '\u0022' + " " + '\u0022' + destino_test + "\\" + System.IO.Path.GetFileNameWithoutExtension(file_prueba) + ext_output + '\u0022';
-
-                consola_pre.StartInfo.RedirectStandardOutput = true;
-                consola_pre.StartInfo.RedirectStandardError = true;
-                consola_pre.StartInfo.UseShellExecute = false;
-                consola_pre.StartInfo.CreateNoWindow = true;
-                consola_pre.EnableRaisingEvents = true;
-                consola_pre.Start();
-
-                while (!consola_pre.StandardError.EndOfStream)
+                // Crear directorio temporal.
+                if (!Directory.Exists(destino_test))
                 {
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                       LB1_o.Items.Add(consola_pre.StandardError.ReadLine());
-                       LB1_o.TopIndex = LB1_o.Items.Count - 1;
-                       LB1_o.Refresh();
-                    }));                    
+                    Directory.CreateDirectory(destino_test);
                 }
 
-                consola_pre.WaitForExit();
-                consola_pre.StartInfo.Arguments = String.Empty;
-            });
+                string templog = Path.Combine(
+                    Path.GetTempPath(), "FF_pass2.log");
 
-            if (!tt.Wait(2500) && consola_pre.StartInfo.Arguments != String.Empty)
-            {
-                consola_pre.Kill();
-                tried_ok = true;
-                this.Invoke(new MethodInvoker(delegate
-                {
-                    btn_start_multi.Enabled = true;
-                    this.Cursor = Cursors.Arrow;
-                }));
-                
+                string fichero_salida = Path.Combine(
+                    destino_test,
+                    Path.GetFileNameWithoutExtension(file_prueba) + extension);
 
-                if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
+                // Configurar FFmpeg.
+                using (Process consola_pre = new Process())
                 {
-                    foreach (String file in Directory.GetFiles(destino_test))
+                    consola_pre.StartInfo.FileName = Path.Combine(
+                        Properties.Settings.Default.ffm_path,
+                        "ffmpeg.exe");
+
+                    consola_pre.StartInfo.Arguments =
+                        " -y -i " + '\u0022' + file_prueba + '\u0022' +
+                        " -t 00:00:0.100 " +
+                        "-y " + textbox_params +
+                        " -passlogfile " + '\u0022' + templog + '\u0022' +
+                        " " + '\u0022' + fichero_salida + '\u0022';
+
+                    consola_pre.StartInfo.RedirectStandardOutput = true;
+                    consola_pre.StartInfo.RedirectStandardError = true;
+                    consola_pre.StartInfo.UseShellExecute = false;
+                    consola_pre.StartInfo.CreateNoWindow = true;
+
+                    // Leer las salidas sin bloquear el hilo principal.
+                    consola_pre.OutputDataReceived += (s, ev) =>
+                    {
+                        if (ev.Data != null)
+                        {
+                            mensajes.Enqueue(ev.Data);
+                        }
+                    };
+
+                    consola_pre.ErrorDataReceived += (s, ev) =>
+                    {
+                        if (ev.Data != null)
+                        {
+                            mensajes.Enqueue(ev.Data);
+                        }
+                    };
+
+                    // Iniciar FFmpeg.
+                    consola_pre.Start();
+
+                    consola_pre.BeginOutputReadLine();
+                    consola_pre.BeginErrorReadLine();
+
+                    // Esperar como máximo 2,5 segundos.
+                    bool terminado = consola_pre.WaitForExit(2500);
+
+                    // Si supera el tiempo, se considera que el preset funciona.
+                    if (!terminado)
                     {
                         try
                         {
-                            File.Delete(file);
+                            consola_pre.Kill();
+                            consola_pre.WaitForExit();
                         }
                         catch
                         {
                         }
-                    }
-                }
 
-                if (Directory.GetFiles(destino_test).Length == 0)
-                {
-                    System.IO.Directory.Delete(destino_test);
-                }
-                LB1_o.Items.Clear();
-                this.Invoke(new MethodInvoker(delegate
-                {
-                    btn_start_multi.Enabled = true;
-                    pic_status.Image = img_status.Images[1];
-                }));
-                
-                valid = true;
-                preset_status = "OK";
-                return;
-            }
-
-            if (bad_chars == false)
-            {
-                if (consola_pre.ExitCode != 0)
-                {
-                    pic_status.Image = img_status.Images[2];
-                    if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
-                    {
-                        foreach (String file in Directory.GetFiles(destino_test))
+                        // Finalizar las lecturas asíncronas.
+                        try
                         {
-                            try
+                            consola_pre.WaitForExit();
+                        }
+                        catch
+                        {
+                        }
+
+                        tried_ok = true;
+                        valid = true;
+                        preset_status = "OK";
+
+                        limpiar_temporales();
+
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+                            btn_start_multi.Enabled = true;
+                            pic_status.Image = img_status.Images[1];
+                        }));
+
+                        return;
+                    }
+
+                    // FFmpeg terminó normalmente.
+                    consola_pre.WaitForExit();
+
+                    // Comprobar código de salida.
+                    if (consola_pre.ExitCode != 0)
+                    {
+                        tried_ok = false;
+                        valid = false;
+
+                        string[] lineas = mensajes.ToArray();
+
+                        foreach (string lin in lineas)
+                        {
+                            if (lin.Contains("not load the requested plugin") ||
+                                lin.Contains("Cannot load nvcuda.dll"))
                             {
-                                File.Delete(file);
-                            }
-                            catch
-                            {
+                                unsupported = true;
                             }
                         }
-                    }
 
-                    if (Directory.GetFiles(destino_test).Length == 0)
-                    {
-                        System.IO.Directory.Delete(destino_test);
-                    }
+                        // Obtener las últimas cuatro líneas sin riesgo
+                        // de acceder a índices inexistentes.
+                        int inicio = Math.Max(0, lineas.Length - 4);
 
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        this.Cursor = Cursors.Arrow;
-                    }));
-                    foreach (String lin in LB1_o.Items)
-                    {
-                        if (lin.Contains("not load the requested plugin") || lin.Contains("Cannot load nvcuda.dll"))
+                        string ultimas_lineas = string.Empty;
+
+                        for (int i = inicio; i < lineas.Length; i++)
                         {
-                            unsupported = true;
+                            ultimas_lineas += lineas[i] +
+                                Environment.NewLine;
                         }
+
+                        limpiar_temporales();
+
+                        this.Invoke(new MethodInvoker(delegate
+                        {
+                            this.Cursor = Cursors.Arrow;
+                            pic_status.Image = img_status.Images[2];
+
+                            if (unsupported)
+                            {
+                                MessageBox.Show(
+                                    FFBatch.Properties.Strings.enc_fail_second +
+                                    " " + Environment.NewLine +
+                                    Environment.NewLine +
+                                    FFBatch.Properties.Strings.unsup_enc +
+                                    Environment.NewLine +
+                                    Environment.NewLine +
+                                    ultimas_lineas +
+                                    Environment.NewLine +
+                                    FFBatch.Properties.Strings.try_pr,
+                                    FFBatch.Properties.Strings.error,
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
+                            }
+                            else
+                            {
+                                MessageBox.Show(
+                                    FFBatch.Properties.Strings.enc_fail_second +
+                                    " " + Environment.NewLine +
+                                    Environment.NewLine +
+                                    ultimas_lineas +
+                                    Environment.NewLine +
+                                    FFBatch.Properties.Strings.try_pr,
+                                    FFBatch.Properties.Strings.error,
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
+                            }
+                        }));
+
+                        return;
                     }
 
-                    if (unsupported == true) MessageBox.Show(FFBatch.Properties.Strings.enc_fail_second + " " + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.unsup_enc + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    else MessageBox.Show(FFBatch.Properties.Strings.enc_fail_second + " " + Environment.NewLine + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 4].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 3].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 2].ToString() + Environment.NewLine + LB1_o.Items[LB1_o.Items.Count - 1].ToString() + Environment.NewLine + Environment.NewLine + FFBatch.Properties.Strings.try_pr, FFBatch.Properties.Strings.error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        this.Cursor = Cursors.Arrow;
-                    }));
-                    tried_ok = false;
-                    return;
-                }
-                else
-                {
-                    pic_status.Image = img_status.Images[1];
+                    // FFmpeg terminó correctamente.
+                    tried_ok = true;
                     valid = true;
                     preset_status = "OK";
-                    this.Invoke(new MethodInvoker(delegate
-                    {
-                        btn_start_multi.Enabled = true;
-                    }));
-                    
-                    System.Threading.Thread.Sleep(50);
-                    if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length > 0)
-                    {
-                        foreach (String file in Directory.GetFiles(destino_test))
-                        {
-                            try
-                            {
-                                File.Delete(file);
-                            }
-                            catch
-                            {
-                            }
-                        }
-                    }
 
-                    if (Directory.Exists(destino_test) && Directory.GetFiles(destino_test).Length == 0)
-                    {
-                        System.IO.Directory.Delete(destino_test);
-                    }
+                    limpiar_temporales();
+
                     this.Invoke(new MethodInvoker(delegate
                     {
+                        this.Cursor = Cursors.Arrow;
+                        pic_status.Image = img_status.Images[1];
                         btn_start_multi.Enabled = true;
                     }));
-                    
-                    tried_ok = true;
                 }
             }
-            //END try preset
-            this.Invoke(new MethodInvoker(delegate
+            catch (Exception excpt)
             {
-                this.Cursor = Cursors.Arrow;
-            }));
+                tried_ok = false;
+                valid = false;
 
-            if (Directory.Exists(destino_test))
-            {
-                if (Directory.GetFiles(destino_test).Length == 0)
+                limpiar_temporales();
+
+                this.Invoke(new MethodInvoker(delegate
                 {
-                    System.IO.Directory.Delete(destino_test);
-                }
-            }
-            LB1_o.Items.Clear();
-            consola_pre.Dispose();
-        }
+                    this.Cursor = Cursors.Arrow;
 
+                    MessageBox.Show(
+                        FFBatch.Properties.Strings.error + " " + excpt.Message,
+                        FFBatch.Properties.Strings.error,
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }));
+            }
+            finally
+            {
+                this.Invoke(new MethodInvoker(delegate
+                {
+                    this.Cursor = Cursors.Arrow;
+                }));
+            }
+        }
         private void BG_Try_Two_Final_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             btn_status.Enabled = true;
@@ -985,7 +1192,7 @@ namespace FFBatch
         private void btn_status_Click(object sender, EventArgs e)
         {
             label5.Focus();
-            if (valid == false) BG_Try_1.RunWorkerAsync();
+            if (valid == false && !BG_Try_1.IsBusy) BG_Try_1.RunWorkerAsync();
         }
 
         private void txt_tip_1st_Click(object sender, EventArgs e)
@@ -1000,7 +1207,13 @@ namespace FFBatch
 
         private void AeroWizard3_Load(object sender, EventArgs e)
         {
-            //if (Properties.Settings.Default.quick_queue == true) chk_target_size.Enabled = false;
+            img_status.ColorDepth = ColorDepth.Depth32Bit;
+            img_status.ImageSize = new Size(24, 24);
+            
+            img_status.Images.Add(Resources.images_status_0);
+            img_status.Images.Add(Resources.images_status_1);
+            img_status.Images.Add(Resources.images_status_2);
+
             String app_location = Application.StartupPath;
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;

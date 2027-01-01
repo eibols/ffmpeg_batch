@@ -28,14 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AeroWizard7));
             this.chk_save_pres = new System.Windows.Forms.CheckBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.btn_start_multi = new System.Windows.Forms.Button();
-            this.btn_abort = new System.Windows.Forms.Button();
             this.lbl_warn = new System.Windows.Forms.Label();
             this.pic_warn_two = new System.Windows.Forms.PictureBox();
             this.check_name = new System.Windows.Forms.CheckBox();
@@ -116,10 +113,6 @@
             this.label16 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.openf = new System.Windows.Forms.OpenFileDialog();
-            this.openf2 = new System.Windows.Forms.OpenFileDialog();
-            this.openf3 = new System.Windows.Forms.OpenFileDialog();
-            this.images = new System.Windows.Forms.ImageList(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pic_warn_two)).BeginInit();
             this.wz_final.SuspendLayout();
             this.wz1.SuspendLayout();
@@ -159,22 +152,6 @@
             resources.ApplyResources(this.label6, "label6");
             this.label6.Name = "label6";
             // 
-            // btn_start_multi
-            // 
-            this.btn_start_multi.FlatAppearance.BorderSize = 0;
-            this.btn_start_multi.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            resources.ApplyResources(this.btn_start_multi, "btn_start_multi");
-            this.btn_start_multi.Name = "btn_start_multi";
-            this.btn_start_multi.UseVisualStyleBackColor = true;
-            // 
-            // btn_abort
-            // 
-            this.btn_abort.FlatAppearance.BorderSize = 0;
-            this.btn_abort.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            resources.ApplyResources(this.btn_abort, "btn_abort");
-            this.btn_abort.Name = "btn_abort";
-            this.btn_abort.UseVisualStyleBackColor = true;
-            // 
             // lbl_warn
             // 
             resources.ApplyResources(this.lbl_warn, "lbl_warn");
@@ -205,8 +182,6 @@
             this.wz_final.Controls.Add(this.check_name);
             this.wz_final.Controls.Add(this.pic_warn_two);
             this.wz_final.Controls.Add(this.lbl_warn);
-            this.wz_final.Controls.Add(this.btn_abort);
-            this.wz_final.Controls.Add(this.btn_start_multi);
             this.wz_final.Controls.Add(this.label6);
             this.wz_final.Controls.Add(this.label5);
             this.wz_final.Controls.Add(this.label4);
@@ -832,26 +807,6 @@
             resources.ApplyResources(this.label7, "label7");
             this.label7.Name = "label7";
             // 
-            // openf
-            // 
-            this.openf.FileOk += new System.ComponentModel.CancelEventHandler(this.openf_FileOk);
-            // 
-            // openf2
-            // 
-            this.openf2.FileOk += new System.ComponentModel.CancelEventHandler(this.openf2_FileOk);
-            // 
-            // openf3
-            // 
-            this.openf3.FileOk += new System.ComponentModel.CancelEventHandler(this.openf3_FileOk);
-            // 
-            // images
-            // 
-            this.images.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("images.ImageStream")));
-            this.images.TransparentColor = System.Drawing.Color.Transparent;
-            this.images.Images.SetKeyName(0, "Images_to_video1.png");
-            this.images.Images.SetKeyName(1, "Images_Wiz_64.png");
-            this.images.Images.SetKeyName(2, "Image_audio_to_video.png");
-            // 
             // AeroWizard7
             // 
             resources.ApplyResources(this, "$this");
@@ -895,8 +850,7 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button btn_start_multi;
-        private System.Windows.Forms.Button btn_abort;
+        private System.Windows.Forms.Button btn_start_multi;        
         private System.Windows.Forms.Label lbl_warn;
         private System.Windows.Forms.PictureBox pic_warn_two;
         private System.Windows.Forms.CheckBox check_name;
@@ -941,13 +895,11 @@
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.CheckBox chk_width1;
         private System.Windows.Forms.CheckBox chk_width2;
-        private System.Windows.Forms.OpenFileDialog openf;
         public System.Windows.Forms.RadioButton radio_1_v;
         public System.Windows.Forms.RadioButton radio_multi_v;
         public System.Windows.Forms.TextBox txt_audio2;
         private System.Windows.Forms.Button browse_aud2;
         private System.Windows.Forms.CheckBox chk_audio2;
-        private System.Windows.Forms.OpenFileDialog openf2;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Button btn_cancel;
         private System.Windows.Forms.Button btn_Start;
@@ -977,9 +929,7 @@
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.ComboBox combo_ext3;
         private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.OpenFileDialog openf3;
         private System.Windows.Forms.CheckBox aud_sc;
         private System.Windows.Forms.PictureBox pic_img_v;
-        private System.Windows.Forms.ImageList images;
     }
 }

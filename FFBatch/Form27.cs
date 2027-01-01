@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,6 +18,7 @@ namespace FFBatch
 {
     public partial class Form27 : Form
     {
+        public OpenFileDialog open_file = new OpenFileDialog();
         public String desc_pr = "";
         public String pre_in_pr = "";
         public String params_pr = "";
@@ -31,6 +33,8 @@ namespace FFBatch
         public Form27()
         {
             InitializeComponent();
+            pic_w.Image = Resources.pic_world;
+            btn_load.Image = Resources.load_file_v2_png;            
         }
 
         public class WebClientWithTimeout : WebClient
@@ -54,7 +58,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+            res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -82,6 +86,9 @@ namespace FFBatch
 
         private void Form27_Load(object sender, EventArgs e)
         {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            open_file.FileOk += open_file_FileOk;
+
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;
             else is_portable = false;

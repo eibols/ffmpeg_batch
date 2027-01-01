@@ -28,23 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form6));
-            this.pic1 = new System.Windows.Forms.PictureBox();
             this.lbl_delay = new System.Windows.Forms.Label();
+            this.pic1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pic1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // pic1
-            // 
-            this.pic1.Cursor = System.Windows.Forms.Cursors.Default;
-            this.pic1.Image = ((System.Drawing.Image)(resources.GetObject("pic1.Image")));
-            this.pic1.InitialImage = null;
-            this.pic1.Location = new System.Drawing.Point(8, 8);
-            this.pic1.Name = "pic1";
-            this.pic1.Size = new System.Drawing.Size(311, 75);
-            this.pic1.TabIndex = 12;
-            this.pic1.TabStop = false;
-            this.pic1.Click += new System.EventHandler(this.pic1_Click);
             // 
             // lbl_delay
             // 
@@ -55,6 +42,17 @@
             this.lbl_delay.TabIndex = 13;
             this.lbl_delay.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lbl_delay.Visible = false;
+            // 
+            // pic1
+            // 
+            this.pic1.Cursor = System.Windows.Forms.Cursors.Default;
+            this.pic1.InitialImage = null;
+            this.pic1.Location = new System.Drawing.Point(8, 8);
+            this.pic1.Name = "pic1";
+            this.pic1.Size = new System.Drawing.Size(311, 75);
+            this.pic1.TabIndex = 12;
+            this.pic1.TabStop = false;
+            this.pic1.Click += new System.EventHandler(this.pic1_Click);
             // 
             // Form6
             // 
@@ -71,7 +69,6 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.TopMost = true;
-            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Form6_FormClosed);
             this.Load += new System.EventHandler(this.Form6_Load);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.Form6_Paint);
             ((System.ComponentModel.ISupportInitialize)(this.pic1)).EndInit();
@@ -81,6 +78,6 @@
 
         #endregion
         public System.Windows.Forms.PictureBox pic1;
-        private System.Windows.Forms.Label lbl_delay;
+        public System.Windows.Forms.Label lbl_delay;
     }
 }

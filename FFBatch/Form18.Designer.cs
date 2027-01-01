@@ -39,7 +39,6 @@ namespace FFBatch
             this.chk_audio = new System.Windows.Forms.CheckBox();
             this.button3 = new System.Windows.Forms.Button();
             this.txt_audio_path = new System.Windows.Forms.TextBox();
-            this.openf = new System.Windows.Forms.OpenFileDialog();
             this.txt_par = new System.Windows.Forms.TextBox();
             this.lbl_par = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
@@ -57,13 +56,13 @@ namespace FFBatch
             // 
             // numericUpDown1
             // 
-            resources.ApplyResources(this.numericUpDown1, "numericUpDown1");
             this.numericUpDown1.DecimalPlaces = 2;
             this.numericUpDown1.Increment = new decimal(new int[] {
             1,
             0,
             0,
             65536});
+            resources.ApplyResources(this.numericUpDown1, "numericUpDown1");
             this.numericUpDown1.Name = "numericUpDown1";
             this.numericUpDown1.Value = new decimal(new int[] {
             1,
@@ -81,8 +80,8 @@ namespace FFBatch
             // 
             // btn_cancel
             // 
-            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.Name = "btn_cancel";
             this.btn_cancel.UseVisualStyleBackColor = true;
             this.btn_cancel.Click += new System.EventHandler(this.button2_Click);
@@ -111,12 +110,6 @@ namespace FFBatch
             resources.ApplyResources(this.txt_audio_path, "txt_audio_path");
             this.txt_audio_path.Name = "txt_audio_path";
             this.txt_audio_path.ReadOnly = true;
-            // 
-            // openf
-            // 
-            this.openf.FileName = "openFileDialog1";
-            resources.ApplyResources(this.openf, "openf");
-            this.openf.FileOk += new System.ComponentModel.CancelEventHandler(this.openf_FileOk);
             // 
             // txt_par
             // 
@@ -165,7 +158,6 @@ namespace FFBatch
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.CheckBox chk_audio;
         private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.OpenFileDialog openf;
         public System.Windows.Forms.TextBox txt_audio_path;
         public System.Windows.Forms.TextBox txt_par;
         private System.Windows.Forms.Label lbl_par;

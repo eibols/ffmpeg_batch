@@ -62,7 +62,6 @@ namespace FFBatch
             // 
             // panel_thumb
             // 
-            resources.ApplyResources(this.panel_thumb, "panel_thumb");
             this.panel_thumb.Controls.Add(this.lbl_succ);
             this.panel_thumb.Controls.Add(this.btn_play);
             this.panel_thumb.Controls.Add(this.sep3);
@@ -83,6 +82,7 @@ namespace FFBatch
             this.panel_thumb.Controls.Add(this.lbl_s_th);
             this.panel_thumb.Controls.Add(this.pic_frame);
             this.panel_thumb.Controls.Add(this.lbl_a_th);
+            resources.ApplyResources(this.panel_thumb, "panel_thumb");
             this.panel_thumb.Name = "panel_thumb";
             this.panel_thumb.TabStop = false;
             // 
@@ -93,28 +93,28 @@ namespace FFBatch
             // 
             // btn_play
             // 
-            resources.ApplyResources(this.btn_play, "btn_play");
             this.btn_play.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            resources.ApplyResources(this.btn_play, "btn_play");
             this.btn_play.Name = "btn_play";
             this.btn_play.UseVisualStyleBackColor = false;
             this.btn_play.Click += new System.EventHandler(this.btn_play_Click);
             // 
             // sep3
             // 
-            resources.ApplyResources(this.sep3, "sep3");
             this.sep3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            resources.ApplyResources(this.sep3, "sep3");
             this.sep3.Name = "sep3";
             // 
             // sep2
             // 
-            resources.ApplyResources(this.sep2, "sep2");
             this.sep2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            resources.ApplyResources(this.sep2, "sep2");
             this.sep2.Name = "sep2";
             // 
             // sep1
             // 
-            resources.ApplyResources(this.sep1, "sep1");
             this.sep1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            resources.ApplyResources(this.sep1, "sep1");
             this.sep1.Name = "sep1";
             // 
             // lbl_v_th
@@ -159,8 +159,8 @@ namespace FFBatch
             // 
             // btn_browse
             // 
-            resources.ApplyResources(this.btn_browse, "btn_browse");
             this.btn_browse.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            resources.ApplyResources(this.btn_browse, "btn_browse");
             this.btn_browse.Name = "btn_browse";
             this.btn_browse.UseVisualStyleBackColor = false;
             this.btn_browse.Click += new System.EventHandler(this.btn_browse_Click);
@@ -188,8 +188,8 @@ namespace FFBatch
             // 
             // pic_frame
             // 
-            resources.ApplyResources(this.pic_frame, "pic_frame");
             this.pic_frame.Cursor = System.Windows.Forms.Cursors.Default;
+            resources.ApplyResources(this.pic_frame, "pic_frame");
             this.pic_frame.Name = "pic_frame";
             this.pic_frame.TabStop = false;
             // 
@@ -200,14 +200,14 @@ namespace FFBatch
             // 
             // lbl_name
             // 
-            resources.ApplyResources(this.lbl_name, "lbl_name");
             this.lbl_name.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            resources.ApplyResources(this.lbl_name, "lbl_name");
             this.lbl_name.Name = "lbl_name";
             // 
             // btn_close
             // 
-            resources.ApplyResources(this.btn_close, "btn_close");
             this.btn_close.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            resources.ApplyResources(this.btn_close, "btn_close");
             this.btn_close.Name = "btn_close";
             this.btn_close.UseVisualStyleBackColor = false;
             this.btn_close.Click += new System.EventHandler(this.button1_Click);
@@ -221,9 +221,9 @@ namespace FFBatch
             // 
             // btn_info
             // 
-            resources.ApplyResources(this.btn_info, "btn_info");
             this.btn_info.BackColor = System.Drawing.SystemColors.InactiveBorder;
             this.btn_info.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_info, "btn_info");
             this.btn_info.Name = "btn_info";
             this.btn_info.UseVisualStyleBackColor = false;
             this.btn_info.Click += new System.EventHandler(this.btn_info_Click);

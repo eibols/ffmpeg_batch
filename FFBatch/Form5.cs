@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -74,6 +75,7 @@ namespace FFBatch
 
         private void Form5_Load(object sender, EventArgs e)
         {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             String app_location = Application.StartupPath;
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;

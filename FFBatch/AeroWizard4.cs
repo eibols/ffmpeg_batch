@@ -11,6 +11,7 @@ namespace FFBatch
         public AeroWizard4()
         {
             InitializeComponent();
+            wizardControl1.TitleIcon = Properties.Resources.FFbatch_logo_oct_2019;
         }
 
         public Boolean ok_silence = true;

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,14 +21,16 @@ namespace FFBatch
         public Form11()
         {
             InitializeComponent();
+            pic.Image = Resources.pic_wait_1;
         }
 
         public int procId = 0;
         public String reading = "";
 
         private void Form11_Load(object sender, EventArgs e)
-        {
+        {   
             this.Top = this.Top - 35;
+            pic_ok.Image = Resources.images_status_1;
             abort_validate = false;
             btn_abort.Enabled = true;
             timer1.Stop();

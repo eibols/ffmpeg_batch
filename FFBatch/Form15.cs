@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,6 +17,8 @@ namespace FFBatch
 {
     public partial class Form15 : Form
     {
+        private OpenFileDialog open_file = new OpenFileDialog();
+
         private String port_path = Application.StartupPath + "\\" + "settings" + "\\";
         private Boolean is_portable = false;
         private Rectangle dragBoxFromMouseDown;
@@ -29,6 +32,8 @@ namespace FFBatch
         public Form15()
         {
             InitializeComponent();
+            btn_online.Image = Resources.pic_world;
+            btn_load.Image = Resources.load_file_v2_png;
         }
 
         private void refresh_lang()
@@ -72,6 +77,9 @@ namespace FFBatch
         
         private void Form15_Load(object sender, EventArgs e)
         {   
+            open_file.FileOk += open_file_FileOk;
+            open_file.Filter = "Text files | *.ini; *.txt| All files (*.*) | *.*";
+
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;
             else is_portable = false;
@@ -123,7 +131,10 @@ namespace FFBatch
             dg_pr.ClearSelection();
 
             refresh_lang();
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = Properties.Strings.presets.Replace(".", "");
+            btn_remove_pr.Image = Resources.pic_minus_big;
+
             char[] letters = this.Text.ToCharArray();
             letters[0] = char.ToUpper(letters[0]);
             this.Text = new string(letters);

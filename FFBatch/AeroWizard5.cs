@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
@@ -12,8 +13,12 @@ namespace FFBatch
         public AeroWizard5()
         {
             InitializeComponent();
+            wiz_img.TitleIcon = Properties.Resources.FFbatch_logo_oct_2019;
+            btn_Start.Image = Properties.Resources.btn_seq;
+            btn_cancel.Image = Resources.btn_abort;
         }
 
+        private FolderBrowserDialog fd1 = new FolderBrowserDialog();
         public Boolean save_preset = false;
         public int list_count = 0;
         private String pr_1st_params = String.Empty;

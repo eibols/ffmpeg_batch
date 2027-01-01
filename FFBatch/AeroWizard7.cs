@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -11,9 +12,16 @@ namespace FFBatch
     {
         public AeroWizard7()
         {
-            InitializeComponent();
+            InitializeComponent(); 
+            wiz_img.TitleIcon = Properties.Resources.FFbatch_logo_oct_2019;
+            btn_Start.Image = Properties.Resources.btn_seq;
+            btn_cancel.Image = Properties.Resources.btn_abort;
         }
 
+        private ImageList images = new ImageList();
+        private FileDialog openf = new OpenFileDialog();        
+        private FileDialog openf2 = new OpenFileDialog();
+        private FileDialog openf3 = new OpenFileDialog();
         public Boolean save_preset = false;
         public Boolean one_to_one = false;
         public Boolean multi_to_one = false;
@@ -207,6 +215,9 @@ namespace FFBatch
 
         private void AeroWizard5_Load(object sender, EventArgs e)
         {
+            openf.FileOk += openf_FileOk;
+            openf2.FileOk += openf2_FileOk;
+            openf3.FileOk += openf3_FileOk;
             refresh_lang();
             if (Properties.Settings.Default.app_lang != "en" && Properties.Settings.Default.app_lang != "es")
             {
@@ -558,6 +569,12 @@ namespace FFBatch
 
         private void wz0_Initialize(object sender, AeroWizard.WizardPageInitEventArgs e)
         {
+            images.ColorDepth = ColorDepth.Depth32Bit;
+            images.ImageSize = new System.Drawing.Size(64, 64);            
+            images.Images.Add(Properties.Resources.img_imgs0);
+            images.Images.Add(Properties.Resources.img_imgs1);
+            images.Images.Add(Properties.Resources.img_imgs2);
+
             if (radio_multi_v.Checked) pic_img_v.Image = images.Images[0];
             if (radio_1_v.Checked) pic_img_v.Image = images.Images[1];
             if (radio_img_aud.Checked) pic_img_v.Image = images.Images[2];

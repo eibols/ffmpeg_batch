@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,6 +21,7 @@ namespace FFBatch
         public Form12()
         {
             InitializeComponent();
+            pic.Image = Resources.pic_wait_1;
         }
 
         private void Form12_Load(object sender, EventArgs e)

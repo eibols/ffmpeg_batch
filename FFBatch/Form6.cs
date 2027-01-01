@@ -13,7 +13,7 @@ namespace FFBatch
     {
         public Form6()
         {
-            InitializeComponent();
+            InitializeComponent();            
         }
         
         private String port_path = System.IO.Path.Combine(Application.StartupPath, "settings") + "\\";
@@ -24,6 +24,7 @@ namespace FFBatch
             //borderRectangle.Inflate(-2, -2);
             ControlPaint.DrawBorder3D(e.Graphics, borderRectangle,
                 Border3DStyle.Raised);
+             pic1.Image = Resources.Splash_image_2026_ok;
         }
 
         public void UpdateColorDark(Control myControl)
@@ -76,17 +77,16 @@ namespace FFBatch
                 else Settings.Default.dark_mode = false;
             }
             
-                if (Settings.Default.dark_mode == true)
-                {
-                    foreach (Control c in this.Controls) UpdateColorDark(c);
-                    this.BackColor = Color.FromArgb(255, 64, 64, 64);
-                }
-            
             Settings.Default.Save();
-            String app_location = Application.StartupPath;
+            if (Settings.Default.dark_mode == true)
+            {
+                this.BackColor = Color.FromArgb(255, 64, 64, 64);
+            }
+                String app_location = Application.StartupPath;
             String portable_flag = Application.StartupPath + "\\" + "portable.ini";
             if (File.Exists(portable_flag)) is_portable = true;
             else is_portable = false;
+
 
             //Startup delay
 
@@ -103,36 +103,14 @@ namespace FFBatch
             if (File.Exists(f_delay))
             {
                 int i = Convert.ToInt32(File.ReadAllText(f_delay));
-                lbl_delay.Visible = true;
-                //lbl_delay.Text = Properties.Strings.delay_act + ": " + i.ToString();
+                lbl_delay.Visible = true;                
                 lbl_delay.Text = Strings.ResourceManager.GetString("delay_act", new CultureInfo(Properties.Settings.Default.app_lang)) + ": " + i.ToString();
-
             }
-            if (Properties.Settings.Default.visuals == false)
-            {
-                lbl_delay.Visible = true;
-                lbl_delay.Text = lbl_delay.Text + Strings.ResourceManager.GetString("quick_ena", new CultureInfo(Properties.Settings.Default.app_lang));
-            }            
         }
 
         private void pic1_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-        private void Form6_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            for (int i = Application.OpenForms.Count - 1; i >= 0; i--)
-            {
-                if (Application.OpenForms[i].Name == "Form1")
-                {
-                    foreach (Control ct in Application.OpenForms[i].Controls)
-                    {
-                        if (ct is PictureBox && ct.Name == "pic_title") ((PictureBox)ct).Image = pic1.Image;
-                    }
-                    break;
-                }
-            }
-        }        
     }
 }

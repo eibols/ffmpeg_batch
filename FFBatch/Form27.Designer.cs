@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form27));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form27));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dg_pr = new System.Windows.Forms.DataGridView();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -37,7 +37,6 @@
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btn_load = new System.Windows.Forms.Button();
-            this.open_file = new System.Windows.Forms.OpenFileDialog();
             this.btn_cancel = new System.Windows.Forms.Button();
             this.btn_decr_font = new System.Windows.Forms.Button();
             this.btn_inc_font = new System.Windows.Forms.Button();
@@ -49,7 +48,6 @@
             // 
             // dg_pr
             // 
-            resources.ApplyResources(this.dg_pr, "dg_pr");
             this.dg_pr.AllowDrop = true;
             this.dg_pr.AllowUserToAddRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.AliceBlue;
@@ -61,6 +59,7 @@
             this.pre_input,
             this.Column2,
             this.Column3});
+            resources.ApplyResources(this.dg_pr, "dg_pr");
             this.dg_pr.Name = "dg_pr";
             this.dg_pr.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.dg_pr_CellValidating);
             this.dg_pr.DragDrop += new System.Windows.Forms.DragEventHandler(this.dg_pr_DragDrop);
@@ -95,40 +94,35 @@
             // 
             // btn_load
             // 
-            resources.ApplyResources(this.btn_load, "btn_load");
             this.btn_load.FlatAppearance.BorderSize = 0;
             this.btn_load.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_load, "btn_load");
             this.btn_load.Name = "btn_load";
             this.btn_load.UseVisualStyleBackColor = true;
             this.btn_load.Click += new System.EventHandler(this.button4_Click);
             // 
-            // open_file
-            // 
-            resources.ApplyResources(this.open_file, "open_file");
-            this.open_file.FileOk += new System.ComponentModel.CancelEventHandler(this.open_file_FileOk);
-            // 
             // btn_cancel
             // 
-            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btn_cancel.FlatAppearance.BorderSize = 0;
             this.btn_cancel.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            resources.ApplyResources(this.btn_cancel, "btn_cancel");
             this.btn_cancel.Name = "btn_cancel";
             this.btn_cancel.UseVisualStyleBackColor = true;
             this.btn_cancel.Click += new System.EventHandler(this.btn_cancel_Click);
             // 
             // btn_decr_font
             // 
-            resources.ApplyResources(this.btn_decr_font, "btn_decr_font");
             this.btn_decr_font.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_decr_font, "btn_decr_font");
             this.btn_decr_font.Name = "btn_decr_font";
             this.btn_decr_font.UseVisualStyleBackColor = true;
             this.btn_decr_font.Click += new System.EventHandler(this.btn_decr_font_Click);
             // 
             // btn_inc_font
             // 
-            resources.ApplyResources(this.btn_inc_font, "btn_inc_font");
             this.btn_inc_font.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(this.btn_inc_font, "btn_inc_font");
             this.btn_inc_font.Name = "btn_inc_font";
             this.btn_inc_font.UseVisualStyleBackColor = true;
             this.btn_inc_font.Click += new System.EventHandler(this.btn_inc_font_Click);
@@ -172,9 +166,6 @@
 
         private System.Windows.Forms.DataGridView dg_pr;
         private System.Windows.Forms.Button btn_load;
-        private System.Windows.Forms.OpenFileDialog open_file;
-        private System.Windows.Forms.Button btn_decr_font;
-        private System.Windows.Forms.Button btn_inc_font;
         private System.Windows.Forms.LinkLabel link1;
         private System.Windows.Forms.PictureBox pic_w;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
@@ -182,5 +173,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         public System.Windows.Forms.Button btn_cancel;
+        public System.Windows.Forms.Button btn_decr_font;
+        public System.Windows.Forms.Button btn_inc_font;
     }
 }

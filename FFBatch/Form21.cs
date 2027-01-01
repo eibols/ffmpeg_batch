@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using FFBatch.Properties;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -57,7 +58,9 @@ namespace FFBatch
             }
         }
         private void Form21_Load(object sender, EventArgs e)
-        { 
+        {
+            this.Icon = Resources.FFbatch_logo_oct_2019;
+            pic_update.Image = Resources.btn_update;
             String vers = lbl_ver.Text;
             refresh_lang();
             this.Text = FFBatch.Properties.Strings.soft_update;
@@ -66,8 +69,7 @@ namespace FFBatch
             {
                 foreach (Control c in this.Controls) UpdateColorDark(c);
                 this.BackColor = Color.FromArgb(255, 64, 64, 64);
-            }
-            btn_trans.Left = label1.Left + label1.Width + 10;
+            }            
             foreach (Control ct in this.Controls) ct.AccessibleDescription = ct.Text;
         }
 
@@ -82,7 +84,7 @@ namespace FFBatch
         private void RefreshResources(Control ctrl, ComponentResourceManager res)
         {
             ctrl.SuspendLayout();
-            this.InvokeEx(f => res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture));
+res.ApplyResources(ctrl, ctrl.Name, Thread.CurrentThread.CurrentUICulture);
             foreach (Control control in ctrl.Controls)
                 RefreshResources(control, res); // recursion
             ctrl.ResumeLayout(false);
@@ -93,57 +95,8 @@ namespace FFBatch
             //526x323
             if (this.Width < 526) this.Width = 526;
             if (this.Height < 333) this.Height = 333;
-        }
-
-        private void btn_trans_Click(object sender, EventArgs e)
-        {
-            String str = textBox1.Text.Replace("\r\n", "").Replace("\n", "").Replace("\r", "").Replace(" ","%20");
-            Process pr = new Process();
-            pr.StartInfo.FileName = GetStandardBrowserPath();
-            pr.StartInfo.Arguments = "https://translate.google.com/?sl=en&tl=" + Properties.Settings.Default.app_lang + "&text=" + str + "&op=translate";                                     
-            pr.Start();
+        }        
+            //https://translate.google.com/?sl=en&tl=" + Properties.Settings.Default.app_lang + "&text=" + str + "&op=translate";                                     
             
-        }
-
-        private static string GetStandardBrowserPath()
-        {
-            string browserPath = string.Empty;
-            RegistryKey browserKey = null;
-
-            try
-            {
-                //Read default browser path from Win XP registry key
-                browserKey = Registry.ClassesRoot.OpenSubKey(@"HTTP\shell\open\command", false);
-
-                //If browser path wasn't found, try Win Vista (and newer) registry key
-                if (browserKey == null)
-                {
-                    browserKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http", false); ;
-                }
-
-                //If browser path was found, clean it
-                if (browserKey != null)
-                {
-                    //Remove quotation marks
-                    browserPath = (browserKey.GetValue(null) as string).ToLower().Replace("\"", "");
-
-                    //Cut off optional parameters
-                    if (!browserPath.EndsWith("exe"))
-                    {
-                        browserPath = browserPath.Substring(0, browserPath.LastIndexOf(".exe") + 4);
-                    }
-
-                    //Close registry key
-                    browserKey.Close();
-                }
-            }
-            catch
-            {
-                //Return empty string, if no path was found
-                return string.Empty;
-            }
-            //Return default browsers path
-            return browserPath;
-        }
     }
 }

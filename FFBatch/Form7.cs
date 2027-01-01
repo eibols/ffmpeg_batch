@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FFBatch.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -37,6 +38,7 @@ namespace FFBatch
         private void Form7_Load(object sender, EventArgs e)
         {
             refresh_lang();
+            this.Icon = Resources.FFbatch_logo_oct_2019;
             this.Text = FFBatch.Properties.Strings.invalid_av;
             if (Properties.Settings.Default.dark_mode == true)
             {
